@@ -1,0 +1,46 @@
+{
+  "notes": [
+    {
+      "id": "1",
+      "title": "Note 1",
+      "content": "Content 1",
+      "createdAt": "2026-09-20T18:32:38.235Z",
+      "hidden": false,
+      "tags": [
+        "tag1",
+        "tag2"
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Note 2",
+      "content": "Content 2",
+      "createdAt": "2026-09-21T18:32:38.235Z",
+      "hidden": false,
+      "tags": [
+        "tag3",
+        "tag2"
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Note 3",
+      "content": "Content 3",
+      "createdAt": "2026-09-22T18:32:38.235Z",
+      "hidden": false,
+      "tags": [
+        "tag3",
+        "tag2"
+      ]
+    },
+    {
+      "id": "HGVK_-ucvq8",
+      "title": " tfu",
+      "content": "",
+      "createdAt": "2026-09-24T20:25:22.035Z",
+      "hidden": false,
+      "tags": []
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
