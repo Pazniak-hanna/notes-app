@@ -19,14 +19,15 @@ export default function CreateNoteForm({onSubmit,  submitting}:Props){
     const [contentError, setContentError] = useState('')
     const [tagsError,setTagsError] = useState('')
 
-    
-
-
-
     const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-          e.preventDefault()
+        e.preventDefault()
+
+        setTitleError('')
+        setContentError('')
+        setTagsError('')
 
         const currentTitle=title.trim()
+
         if (currentTitle.length === 0){
             setTitleError('Title is required')
             return
@@ -37,6 +38,10 @@ export default function CreateNoteForm({onSubmit,  submitting}:Props){
         }
         if (content.length > 500){
             setContentError('Content must be 500 characters or less')
+            return
+        }
+        if (content.length ===0){
+            setContentError('Content  is required')
             return
         }
         const currentTags=tags
