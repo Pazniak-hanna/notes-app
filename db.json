@@ -6,9 +6,7 @@
       "content": "do",
       "createdAt": "2026-09-25T22:18:48.632Z",
       "hidden": false,
-      "tags": [
-        "today"
-      ]
+      "tags": ["today"]
     },
     {
       "id": "k-feNSw80rs",
@@ -16,9 +14,7 @@
       "content": "sleep",
       "createdAt": "2026-09-25T22:19:08.963Z",
       "hidden": false,
-      "tags": [
-        "now"
-      ]
+      "tags": ["now"]
     },
     {
       "id": "N4opu_HukOA",
@@ -26,9 +22,7 @@
       "content": "fix",
       "createdAt": "2026-09-25T22:31:52.942Z",
       "hidden": false,
-      "tags": [
-        "now today"
-      ]
+      "tags": ["now today"]
     },
     {
       "id": "ncjdm5BwCbk",
@@ -36,9 +30,7 @@
       "content": "oh",
       "createdAt": "2026-09-25T22:32:10.634Z",
       "hidden": true,
-      "tags": [
-        "tp pt"
-      ]
+      "tags": ["tp pt"]
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
