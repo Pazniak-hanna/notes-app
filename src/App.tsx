@@ -29,7 +29,7 @@ function App() {
     return () => clearTimeout(timer)
   }, [])
 
-  const handleSubmit = (note: Note) => {
+  const handleSubmit = (note: Omit <Note, "id">) => {
     setSubmitting(true)
     fetch("http://localhost:5173/notes", {
       method: "Post",
@@ -70,7 +70,6 @@ function App() {
       />
       {loading && <p>Loading...</p>}
       {error && <p>Error: {error}</p>}
-      {submitting && <p>Adding...</p>}
       {!loading &&
         !error &&
         notes.map((note) => (

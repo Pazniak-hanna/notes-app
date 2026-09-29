@@ -1,108 +1,74 @@
 import type { Note } from "./types"
-import { useState } from "react"
 import styles from "./NoteCard.module.css"
+import {useForm,type SubmitHandler} from "react-hook-form"
 
 interface Props {
-  onSubmit: (note: Note) => void
+  onSubmit: (note: Omit<Note, "id">) => void
   submitting?: boolean
+}
+
+type CreateNoteFormValues={
+  title: string
+  content: string
+  hidden: boolean
+  tags: string
 }
 
 export default function CreateNoteForm({
   onSubmit,
   submitting,
 }: Props) {
-  const [title, setTitle] = useState("")
-  const [titleError, setTitleError] = useState("")
+  const {register,
+      handleSubmit,
+      reset,
+      watch,
+      formState: {errors},
+    } = useForm<CreateNoteFormValues>({
+      mode:"onChange",
+    })
 
-  const [content, setContent] = useState("")
-  const [hidden, setHidden] = useState(false)
-  const [tags, setTags] = useState<string>("")
-
-  const [contentError, setContentError] = useState("")
-  const [tagsError, setTagsError] = useState("")
-
-  const handleSubmit = (
-    e: React.FormEvent<HTMLFormElement>
-  ) => {
-    e.preventDefault()
-
-    setTitleError("")
-    setContentError("")
-    setTagsError("")
-
-    const currentTitle = title.trim()
-
-    if (currentTitle.length === 0) {
-      setTitleError("Title is required")
-      return
-    }
-    if (currentTitle.length > 62) {
-      setTitleError("Title must be 62 characters or less")
-      return
-    }
-    if (content.length > 500) {
-      setContentError(
-        "Content must be 500 characters or less"
-      )
-      return
-    }
-    if (content.length === 0) {
-      setContentError("Content  is required")
-      return
-    }
-    const currentTags = tags
-      .split(",")
-      .map((tag) => tag.trim())
-      .filter((tag) => !!tag)
-    if (currentTags.length > 5) {
-      setTagsError("You can only add pu to 5 tags")
-      return
-    }
-
-    const note: Note = {
-      id: Date.now().toString(),
-      title,
-      content: content,
+  const handleFormSubmit: SubmitHandler<CreateNoteFormValues> = (data) => {
+    onSubmit({
+      title: data.title.trim(),
+      content: data.content.trim(),
       createdAt: new Date(),
-      hidden,
-      tags: currentTags,
-    }
-
-    onSubmit(note)
-    setTitle("")
-    setContent("")
-    setHidden(false)
-    setTitleError("")
-    setTags("")
-    setTagsError("")
-    setContentError("")
+      hidden: data.hidden,
+      tags: data.tags.split(",").map((tag) => tag.trim()).filter(tag => !!tag)
+    })
+    reset()
   }
+  const content = watch("content") ?? ""
 
   return (
-    <form onSubmit={handleSubmit} className={styles.form}>
+    <form onSubmit={handleSubmit(handleFormSubmit)} className={styles.form}>
       <div>
         <input
           className={styles.input}
           type="text"
           placeholder="Title"
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
+        
+          {...register("title",{required:{
+            value: true, message:"Title is required"
+          },
+          maxLength:{
+            value: 64,
+            message: "Title must be at most 64 characters"
+          }})}
         />
-        {titleError && <p>{titleError}</p>}
+        {errors.title && <p>{errors.title.message}</p>}
       </div>
       <div>
         <textarea
           className={styles.textarea}
           placeholder="Content"
-          value={content}
-          onChange={(e) => setContent(e.target.value)}
-        >
-          {" "}
-        </textarea>
-        {contentError && <p>{contentError}</p>}
-        <p className={styles.counter}>
-          {content.length} / 500
-        </p>
+          maxLength={500}
+          {...register("content",{required:{
+            value:true,
+            message: "Content  is required"
+          }
+        })}
+        />  
+        <p className={styles.counter}>{content.length} / 500</p>
       </div>
 
       <div>
@@ -110,19 +76,24 @@ export default function CreateNoteForm({
           className={styles.input}
           type="text"
           placeholder="Tags"
-          value={tags}
-          onChange={(e) => setTags(e.target.value)}
+          {...register("tags",{
+            validate: (value) => {
+              const tags = value
+              .split(",")
+              .map((tag) => tag.trim())
+              .filter((tag) => !!tag)
+              return tags.length > 5 ? "You can only add up to 5 tags" : true
+            }
+          })}
         ></input>
-        {tagsError && <p>{tagsError}</p>}
+        {errors.tags && <p>{errors.tags.message}</p>}
       </div>
 
       <div>
         <label>
           <input
             className={styles.input}
-            type="checkbox"
-            checked={hidden}
-            onChange={(e) => setHidden(e.target.checked)}
+            type="checkbox" {...register("hidden")}
           ></input>
           Hidden
         </label>
@@ -133,8 +104,9 @@ export default function CreateNoteForm({
         type="submit"
         disabled={submitting}
       >
-        {submitting ? "Adding..." : "Add Note"}
+        Add Note
       </button>
+      {submitting && <p>Adding...</p>}
     </form>
   )
 }
