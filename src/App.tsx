@@ -13,54 +13,65 @@ function App() {
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      fetch("http://localhost:5173/notes")
-        .then((res) => {
-          if (!res.ok) throw new Error(`HTTP ${res.status}`)
-          return res.json()
+        fetch("http://localhost:3000/notes")
+            .then((res) => {
+                if (!res.ok) {
+                    throw new Error(`Сервер вернул ошибку ${res.status}`)
+                }
+                return res.json()
+            })
+            .then((data: NoteDTO[]) => {
+                setNotes(data.map(mapNoteFromDTO))
+            })
+            .catch((err) => {
+                setError(err.message === "Failed to fetch"
+            ? "Не удалось подключиться к серверу."
+            : err.message || "Что-то пошло не так")
+            })
+            .finally(() => {
+                setLoading(false)
+            })
+    }, [])
+
+  const handleSubmit = (note: Omit<Note, "id">) => {
+        setSubmitting(true)
+        setError(null)
+
+        fetch("http://localhost:3000/notes", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(note),
         })
-        .then((data: NoteDTO[]) =>
-          setNotes(data.map(mapNoteFromDTO))
-        )
-        .catch((err) => setError(err.message))
-        .finally(() => setLoading(false))
-    }, 100)
-
-    return () => clearTimeout(timer)
-  }, [])
-
-  const handleSubmit = (note: Omit <Note, "id">) => {
-    setSubmitting(true)
-    fetch("http://localhost:5173/notes", {
-      method: "Post",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(note),
-    })
-      .then((res) => res.json())
-      .then((note: NoteDTO) => {
-        setTimeout(() => {
-          setNotes((prev) => [
-            ...prev,
-            mapNoteFromDTO(note),
-          ])
-          setSubmitting(false)
-        }, 1000)
-      })
-  }
+            .then((res) => {
+                if (!res.ok) {
+                    throw new Error(`Сервер вернул ошибку ${res.status}`)
+                }
+                return res.json()
+            })
+            .then((created: NoteDTO) => {
+                setNotes((prev) => [...prev, mapNoteFromDTO(created)])
+            })
+            .catch((err) => {
+                setError(err.message || "Что-то пошло не так")
+            })
+            .finally(() => {
+                setSubmitting(false)
+            })
+    }
   const handleDelete = (id: string) => {
-    fetch(`http://localhost:5173/notes/${id}`, {
-      method: "Delete",
-    })
-      .then((res) => {
-        if (!res.ok) throw new Error("Failed to delete")
-        setNotes((prev) =>
-          prev.filter((note) => note.id !== id)
-        )
-      })
-      .catch((err) => console.error(err))
-  }
+        setError(null)
+
+        fetch(`http://localhost:3000/notes/${id}`, { method: "DELETE" })
+            .then((res) => {
+                if (!res.ok) {
+                    throw new Error(`Сервер вернул ошибку ${res.status}`)
+                }
+                setNotes((prev) => prev.filter((note) => note.id !== id))
+            })
+            .catch((err) => {
+                setError(err.message || "Что-то пошло не так")
+            })
+    }
   return (
     <div className={styles.page}>
       <h1 className={styles.title}>Notes</h1>

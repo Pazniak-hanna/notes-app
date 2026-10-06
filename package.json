@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "db": "json-server --watch db.json --port 5173",
+    "db": "json-server --watch db.json --port 3000",
     "start": "concurrently \"npm run dev\" \"npm run db\"",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
