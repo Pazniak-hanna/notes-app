@@ -1,9 +1,10 @@
 import { useState, useEffect } from "react"
-import type { Note, NoteDTO } from "./types"
+import type { Note, NoteDTO, NoteFilters } from "./types"
 import NoteCard from "./NoteCard"
 import CreateNoteForm from "./CreateNoteForm"
 import { mapNoteFromDTO } from "./utils"
 import styles from "./NoteCard.module.css"
+import NoteFilterForm from "./NoteFilterForm"
 
 function App() {
   const [notes, setNotes] = useState<Note[]>([])
@@ -12,8 +13,21 @@ function App() {
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
+  const [filters, setFilters] =  useState<NoteFilters>({
+    showHidden: ()=>{},
+  })
+
+  const handleFilterChange = (filter: string, apply: (param: URLSearchParams) => void) => {
+    setFilters((prev) => ({...prev,[filter]:apply}))
+  }
+
+  //console.log(filters)
+
   useEffect(() => {
-        fetch("http://localhost:3000/notes")
+        const params = new URLSearchParams()
+        Object.values(filters).forEach((apply) => apply(params))
+
+        fetch(`http://localhost:3000/notes?${params.toString()}`)
             .then((res) => {
                 if (!res.ok) {
                     throw new Error(`Сервер вернул ошибку ${res.status}`)
@@ -31,7 +45,7 @@ function App() {
             .finally(() => {
                 setLoading(false)
             })
-    }, [])
+    }, [filters])
 
   const handleSubmit = (note: Omit<Note, "id">) => {
         setSubmitting(true)
@@ -49,7 +63,7 @@ function App() {
                 return res.json()
             })
             .then((created: NoteDTO) => {
-                setNotes((prev) => [...prev, mapNoteFromDTO(created)])
+                setNotes((prev) => [mapNoteFromDTO(created),...prev])
             })
             .catch((err) => {
                 setError(err.message || "Что-то пошло не так")
@@ -79,6 +93,9 @@ function App() {
         onSubmit={handleSubmit}
         submitting={submitting}
       />
+
+      <NoteFilterForm onFilterChange={handleFilterChange}/>
+
       {loading && <p>Loading...</p>}
       {error && <p>Error: {error}</p>}
       {!loading &&

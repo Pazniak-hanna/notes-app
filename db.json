@@ -1,139 +1,58 @@
 {
   "notes": [
     {
-      "id": "NhS4OyB5fpk",
       "title": "1",
-      "content": "do",
-      "createdAt": "2026-09-25T22:18:48.632Z",
-      "hidden": false,
-      "tags": [
-        "today"
-      ]
-    },
-    {
-      "id": "k-feNSw80rs",
-      "title": "2",
-      "content": "sleep",
-      "createdAt": "2026-09-25T22:19:08.963Z",
-      "hidden": false,
-      "tags": [
-        "now"
-      ]
-    },
-    {
-      "id": "N4opu_HukOA",
-      "title": "3",
-      "content": "fix",
-      "createdAt": "2026-09-25T22:31:52.942Z",
-      "hidden": false,
-      "tags": [
-        "now today"
-      ]
-    },
-    {
-      "id": "ncjdm5BwCbk",
-      "title": "4",
-      "content": "oh",
-      "createdAt": "2026-09-25T22:32:10.634Z",
+      "content": "q",
+      "createdAt": "2026-10-07T21:10:56.346Z",
       "hidden": true,
       "tags": [
-        "tp pt"
-      ]
-    },
-    {
-      "title": "9",
-      "content": "dfh     hjhj           fkd fkdjl",
-      "createdAt": "2026-09-29T19:31:11.733Z",
-      "hidden": false,
-      "tags": [
-        "1",
-        "2",
-        "3",
-        "jhk",
         "1"
       ],
-      "id": "JO99aHKvT3s"
+      "id": "KoKDIkTedwo"
     },
     {
-      "title": "9",
-      "content": "dfh     hjhj           fkd fkdjl",
-      "createdAt": "2026-09-29T19:31:19.840Z",
+      "title": "a",
+      "content": "a",
+      "createdAt": "2026-10-07T21:19:07.555Z",
       "hidden": false,
       "tags": [
-        "1",
-        "2",
-        "3",
-        "jhk",
-        "1"
+        "a"
       ],
-      "id": "ZGjDOJaWwLY"
+      "id": "7fsFH2u07rM"
     },
     {
-      "title": "9",
-      "content": "dfh     hjhj           fkd fkdjl",
-      "createdAt": "2026-09-29T19:32:52.042Z",
+      "title": "212",
+      "content": "2",
+      "createdAt": "2026-10-07T21:20:16.992Z",
       "hidden": false,
       "tags": [
-        "1",
-        "2",
-        "3",
-        "jhk",
-        "1"
+        "12"
       ],
-      "id": "dxB4zVNoTOY"
+      "id": "cAyYMRhFm6E"
     },
     {
-      "title": "3",
-      "content": "222222",
-      "createdAt": "2026-09-29T19:33:03.954Z",
+      "title": "Note 1",
+      "content": "1",
+      "createdAt": "2026-10-08T21:42:55.416Z",
       "hidden": false,
-      "tags": [
-        "2"
-      ],
-      "id": "_xLH5UTbU2g"
+      "tags": [],
+      "id": "4t9ej-Pj3_M"
     },
     {
-      "title": "e",
-      "content": "ee           eee e e e e",
-      "createdAt": "2026-09-29T19:33:27.329Z",
+      "title": "Note 2",
+      "content": "q",
+      "createdAt": "2026-10-08T21:43:26.591Z",
       "hidden": false,
-      "tags": [
-        "e"
-      ],
-      "id": "xpNERq7apEU"
+      "tags": [],
+      "id": "TYI7_EAI07o"
     },
     {
-      "title": "fr",
-      "content": "e",
-      "createdAt": "2026-09-29T19:54:24.538Z",
+      "title": "Note 3",
+      "content": "2",
+      "createdAt": "2026-10-08T21:43:44.431Z",
       "hidden": false,
-      "tags": [
-        "r"
-      ],
-      "id": "0wF8oToG6fE"
-    },
-    {
-      "title": "123",
-      "content": "e          g hh",
-      "createdAt": "2026-09-29T19:59:16.453Z",
-      "hidden": false,
-      "tags": [
-        "1"
-      ],
-      "id": "7K8HWcLqH6Q"
-    },
-    {
-      "title": "1",
-      "content": "3",
-      "createdAt": "2026-09-29T19:59:49.384Z",
-      "hidden": false,
-      "tags": [
-        "1",
-        "2",
-        "3",
-        "4"
-      ],
-      "id": "u9kN_NIuovM"
+      "tags": [],
+      "id": "1ahSULISwr8"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
