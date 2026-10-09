@@ -25,6 +25,7 @@ export default function CreateNoteForm({
       reset,
       watch,
       control,
+      trigger,
       formState: {errors},
     } = useForm<CreateNoteFormValues>({
       mode:"onChange",
@@ -35,7 +36,15 @@ export default function CreateNoteForm({
       tags: [{ value: "" }],
     },
     })
-    const {fields: tagFields,  append,  remove,} = useFieldArray({control,  name: "tags",})
+    const {fields: tagFields,  append,  remove,} = useFieldArray({
+      control,  
+      name: "tags",
+      rules: {
+        validate: {
+        minTags: (tags) => tags.length >= 1 || "At least one tag is required",
+        maxTags: (tags) => tags.length <= 5 || "You can only add up to 5 tags",
+        },
+        },})
 
 
   const handleFormSubmit: SubmitHandler<CreateNoteFormValues> = (data) => {
@@ -96,17 +105,31 @@ export default function CreateNoteForm({
                 : `Tag ${index} cannot be empty`,
           })}
           />
-          <button type="button" onClick={() => remove(index)}>
+          <button type="button" onClick={() => {
+                  remove(index)
+                  setTimeout(() => {
+                    trigger("tags")
+                  }, 0)
+                }}>
                 Remove this tag {index +1}
           </button>
-          {errors.tags?.[index]?.value?.message}
+          
         </div>
       ))}
       <button type="button" onClick={() => append({ value: "" })}>
         Add tag
       </button>
         
-      {errors.tags && <p>{errors.tags.message}</p>}
+      {errors.tags?.root?.type === "maxTags" && (
+          <p style={{ color: "red", fontSize: "12px" }}>
+            {errors.tags.root.message}
+          </p>
+        )}
+        {errors.tags?.root?.type === "minTags" && (
+          <p style={{ color: "red", fontSize: "12px" }}>
+            {errors.tags.root.message}
+          </p>
+        )}
       </div>
 
       <div>
