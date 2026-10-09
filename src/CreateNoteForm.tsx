@@ -1,6 +1,6 @@
 import type { Note } from "./types"
 import styles from "./NoteCard.module.css"
-import {useForm,type SubmitHandler} from "react-hook-form"
+import {useForm,type SubmitHandler,useFieldArray} from "react-hook-form"
 
 interface Props {
   onSubmit: (note: Omit<Note, "id">) => void
@@ -11,7 +11,9 @@ type CreateNoteFormValues={
   title: string
   content: string
   hidden: boolean
-  tags: string
+  tags: {
+    value: string
+  }[]
 }
 
 export default function CreateNoteForm({
@@ -22,10 +24,19 @@ export default function CreateNoteForm({
       handleSubmit,
       reset,
       watch,
+      control,
       formState: {errors},
     } = useForm<CreateNoteFormValues>({
       mode:"onChange",
+      defaultValues: {
+      title: "",
+      content: "",
+      hidden: false,
+      tags: [{ value: "" }],
+    },
     })
+    const {fields: tagFields,  append,  remove,} = useFieldArray({control,  name: "tags",})
+
 
   const handleFormSubmit: SubmitHandler<CreateNoteFormValues> = (data) => {
     onSubmit({
@@ -33,7 +44,9 @@ export default function CreateNoteForm({
       content: data.content.trim(),
       createdAt: new Date(),
       hidden: data.hidden,
-      tags: data.tags.split(",").map((tag) => tag.trim()).filter(tag => !!tag)
+      tags: data.tags
+        .map((tag) => tag.value.trim())
+        .filter(Boolean),
     })
     reset()
   }
@@ -72,21 +85,28 @@ export default function CreateNoteForm({
       </div>
 
       <div>
-        <input
-          className={styles.input}
-          type="text"
-          placeholder="Tags"
-          {...register("tags",{
-            validate: (value) => {
-              const tags = value
-              .split(",")
-              .map((tag) => tag.trim())
-              .filter((tag) => !!tag)
-              return tags.length > 5 ? "You can only add up to 5 tags" : true
-            }
+        <label>Tags</label>
+        {tagFields.map((field, index) => (
+        <div key={field.id}>
+          <input type="text" placeholder={`Tag ${index + 1}`}
+            {...register(`tags.${index}.value`, {
+            validate: (value) =>
+              value.trim().length > 0
+                ? true
+                : `Tag ${index} cannot be empty`,
           })}
-        ></input>
-        {errors.tags && <p>{errors.tags.message}</p>}
+          />
+          <button type="button" onClick={() => remove(index)}>
+                Remove this tag {index +1}
+          </button>
+          {errors.tags?.[index]?.value?.message}
+        </div>
+      ))}
+      <button type="button" onClick={() => append({ value: "" })}>
+        Add tag
+      </button>
+        
+      {errors.tags && <p>{errors.tags.message}</p>}
       </div>
 
       <div>
