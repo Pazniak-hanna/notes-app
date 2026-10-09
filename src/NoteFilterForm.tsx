@@ -35,11 +35,25 @@ export default function NoteFilterForm({onFilterChange}: Props){
         })
     }
 
+    const [showElderNotes,setShowElderNotes]=useState(false)
+    const handleShowElderNotes=(
+        e:React.ChangeEvent<HTMLInputElement>
+    )=>{
+        setShowElderNotes(e.target.checked)
+        onFilterChange("sort",(params) => {
+            
+                params.set("_sort", e.target.checked ? "createdAt" : "-createdAt")
+            
+        })
+    }
+
 
     return (<div>Filters
         <input type="text" placeholder="Search" value={search} onChange={handleSearchChange}/>
         <input type="checkbox" checked={showHidden} onChange={handleShowHiddenChange}/>
         Show hidden
+        <input type="checkbox" checked={showElderNotes} onChange={handleShowElderNotes}/>
+        Show elder Notes
 
     </div>)
 }

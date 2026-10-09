@@ -53,6 +53,46 @@
       "hidden": false,
       "tags": [],
       "id": "1ahSULISwr8"
+    },
+    {
+      "title": "123",
+      "content": "weqwe",
+      "createdAt": "2026-10-09T17:01:09.950Z",
+      "hidden": true,
+      "tags": [
+        "a",
+        "b",
+        "c"
+      ],
+      "id": "dCozO7PDCOI"
+    },
+    {
+      "title": "9",
+      "content": "content",
+      "createdAt": "2026-10-09T17:03:02.463Z",
+      "hidden": false,
+      "tags": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "id": "KYLRQ_yDC_Q"
+    },
+    {
+      "title": "note 999",
+      "content": "23424",
+      "createdAt": "2026-10-09T17:04:03.482Z",
+      "hidden": false,
+      "tags": [
+        "2",
+        "23",
+        "3",
+        "4",
+        "9"
+      ],
+      "id": "mnsQxgwJd0U"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

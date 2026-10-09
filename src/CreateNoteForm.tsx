@@ -99,6 +99,7 @@ export default function CreateNoteForm({
         </label>
       </div>
 
+
       <button
         className={styles.button}
         type="submit"

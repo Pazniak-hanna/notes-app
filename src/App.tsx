@@ -15,6 +15,10 @@ function App() {
 
   const [filters, setFilters] =  useState<NoteFilters>({
     showHidden: ()=>{},
+    sort: (params) => {
+      params.set("_sort", "-createdAt") 
+    },
+    showElderNotes:() => {}
   })
 
   const handleFilterChange = (filter: string, apply: (param: URLSearchParams) => void) => {
@@ -98,6 +102,11 @@ function App() {
 
       {loading && <p>Loading...</p>}
       {error && <p>Error: {error}</p>}
+
+      {!loading && !error && notes.length === 0 && (
+        <p>Заметок не найдено</p>
+      )}
+      
       {!loading &&
         !error &&
         notes.map((note) => (
