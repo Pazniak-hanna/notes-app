@@ -33,7 +33,7 @@ export default function CreateNoteForm({
       title: "",
       content: "",
       hidden: false,
-      tags: [{ value: "" }],
+      tags: [{ value: "Not specified" }],
     },
     })
     const {fields: tagFields,  append,  remove,} = useFieldArray({
@@ -96,8 +96,8 @@ export default function CreateNoteForm({
       <div>
         <label>Tags</label>
         {tagFields.map((field, index) => (
-        <div key={field.id}>
-          <input type="text" placeholder={`Tag ${index + 1}`}
+        <div key={field.id} style={{ display: "flex", marginTop: "8px"}}>
+          <input type="text" className={styles.input} placeholder={`Tag ${index + 1}`}
             {...register(`tags.${index}.value`, {
             validate: (value) =>
               value.trim().length > 0
@@ -105,18 +105,20 @@ export default function CreateNoteForm({
                 : `Tag ${index} cannot be empty`,
           })}
           />
-          <button type="button" onClick={() => {
-                  remove(index)
-                  setTimeout(() => {
-                    trigger("tags")
-                  }, 0)
-                }}>
-                Remove this tag {index +1}
+          {tagFields.length > 1 && (
+            <button type="button" className={styles.button} onClick={() => {
+                    remove(index)
+                    setTimeout(() => {
+                      trigger("tags")
+                    }, 0)
+                  }}>
+                  Remove this tag {index +1}
           </button>
+        )}
           
         </div>
       ))}
-      <button type="button" onClick={() => append({ value: "" })}>
+      <button type="button" className={styles.button} onClick={() => append({ value: "" })}>
         Add tag
       </button>
         

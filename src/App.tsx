@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react"
+import { useState, useEffect} from "react"
 import type { Note, NoteDTO, NoteFilters } from "./types"
 import NoteCard from "./NoteCard"
 import CreateNoteForm from "./CreateNoteForm"
@@ -8,6 +8,8 @@ import NoteFilterForm from "./NoteFilterForm"
 
 function App() {
   const [notes, setNotes] = useState<Note[]>([])
+  const [allNotes, setAllNotes] = useState<Note[]>([])
+  const [selectedTags, setSelectedTags] = useState<string[]>([])
 
   const [loading, setLoading] = useState(true)
   const [submitting, setSubmitting] = useState(false)
@@ -18,7 +20,26 @@ function App() {
     sort: (params) => {
       params.set("_sort", "-createdAt") 
     },
-    showElderNotes:() => {}
+    showElderNotes:() => {},
+    tags: () => {}
+  })
+
+  useEffect(() => {
+    fetch("http://localhost:3000/notes")
+      .then((res) => res.json())
+      .then((data: NoteDTO[]) => {
+        setAllNotes(data.map(mapNoteFromDTO))
+      })
+      .catch((err) => console.error(err))
+  }, [notes.length])
+
+  const availableTags: string[] = []
+  allNotes.forEach((note) => {
+    note.tags.forEach((tag) => {
+      if (!availableTags.includes(tag)) {
+        availableTags.push(tag)
+      }
+    })
   })
 
   const handleFilterChange = (filter: string, apply: (param: URLSearchParams) => void) => {
@@ -68,6 +89,7 @@ function App() {
             })
             .then((created: NoteDTO) => {
                 setNotes((prev) => [mapNoteFromDTO(created),...prev])
+                setAllNotes((prev) => [mapNoteFromDTO(created), ...prev])
             })
             .catch((err) => {
                 setError(err.message || "Что-то пошло не так")
@@ -90,6 +112,10 @@ function App() {
                 setError(err.message || "Что-то пошло не так")
             })
     }
+    const filteredNotes = notes.filter((note) => {
+        if (selectedTags.length === 0) return true
+        return note.tags.some((tag) => selectedTags.includes(tag))
+    })
   return (
     <div className={styles.page}>
       <h1 className={styles.title}>Notes</h1>
@@ -98,18 +124,22 @@ function App() {
         submitting={submitting}
       />
 
-      <NoteFilterForm onFilterChange={handleFilterChange}/>
+      <NoteFilterForm 
+        availableTags={availableTags} 
+        onFilterChange={handleFilterChange} 
+        onTagsChange={setSelectedTags}
+      />
 
       {loading && <p>Loading...</p>}
       {error && <p>Error: {error}</p>}
 
-      {!loading && !error && notes.length === 0 && (
+      {!loading && !error && filteredNotes.length === 0 && (
         <p>Заметок не найдено</p>
       )}
-      
+
       {!loading &&
         !error &&
-        notes.map((note) => (
+        filteredNotes.map((note) => (
           <NoteCard
             key={note.id}
             note={note}

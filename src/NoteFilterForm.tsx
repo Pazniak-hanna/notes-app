@@ -1,13 +1,16 @@
 import {useState} from "react"
+import styles from "./NoteCard.module.css"
 
 interface Props{
+    availableTags: string[],
     onFilterChange:(
         filter: string,
         apply: (params: URLSearchParams) => void
     ) => void
+    onTagsChange: (tags: string[]) => void
 }
 
-export default function NoteFilterForm({onFilterChange}: Props){
+export default function NoteFilterForm({onFilterChange,availableTags,onTagsChange}: Props){
 
     const [search,setSearch] = useState("")
     const handleSearchChange = (
@@ -47,13 +50,48 @@ export default function NoteFilterForm({onFilterChange}: Props){
         })
     }
 
+    const [selectedTags, setSelectedTags] = useState<string[]>([])
+    const handleTagToggle = (tag: string) => {
+        const updatedTags = selectedTags.includes(tag)
+            ? selectedTags.filter((t) => t !== tag)
+            : [...selectedTags, tag]
+
+        setSelectedTags(updatedTags)
+        onTagsChange(updatedTags)
+    }
+    
 
     return (<div>Filters
-        <input type="text" placeholder="Search" value={search} onChange={handleSearchChange}/>
-        <input type="checkbox" checked={showHidden} onChange={handleShowHiddenChange}/>
-        Show hidden
-        <input type="checkbox" checked={showElderNotes} onChange={handleShowElderNotes}/>
-        Show elder Notes
+        <input type="text" className={styles.input} placeholder="Search" value={search} onChange={handleSearchChange}/>
+        <label>
+            <input type="checkbox" checked={showHidden} onChange={handleShowHiddenChange}/>
+            Show hidden
+        </label>
+       
+        <label>
+            <input type="checkbox" checked={showElderNotes} onChange={handleShowElderNotes}/>
+            Show elder Notes
+        </label>
 
-    </div>)
+        <div className={styles.container}>
+        <p className={styles.noMargin}>Filter by Tags:</p>
+    
+        <div className={styles.row}>
+            {availableTags.map((tag) => {
+                const isChecked = selectedTags.includes(tag)
+                return (
+                <label key={tag}>
+                    <input
+                        type="checkbox"
+                        checked={isChecked}
+                        onChange={() => handleTagToggle(tag)}
+                    />
+                    {tag}
+                </label>
+                )
+            })}
+        </div>
+    </div>
+    </div>
+    )
 }
