@@ -1,52 +1,52 @@
-import {useState} from "react"
+import { useState } from "react"
 import styles from "./NoteCard.module.css"
 
-interface Props{
+interface Props {
     availableTags: string[],
-    onFilterChange:(
+    onFilterChange: (
         filter: string,
         apply: (params: URLSearchParams) => void
     ) => void
     onTagsChange: (tags: string[]) => void
 }
 
-export default function NoteFilterForm({onFilterChange,availableTags,onTagsChange}: Props){
+export default function NoteFilterForm({ onFilterChange, availableTags, onTagsChange }: Props) {
 
-    const [search,setSearch] = useState("")
+    const [search, setSearch] = useState("")
     const handleSearchChange = (
         e: React.ChangeEvent<HTMLInputElement>
-    )=>{
+    ) => {
         setSearch(e.target.value)
         onFilterChange("search", (params) => {
             const value = e.target.value.trim()
-        if (value){
-            params.set("title:contains",value)
-        }
-    })
-    }
-
-    const [showHidden,setShowHidden] = useState(true)
-    const handleShowHiddenChange = (
-        e: React.ChangeEvent<HTMLInputElement>
-    )=>{
-        setShowHidden(e.target.checked)
-    
-        onFilterChange("showHidden", (params) => {
-            if (!e.target.checked){
-                params.set("hidden","false")
+            if (value) {
+                params.set("title:contains", value)
             }
         })
     }
 
-    const [showElderNotes,setShowElderNotes]=useState(false)
-    const handleShowElderNotes=(
-        e:React.ChangeEvent<HTMLInputElement>
-    )=>{
+    const [showHidden, setShowHidden] = useState(true)
+    const handleShowHiddenChange = (
+        e: React.ChangeEvent<HTMLInputElement>
+    ) => {
+        setShowHidden(e.target.checked)
+
+        onFilterChange("showHidden", (params) => {
+            if (!e.target.checked) {
+                params.set("hidden", "false")
+            }
+        })
+    }
+
+    const [showElderNotes, setShowElderNotes] = useState(false)
+    const handleShowElderNotes = (
+        e: React.ChangeEvent<HTMLInputElement>
+    ) => {
         setShowElderNotes(e.target.checked)
-        onFilterChange("sort",(params) => {
-            
-                params.set("_sort", e.target.checked ? "createdAt" : "-createdAt")
-            
+        onFilterChange("sort", (params) => {
+
+            params.set("_sort", e.target.checked ? "createdAt" : "-createdAt")
+
         })
     }
 
@@ -59,39 +59,51 @@ export default function NoteFilterForm({onFilterChange,availableTags,onTagsChang
         setSelectedTags(updatedTags)
         onTagsChange(updatedTags)
     }
-    
+
 
     return (<div>Filters
-        <input type="text" className={styles.input} placeholder="Search" value={search} onChange={handleSearchChange}/>
+        <input type="text" className={styles.input} placeholder="Search" value={search} onChange={handleSearchChange} />
         <label>
-            <input type="checkbox" checked={showHidden} onChange={handleShowHiddenChange}/>
+            <input type="checkbox" checked={showHidden} onChange={handleShowHiddenChange} />
             Show hidden
         </label>
-       
+
         <label>
-            <input type="checkbox" checked={showElderNotes} onChange={handleShowElderNotes}/>
+            <input type="checkbox" checked={showElderNotes} onChange={handleShowElderNotes} />
             Show elder Notes
         </label>
 
         <div className={styles.container}>
-        <p className={styles.noMargin}>Filter by Tags:</p>
-    
-        <div className={styles.row}>
-            {availableTags.map((tag) => {
-                const isChecked = selectedTags.includes(tag)
-                return (
-                <label key={tag}>
-                    <input
-                        type="checkbox"
-                        checked={isChecked}
-                        onChange={() => handleTagToggle(tag)}
-                    />
-                    {tag}
-                </label>
-                )
-            })}
+            <p className={styles.noMargin}>Filter by Tags:</p>
+
+            <div className={styles.row}>
+                {availableTags.map((tag) => {
+                    const isChecked = selectedTags.includes(tag)
+                    return (
+                        <label key={tag}>
+                            <input
+                                type="checkbox"
+                                checked={isChecked}
+                                onChange={() => handleTagToggle(tag)}
+                            />
+                            {tag}
+                        </label>
+                    )
+                })}
+            </div>
+            {selectedTags.length > 0 && (
+                <button
+                    type="button"
+                    className={styles.button}
+                    onClick={() => {
+                        setSelectedTags([])
+                        onTagsChange([])
+                    }}
+                >
+                    Clear tags
+                </button>
+            )}
         </div>
-    </div>
     </div>
     )
 }

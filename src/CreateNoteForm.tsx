@@ -1,13 +1,13 @@
 import type { Note } from "./types"
 import styles from "./NoteCard.module.css"
-import {useForm,type SubmitHandler,useFieldArray} from "react-hook-form"
+import { useForm, type SubmitHandler, useFieldArray } from "react-hook-form"
 
 interface Props {
   onSubmit: (note: Omit<Note, "id">) => void
   submitting?: boolean
 }
 
-type CreateNoteFormValues={
+type CreateNoteFormValues = {
   title: string
   content: string
   hidden: boolean
@@ -20,31 +20,32 @@ export default function CreateNoteForm({
   onSubmit,
   submitting,
 }: Props) {
-  const {register,
-      handleSubmit,
-      reset,
-      watch,
-      control,
-      trigger,
-      formState: {errors},
-    } = useForm<CreateNoteFormValues>({
-      mode:"onChange",
-      defaultValues: {
+  const { register,
+    handleSubmit,
+    reset,
+    watch,
+    control,
+    trigger,
+    formState: { errors },
+  } = useForm<CreateNoteFormValues>({
+    mode: "onChange",
+    defaultValues: {
       title: "",
       content: "",
       hidden: false,
       tags: [{ value: "Not specified" }],
     },
-    })
-    const {fields: tagFields,  append,  remove,} = useFieldArray({
-      control,  
-      name: "tags",
-      rules: {
-        validate: {
+  })
+  const { fields: tagFields, append, remove, } = useFieldArray({
+    control,
+    name: "tags",
+    rules: {
+      validate: {
         minTags: (tags) => tags.length >= 1 || "At least one tag is required",
         maxTags: (tags) => tags.length <= 5 || "You can only add up to 5 tags",
-        },
-        },})
+      },
+    },
+  })
 
 
   const handleFormSubmit: SubmitHandler<CreateNoteFormValues> = (data) => {
@@ -55,7 +56,8 @@ export default function CreateNoteForm({
       hidden: data.hidden,
       tags: data.tags
         .map((tag) => tag.value.trim())
-        .filter(Boolean),
+        .filter(Boolean)
+        .filter((tag, index, arr) => arr.indexOf(tag) === index),
     })
     reset()
   }
@@ -68,14 +70,16 @@ export default function CreateNoteForm({
           className={styles.input}
           type="text"
           placeholder="Title"
-        
-          {...register("title",{required:{
-            value: true, message:"Title is required"
-          },
-          maxLength:{
-            value: 64,
-            message: "Title must be at most 64 characters"
-          }})}
+
+          {...register("title", {
+            required: {
+              value: true, message: "Title is required"
+            },
+            maxLength: {
+              value: 64,
+              message: "Title must be at most 64 characters"
+            }
+          })}
         />
         {errors.title && <p>{errors.title.message}</p>}
       </div>
@@ -84,45 +88,48 @@ export default function CreateNoteForm({
           className={styles.textarea}
           placeholder="Content"
           maxLength={500}
-          {...register("content",{required:{
-            value:true,
-            message: "Content  is required"
-          }
-        })}
-        />  
+          {...register("content", {
+            required: {
+              value: true,
+              message: "Content  is required"
+            }
+          })}
+        />
         <p className={styles.counter}>{content.length} / 500</p>
       </div>
 
       <div>
         <label>Tags</label>
         {tagFields.map((field, index) => (
-        <div key={field.id} style={{ display: "flex", marginTop: "8px"}}>
-          <input type="text" className={styles.input} placeholder={`Tag ${index + 1}`}
-            {...register(`tags.${index}.value`, {
-            validate: (value) =>
-              value.trim().length > 0
-                ? true
-                : `Tag ${index} cannot be empty`,
-          })}
-          />
-          {tagFields.length > 1 && (
-            <button type="button" className={styles.button} onClick={() => {
-                    remove(index)
-                    setTimeout(() => {
-                      trigger("tags")
-                    }, 0)
-                  }}>
-                  Remove this tag {index +1}
-          </button>
-        )}
-          
-        </div>
-      ))}
-      <button type="button" className={styles.button} onClick={() => append({ value: "" })}>
-        Add tag
-      </button>
-        
-      {errors.tags?.root?.type === "maxTags" && (
+          <div key={field.id} style={{ display: "flex", marginTop: "8px" }}>
+            <input type="text" className={styles.input} placeholder={`Not specified`} maxLength={100}
+              {...register(`tags.${index}.value`, {
+                validate: (value) =>
+                  value.trim().length > 0
+                    ? true
+                    : `Tag ${index} cannot be empty`
+                ,
+              })}
+            />
+            {tagFields.length > 1 && (
+              <button type="button" className={styles.button} onClick={() => {
+                remove(index)
+                setTimeout(() => {
+                  trigger("tags")
+                }, 0)
+              }}>
+                Remove this tag {index + 1}
+              </button>
+            )}
+
+          </div>
+        ))}
+        {tagFields.length < 5 &&
+          <button type="button" className={styles.button} onClick={() => append({ value: "" })}>
+            Add tag
+          </button>}
+
+        {errors.tags?.root?.type === "maxTags" && (
           <p style={{ color: "red", fontSize: "12px" }}>
             {errors.tags.root.message}
           </p>
