@@ -1,7 +1,15 @@
 {
+  "users": [
+    {
+      "id": "x2",
+      "email": "admin@mail.com",
+      "password": "admin"
+    }
+  ],
   "notes": [
     {
-      "title": "огрпорполпорп",
+      "title": "note1",
+      "authorId": "x1",
       "content": "1\n2\n3\n4\n\n\n6\n7",
       "createdAt": "2026-10-15T10:38:04.802Z",
       "hidden": true,
@@ -15,7 +23,8 @@
       "id": "aUx6QF_0LB8"
     },
     {
-      "title": "123",
+      "title": "note2",
+      "authorId": "x2",
       "content": "234",
       "createdAt": "2026-10-17T16:30:05.030Z",
       "hidden": true,
@@ -29,7 +38,8 @@
       "id": "sZFbXtzn55E"
     },
     {
-      "title": "9876",
+      "title": "note3",
+      "authorId": "x1",
       "content": "9876",
       "createdAt": "2026-10-17T16:30:24.616Z",
       "hidden": false,
@@ -41,7 +51,8 @@
       "id": "vVvxLdf7iG4"
     },
     {
-      "title": "ddd",
+      "title": "note4",
+      "authorId": "x2",
       "content": "dfd",
       "createdAt": "2026-10-17T16:30:38.513Z",
       "hidden": false,
@@ -51,7 +62,8 @@
       "id": "xFnFXoHV1_E"
     },
     {
-      "title": "uytre",
+      "title": "note5",
+      "authorId": "x1",
       "content": "iuytre",
       "createdAt": "2026-10-17T16:34:13.731Z",
       "hidden": true,
@@ -61,7 +73,8 @@
       "id": "ThFu_DLQuqY"
     },
     {
-      "title": "уу",
+      "title": "note6",
+      "authorId": "x2",
       "content": "ууу",
       "createdAt": "2026-10-17T16:37:44.814Z",
       "hidden": false,
@@ -71,105 +84,15 @@
       "id": "LlgkhMJNsIg"
     },
     {
-      "title": "dad",
-      "content": "mam",
-      "createdAt": "2026-10-17T16:49:11.921Z",
-      "hidden": false,
+      "title": "helloword",
+      "authorId": "x1",
+      "content": "hi hanna\ni am glad to see you",
+      "createdAt": "2026-10-20T21:46:14.948Z",
+      "hidden": true,
       "tags": [
-        "Not specified",
-        "aaa"
+        "Not specified"
       ],
-      "id": "fUIvp4MsVFM"
-    },
-    {
-      "title": "1",
-      "content": "1",
-      "createdAt": "2026-10-17T17:01:43.978Z",
-      "hidden": false,
-      "tags": [
-        "Not specified",
-        "1"
-      ],
-      "id": "Iy1emZAyNGA"
-    },
-    {
-      "title": "df",
-      "content": "dfdsfdsfd\ndf\n\ndf",
-      "createdAt": "2026-10-17T19:10:32.683Z",
-      "hidden": false,
-      "tags": [
-        "Not specified",
-        "f",
-        "fd",
-        "fds",
-        "mm mm"
-      ],
-      "id": "w0XCModVNo4"
-    },
-    {
-      "title": "df",
-      "content": "df",
-      "createdAt": "2026-10-17T19:11:02.574Z",
-      "hidden": false,
-      "tags": [
-        "Not specified",
-        "df",
-        "434"
-      ],
-      "id": "MKgi9my7zSY"
-    },
-    {
-      "title": "23",
-      "content": "34",
-      "createdAt": "2026-10-17T19:15:48.115Z",
-      "hidden": false,
-      "tags": [
-        "Not specified",
-        "33",
-        "333",
-        "3333"
-      ],
-      "id": "5YY95-aD2cM"
-    },
-    {
-      "title": "2",
-      "content": "2",
-      "createdAt": "2026-10-17T19:23:29.636Z",
-      "hidden": false,
-      "tags": [
-        "Not specifiedyle={{ display: \"flex\", mar"
-      ],
-      "id": "BD1k3kEIPGA"
-    },
-    {
-      "title": "2",
-      "content": "2",
-      "createdAt": "2026-10-17T19:23:47.393Z",
-      "hidden": false,
-      "tags": [
-        "Not specifiedyle={{ display: \"flex\", marginTop: \"8px\" }}>             <input type=\"text\" className={"
-      ],
-      "id": "buGM6fhwgoc"
-    },
-    {
-      "title": "yle={{ display: \"flex\",",
-      "content": "yle={{ display: \"flex\", marginTop: \"8px\" }}>\n            <input type=\"text\" className={styles.input} placeholder={`Not specified`} maxLength={100}\n              {...register(`tags.${index}.value`, {\n                validate: (value) =>\n                  value.trim().length > 0\n                    ? true",
-      "createdAt": "2026-10-17T19:24:07.004Z",
-      "hidden": false,
-      "tags": [
-        "Not specifiedyle={{ display: \"flex\", marginTop: \"8px\" }}>             <input type=\"text\" className={"
-      ],
-      "id": "Uwj9f3qZNis"
-    },
-    {
-      "title": "e",
-      "content": "Not specifiedyle={{ display: \"flex\", marginTop: \"8px\" }}> <input type=\"text\" className={",
-      "createdAt": "2026-10-17T19:24:49.833Z",
-      "hidden": false,
-      "tags": [
-        "Not specifiedNot specifiedyNot specifiedyle={{ le={{ display: \"flex\", marginTop: \"8px\" }}> <input type=\"text\" className="
-      ],
-      "id": "2MHNIPbi0ms"
+      "id": "_gViaO7hqLQ"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
