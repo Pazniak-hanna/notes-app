@@ -1,11 +1,10 @@
 import { useState, useEffect } from "react"
 import type { Note, NoteDTO, NoteFilters } from "../types"
 import NoteCard from "../components/NoteCard"
-import CreateNoteForm from "../components/CreateNoteForm"
 import { mapNoteFromDTO } from "../utils"
-import styles from "../components/NoteCard.module.css"
 import NoteFilterForm from "../components/NoteFilterForm"
 import { useAuthContext } from "../hooks/useAuthContext"
+import { Link } from "react-router"
 
 export default function NotesPage() {
     const { user } = useAuthContext()
@@ -15,7 +14,7 @@ export default function NotesPage() {
     const [selectedTags, setSelectedTags] = useState<string[]>([])
 
     const [loading, setLoading] = useState(true)
-    const [submitting, setSubmitting] = useState(false)
+    //const [submitting, setSubmitting] = useState(false)
     const [error, setError] = useState<string | null>(null)
 
     const [filters, setFilters] = useState<NoteFilters>({
@@ -74,33 +73,6 @@ export default function NotesPage() {
         setFilters((prev) => ({ ...prev, [filter]: apply }))
     }
 
-    const handleSubmit = (note: Omit<Note, "id">) => {
-        setSubmitting(true)
-        setError(null)
-
-        fetch("http://localhost:3000/notes", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(note),
-        })
-            .then((res) => {
-                if (!res.ok) {
-                    throw new Error(`Сервер вернул ошибку ${res.status}`)
-                }
-                return res.json()
-            })
-            .then((created: NoteDTO) => {
-                setNotes((prev) => [mapNoteFromDTO(created), ...prev])
-                setAllNotes((prev) => [mapNoteFromDTO(created), ...prev])
-            })
-            .catch((err) => {
-                setError(err.message || "Что-то пошло не так")
-            })
-            .finally(() => {
-                setSubmitting(false)
-            })
-    }
-
     const handleDelete = (id: string) => {
         setError(null)
 
@@ -126,13 +98,12 @@ export default function NotesPage() {
 
 
     return (
-        <div className={styles.page}>
-            <h1 className={styles.title}>Notes</h1>
-            <CreateNoteForm
-                onSubmit={handleSubmit}
-                submitting={submitting}
-            />
+        <>
 
+            <h1 >Notes</h1>
+            <Link className="bg-orange-100 p-2 rounded-md active:bg-orange-300" to="/notes/new">
+                + Create Note
+            </Link>
             <NoteFilterForm
                 availableTags={availableTags}
                 onFilterChange={handleFilterChange}
@@ -146,7 +117,7 @@ export default function NotesPage() {
                 <p>Заметок не найдено</p>
             )}
 
-            {!loading &&
+            <div className="flex flex-col gap-4">{!loading &&
                 !error &&
                 filteredNotes.map((note) => (
                     <NoteCard
@@ -155,6 +126,7 @@ export default function NotesPage() {
                         onDelete={handleDelete}
                     />
                 ))}
-        </div>
+            </div>
+        </>
     )
 }

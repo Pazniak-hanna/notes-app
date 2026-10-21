@@ -1,5 +1,4 @@
 import { useState } from "react"
-import styles from "./NoteCard.module.css"
 
 interface Props {
     availableTags: string[],
@@ -61,8 +60,8 @@ export default function NoteFilterForm({ onFilterChange, availableTags, onTagsCh
     }
 
 
-    return (<div>Filters
-        <input type="text" className={styles.input} placeholder="Search" value={search} onChange={handleSearchChange} />
+    return (<div className="flex gap-2 items-center">Filters
+        <input type="text" className="my-4 bg-orange-100 p-2 rounded-md" placeholder="Search" value={search} onChange={handleSearchChange} />
         <label>
             <input type="checkbox" checked={showHidden} onChange={handleShowHiddenChange} />
             Show hidden
@@ -73,10 +72,10 @@ export default function NoteFilterForm({ onFilterChange, availableTags, onTagsCh
             Show elder Notes
         </label>
 
-        <div className={styles.container}>
-            <p className={styles.noMargin}>Filter by Tags:</p>
+        <div className="">
+            <p className="">Filter by Tags:</p>
 
-            <div className={styles.row}>
+            <div className="row">
                 {availableTags.map((tag) => {
                     const isChecked = selectedTags.includes(tag)
                     return (
@@ -94,7 +93,7 @@ export default function NoteFilterForm({ onFilterChange, availableTags, onTagsCh
             {selectedTags.length > 0 && (
                 <button
                     type="button"
-                    className={styles.button}
+                    className=""
                     onClick={() => {
                         setSelectedTags([])
                         onTagsChange([])

@@ -3,7 +3,12 @@ import { RouterProvider } from "react-router/dom"
 import LoginPage from "./pages/LoginPage"
 import NotesPage from "./pages/NotesPage"
 import { AuthProvider } from "./hooks/useAuthContext"
+
+import CreateNotePage from "./pages/createNotePage"
 import Layout from "./pages/layout"
+
+
+//сделать,чтобы выводило теги одного пользоваткля,а то показывает все возможные 
 
 const router = createBrowserRouter([
   {
@@ -28,6 +33,12 @@ const router = createBrowserRouter([
       }
     ]
   },
+  {
+    path: "/notes/new",
+    element: <CreateNotePage
+
+    />
+  }
 
 ])
 

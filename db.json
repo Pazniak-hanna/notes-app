@@ -93,6 +93,19 @@
         "Not specified"
       ],
       "id": "_gViaO7hqLQ"
+    },
+    {
+      "title": "d",
+      "authorId": "x2",
+      "content": "createNotePage.tsx:55 Uncaught (in promise) TypeError: onSubmit is not a function\n    at handleFormSubmit (createNotePage.tsx:55:9)\ncreateNotePage.tsx:55 Uncaught (in promise) TypeError: onSubmit is not a function\n    at handleFormSubmit (createNotePage.tsx:55:9)\ncreateNotePage.tsx:55 Uncaught (in promise) TypeError: onSubmit is not a function\n    at handleFormSubmit (createNotePage.tsx:55:9)\ncreateNotePage.tsx:55 Uncaught (in promise) TypeError: onSubmit is not a function\n    at handleFormSubmi",
+      "createdAt": "2026-10-21T17:26:01.114Z",
+      "hidden": true,
+      "tags": [
+        "s",
+        "ss",
+        "sss"
+      ],
+      "id": "rph4JFOUTxU"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
