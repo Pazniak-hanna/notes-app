@@ -18,16 +18,18 @@ export default function LoginPage() {
 
     const handleLogin = (data: LoginFormValues) => {
         const params = new URLSearchParams()
-        params.set("email", data.email)
-        params.set("password", data.password)
-        fetch(`http://localhost:3000/users?${params.toString()}`, {
+        params.set("email", data.email.trim())
+        params.set("password", data.password.trim())
 
-        })
+        fetch(`http://localhost:3000/users?${params.toString()}`, {})
             .then((res) => res.json())
             .then(([user]) => {
+                console.log("📦 Ответ сервера (массив users):", user)
                 if (user) {
                     setUser(user)
                     navigate("/notes")
+                } else {
+                    alert("Неверный email или пароль!")
                 }
             })
     }

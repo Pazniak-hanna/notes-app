@@ -1,9 +1,14 @@
 {
   "users": [
     {
-      "id": "x2",
       "email": "admin@mail.com",
-      "password": "admin"
+      "password": "admin",
+      "id": "x2"
+    },
+    {
+      "email": "vd@mail.com",
+      "password": "vd",
+      "id": "algKQR5fFwc"
     }
   ],
   "notes": [

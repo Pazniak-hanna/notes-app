@@ -6,6 +6,7 @@ import { AuthProvider } from "./hooks/useAuthContext"
 
 import CreateNotePage from "./pages/CreateNotePage"
 import Layout from "./pages/layout"
+import RegisterPage from "./pages/RegisterPage"
 
 
 const router = createBrowserRouter([
@@ -17,6 +18,8 @@ const router = createBrowserRouter([
           <Link className="text-3xl font-bold px-5" to="/">Home Page</Link>
           <Link className="w-full py-2 px-2 bg-orange-400 hover:bg-orange-500 text-white font-medium rounded-md transition-colors text-center"
             to="/login">Login</Link>
+          <Link className="w-full py-2 px-2 bg-orange-400 hover:bg-orange-500 text-white font-medium rounded-md transition-colors text-center"
+            to="/register">Register</Link>
         </div>
       </header>
     ),
@@ -43,6 +46,9 @@ const router = createBrowserRouter([
   {
     path: "/notes/:id/edit",
     element: <CreateNotePage />
+  }, {
+    path: "/register",
+    element: <RegisterPage />
   }
 
 ])
