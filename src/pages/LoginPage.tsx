@@ -24,7 +24,6 @@ export default function LoginPage() {
         fetch(`http://localhost:3000/users?${params.toString()}`, {})
             .then((res) => res.json())
             .then(([user]) => {
-                console.log("📦 Ответ сервера (массив users):", user)
                 if (user) {
                     setUser(user)
                     navigate("/notes")
