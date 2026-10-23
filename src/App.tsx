@@ -4,7 +4,7 @@ import LoginPage from "./pages/LoginPage"
 import NotesPage from "./pages/NotesPage"
 import { AuthProvider } from "./hooks/useAuthContext"
 
-import CreateNotePage from "./pages/createNotePage"
+import CreateNotePage from "./pages/CreateNotePage"
 import Layout from "./pages/layout"
 
 
