@@ -76,7 +76,7 @@
       "title": "note6",
       "authorId": "x2",
       "content": "ууу",
-      "createdAt": "2026-10-17T16:37:44.814Z",
+      "createdAt": "2026-10-23T17:58:53.017Z",
       "hidden": false,
       "tags": [
         "Not specified"
@@ -95,17 +95,15 @@
       "id": "_gViaO7hqLQ"
     },
     {
-      "title": "d",
+      "title": "12",
       "authorId": "x2",
-      "content": "createNotePage.tsx:55 Uncaught (in promise) TypeError: onSubmit is not a function\n    at handleFormSubmit (createNotePage.tsx:55:9)\ncreateNotePage.tsx:55 Uncaught (in promise) TypeError: onSubmit is not a function\n    at handleFormSubmit (createNotePage.tsx:55:9)\ncreateNotePage.tsx:55 Uncaught (in promise) TypeError: onSubmit is not a function\n    at handleFormSubmit (createNotePage.tsx:55:9)\ncreateNotePage.tsx:55 Uncaught (in promise) TypeError: onSubmit is not a function\n    at handleFormSubmi",
-      "createdAt": "2026-10-21T17:26:01.114Z",
+      "content": "4",
+      "createdAt": "2026-10-23T18:07:43.350Z",
       "hidden": true,
       "tags": [
-        "s",
-        "ss",
-        "sss"
+        "Not specified"
       ],
-      "id": "rph4JFOUTxU"
+      "id": "FEjcSKere4o"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

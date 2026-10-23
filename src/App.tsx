@@ -8,8 +8,6 @@ import CreateNotePage from "./pages/CreateNotePage"
 import Layout from "./pages/layout"
 
 
-//сделать,чтобы выводило теги одного пользоваткля,а то показывает все возможные 
-
 const router = createBrowserRouter([
   {
     path: "/",
@@ -38,6 +36,10 @@ const router = createBrowserRouter([
     element: <CreateNotePage
 
     />
+  },
+  {
+    path: "/notes/:id/edit",
+    element: <CreateNotePage />
   }
 
 ])

@@ -4,10 +4,11 @@ import NoteCard from "../components/NoteCard"
 import { mapNoteFromDTO } from "../utils"
 import NoteFilterForm from "../components/NoteFilterForm"
 import { useAuthContext } from "../hooks/useAuthContext"
-import { Link } from "react-router"
+import { Link, useNavigate } from "react-router"
 
 export default function NotesPage() {
     const { user } = useAuthContext()
+    const navigate = useNavigate()
 
     const [notes, setNotes] = useState<Note[]>([])
     const [allNotes, setAllNotes] = useState<Note[]>([])
@@ -60,8 +61,10 @@ export default function NotesPage() {
             })
     }, [filters])
 
+    const userNotes = allNotes.filter((note) => note.authorId === user?.id)
+
     const tagMap = new Map<string, boolean>()
-    allNotes.forEach((note) => {
+    userNotes.forEach((note) => {
         note.tags.forEach((tag) => {
             tagMap.set(tag, true)
         })
@@ -74,6 +77,9 @@ export default function NotesPage() {
     }
 
     const handleDelete = (id: string) => {
+        if (!window.confirm("Вы действительно хотите удалить эту заметку? Это действие нельзя отменить.")) {
+            return
+        }
         setError(null)
 
         fetch(`http://localhost:3000/notes/${id}`, { method: "DELETE" })
@@ -87,6 +93,11 @@ export default function NotesPage() {
                 setError(err.message || "Что-то пошло не так")
             })
     }
+
+    const handleEdit = (id: string) => {
+        navigate(`/notes/${id}/edit`)
+    }
+
     const filteredNotes = notes.filter((note) => {
         if (selectedTags.length === 0) return true
         return note.tags.some((tag) => selectedTags.includes(tag))
@@ -124,6 +135,7 @@ export default function NotesPage() {
                         key={note.id}
                         note={note}
                         onDelete={handleDelete}
+                        onEdit={handleEdit}
                     />
                 ))}
             </div>

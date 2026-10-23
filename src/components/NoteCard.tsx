@@ -4,35 +4,46 @@ import type { Note } from "../types"
 interface Props {
   note: Note
   onDelete: (id: string) => void
+  onEdit: (id: string) => void
 }
 
 export default function NoteCard({
   note,
   onDelete,
+  onEdit
 }: Props) {
   return (
-    <div className={`p-3 border rounded-md $ {note.hiddenm ? "opacity-50":""}`}>
+    <div className={`p-3 border rounded-md $ {note.hidden ? "opacity-50":""}`}>
       <h2 className="text-lg font-bold">{note.title}</h2>
       <div className="flex gap-2 items-center">
-        <p className="no-margin">
+        <div className="flex gap-1 mt-4">
           {note.createdAt.toLocaleDateString()}
-        </p>
-        {note.tags.map((tag) => (
-          <span key={tag} className="border rounded-md px-2 py-1 taxt-gray-700">
-            {tag}
-          </span>
-        ))}
-        <p className="">
-          {note.tags.join(", ")}
-        </p>
+        </div>
+        <div className="flex gap-1 mt-4">
+          {note.tags.map((tag) => (
+            <span key={tag} className="border rounded-md px-2 py-0.5 taxt-gray-700">
+              {tag}
+            </span>
+          ))}
+        </div>
       </div>
-      <p className="">{note.content}</p>
+      <p className="text-gray-500">{note.content}</p>
 
-      <button
-        onClick={() => onDelete(note.id)}
-      >
-        Delete note
-      </button>
+      <div className="flex gap-1 mt-4">
+        <button
+          className="w-1/12 py-2  mt-2    text-sm text-white bg-orange-400 hover:bg-orange-600 rounded-md transition-colors "
+          onClick={() => onEdit(note.id)}
+        >
+          Edit note
+        </button>
+
+        <button
+          className="w-1/12 py-2  mt-2   text-sm text-white bg-orange-400 hover:bg-orange-600 rounded-md transition-colors "
+          onClick={() => onDelete(note.id)}
+        >
+          Delete note
+        </button>
+      </div>
     </div>
   )
 }
