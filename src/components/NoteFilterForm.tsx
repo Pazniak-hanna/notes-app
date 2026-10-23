@@ -62,20 +62,20 @@ export default function NoteFilterForm({ onFilterChange, availableTags, onTagsCh
 
     return (<div className="flex gap-2 items-center">Filters
         <input type="text" className="my-4 bg-orange-100 p-2 rounded-md" placeholder="Search" value={search} onChange={handleSearchChange} />
-        <label>
+        <label className="w-1xl px-3 py-2 bg-white border border-orange-200 rounded-md focus:outline-none focus:border-orange-400">
             <input type="checkbox" checked={showHidden} onChange={handleShowHiddenChange} />
             Show hidden
         </label>
 
-        <label>
+        <label className="w-1xl px-3 py-2 bg-white border border-orange-200 rounded-md focus:outline-none focus:border-orange-400">
             <input type="checkbox" checked={showElderNotes} onChange={handleShowElderNotes} />
             Show elder Notes
         </label>
 
-        <div className="">
-            <p className="">Filter by Tags:</p>
+        <div className="w-full px-3 py-2 bg-white border border-orange-200 rounded-md focus:outline-none focus:border-orange-400">
+            <p >Filter by Tags:</p>
 
-            <div className="row">
+            <div className="flex flex-wrap gap-3">
                 {availableTags.map((tag) => {
                     const isChecked = selectedTags.includes(tag)
                     return (
@@ -83,6 +83,7 @@ export default function NoteFilterForm({ onFilterChange, availableTags, onTagsCh
                             <input
                                 type="checkbox"
                                 checked={isChecked}
+                                className="w-4 h-4 accent-orange-500"
                                 onChange={() => handleTagToggle(tag)}
                             />
                             {tag}
@@ -93,7 +94,7 @@ export default function NoteFilterForm({ onFilterChange, availableTags, onTagsCh
             {selectedTags.length > 0 && (
                 <button
                     type="button"
-                    className=""
+                    className="w-1xl py-2 px-2 mt-2  text-sm text-white bg-orange-400 hover:bg-orange-600 rounded-md transition-colors "
                     onClick={() => {
                         setSelectedTags([])
                         onTagsChange([])

@@ -33,13 +33,18 @@ export default function LoginPage() {
     }
 
     return (
-        <div>
-            <div>Login page</div>
-            <form onSubmit={handleSubmit(handleLogin)}>
-                <input type="text" placeholder="Email" {...register("email", { required: true })} />
-                <input type="password" placeholder="Password" {...register("password", { required: true })} />
-                <button title="submit" disabled={!isValid}>Login</button>
-            </form>
+        <div className="min-h-screen flex items-center justify-center bg-white p-4">
+            <div className="w-full max-w-sm space-y-5 p-6 flex flex-col items-center bg-amber-100 rounded-lg shadow-2xs">
+                <label className="block py-2 text-3xl font-medium text-gray-700 mb-2">Login page</label>
+                <form onSubmit={handleSubmit(handleLogin)}>
+                    <input type="text" className="w-full  px-3 py-2 bg-white border border-orange-200 rounded-md focus:outline-none focus:border-orange-400"
+                        placeholder="Email" {...register("email", { required: true })} />
+                    <input className="w-full px-3 py-2 bg-white border border-orange-200 rounded-md focus:outline-none focus:border-orange-400"
+                        type="password" placeholder="Password" {...register("password", { required: true })} />
+                    <button className="w-full py-2 px-2 mt-2  bg-orange-300 hover:bg-orange-600 rounded-md"
+                        title="submit" disabled={!isValid}>Login</button>
+                </form>
+            </div>
         </div>
     )
 }

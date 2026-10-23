@@ -111,8 +111,9 @@ export default function NotesPage() {
     return (
         <>
 
-            <h1 >Notes</h1>
-            <Link className="bg-orange-100 p-2 rounded-md active:bg-orange-300" to="/notes/new">
+            <label className="block py-3 text-2xl font-medium text-gray-700 mb-2" >Notes</label>
+            <Link className="w-3xl py-2 px-2 mt-2  text-sm text-white bg-orange-400 hover:bg-orange-600 rounded-md transition-colors "
+                to="/notes/new">
                 + Create Note
             </Link>
             <NoteFilterForm

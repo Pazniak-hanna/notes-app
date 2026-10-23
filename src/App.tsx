@@ -12,10 +12,13 @@ const router = createBrowserRouter([
   {
     path: "/",
     element: (
-      <div>
-        <div>Home Page</div>
-        <Link to="/login">Login</Link>
-      </div>
+      <header className="bg-orange-100 p-4 md:p-4 lg:p-6 flex items-center justify-between">
+        <div>
+          <Link className="text-3xl font-bold px-5" to="/">Home Page</Link>
+          <Link className="w-full py-2 px-2 bg-orange-400 hover:bg-orange-500 text-white font-medium rounded-md transition-colors text-center"
+            to="/login">Login</Link>
+        </div>
+      </header>
     ),
   },
   {

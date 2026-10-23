@@ -34,14 +34,14 @@ export default function NoteCard({
           className="w-1/12 py-2  mt-2    text-sm text-white bg-orange-400 hover:bg-orange-600 rounded-md transition-colors "
           onClick={() => onEdit(note.id)}
         >
-          Edit note
+          Edit
         </button>
 
         <button
           className="w-1/12 py-2  mt-2   text-sm text-white bg-orange-400 hover:bg-orange-600 rounded-md transition-colors "
           onClick={() => onDelete(note.id)}
         >
-          Delete note
+          Delete
         </button>
       </div>
     </div>
