@@ -2,6 +2,7 @@ import { useState } from "react"
 
 interface Props {
     availableTags: string[],
+    selectedTags: string[],
     onFilterChange: (
         filter: string,
         apply: (params: URLSearchParams) => void
@@ -9,7 +10,7 @@ interface Props {
     onTagsChange: (tags: string[]) => void
 }
 
-export default function NoteFilterForm({ onFilterChange, availableTags, onTagsChange }: Props) {
+export default function NoteFilterForm({ onFilterChange, selectedTags, availableTags, onTagsChange }: Props) {
 
     const [search, setSearch] = useState("")
     const handleSearchChange = (
@@ -51,13 +52,10 @@ export default function NoteFilterForm({ onFilterChange, availableTags, onTagsCh
         })
     }
 
-    const [selectedTags, setSelectedTags] = useState<string[]>([])
     const handleTagToggle = (tag: string) => {
         const updatedTags = selectedTags.includes(tag)
             ? selectedTags.filter((t) => t !== tag)
             : [...selectedTags, tag]
-
-        setSelectedTags(updatedTags)
         onTagsChange(updatedTags)
     }
 
@@ -96,9 +94,8 @@ export default function NoteFilterForm({ onFilterChange, availableTags, onTagsCh
             {selectedTags.length > 0 && (
                 <button
                     type="button"
-                    className="w-1xl py-2 px-2 mt-2  text-sm text-white bg-orange-400 hover:bg-orange-600 rounded-md transition-colors "
+                    className="w-full py-2 px-2 mt-2  text-sm text-white bg-orange-400 hover:bg-orange-600 rounded-md transition-colors "
                     onClick={() => {
-                        setSelectedTags([])
                         onTagsChange([])
                     }}
                 >

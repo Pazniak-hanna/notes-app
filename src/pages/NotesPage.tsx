@@ -17,6 +17,7 @@ export default function NotesPage() {
     const [loading, setLoading] = useState(true)
     //const [submitting, setSubmitting] = useState(false)
     const [error, setError] = useState<string | null>(null)
+    const [sortOrder, setSortOrder] = useState<'newest' | 'oldest'>('newest')
 
     const [filters, setFilters] = useState<NoteFilters>({
         showHidden: () => { },
@@ -74,6 +75,13 @@ export default function NotesPage() {
 
     const handleFilterChange = (filter: string, apply: (param: URLSearchParams) => void) => {
         setFilters((prev) => ({ ...prev, [filter]: apply }))
+
+        if (filter === "sort") {
+            const tempParams = new URLSearchParams()
+            apply(tempParams)
+            const sortValue = tempParams.get("_sort")
+            setSortOrder(sortValue === "createdAt" ? "oldest" : "newest")
+        }
     }
 
     const handleDelete = (id: string) => {
@@ -98,15 +106,27 @@ export default function NotesPage() {
         navigate(`/notes/${id}/edit`)
     }
 
+
     const filteredNotes = notes
-        .filter((note) => note.authorId === user?.id)
         .filter((note) => {
             if (selectedTags.length === 0) return true
             return note.tags.some((tag) => selectedTags.includes(tag))
         })
         .sort((a, b) => {
+            const dateA = new Date(a.createdAt).getTime()
+            const dateB = new Date(b.createdAt).getTime()
+
+            if (sortOrder === "newest") {
+                if (dateB !== dateA) return dateB - dateA
+            } else {
+                if (dateA !== dateB) return dateA - dateB
+            }
+
+            if (selectedTags.length === 0) return 0
+
             const countA = selectedTags.filter((tag) => a.tags.includes(tag)).length
             const countB = selectedTags.filter((tag) => b.tags.includes(tag)).length
+
             return countB - countA
         })
 
@@ -119,6 +139,7 @@ export default function NotesPage() {
             </Link>
             <NoteFilterForm
                 availableTags={availableTags}
+                selectedTags={selectedTags}
                 onFilterChange={handleFilterChange}
                 onTagsChange={setSelectedTags}
             />
