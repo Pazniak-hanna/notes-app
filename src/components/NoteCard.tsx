@@ -22,7 +22,7 @@ export default function NoteCard({
         </div>
         <div className="flex gap-1 mt-4">
           {note.tags.map((tag) => (
-            <span key={tag} className="border rounded-md px-2 py-0.5 taxt-gray-700">
+            <span key={tag} className="border rounded-md px-2 py-0.5 text-gray-700">
               {tag}
             </span>
           ))}

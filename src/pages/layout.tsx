@@ -6,7 +6,6 @@ export default function Layout() {
 
     if (!user) {
         return <Navigate to="/login" />
-
     }
     return (
         <>

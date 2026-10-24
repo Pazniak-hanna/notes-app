@@ -15,7 +15,6 @@ export default function NotesPage() {
     const [selectedTags, setSelectedTags] = useState<string[]>([])
 
     const [loading, setLoading] = useState(true)
-    //const [submitting, setSubmitting] = useState(false)
     const [error, setError] = useState<string | null>(null)
     const [sortOrder, setSortOrder] = useState<'newest' | 'oldest'>('newest')
 
@@ -28,6 +27,7 @@ export default function NotesPage() {
         showElderNotes: () => { },
         tags: () => { }
     })
+
 
     useEffect(() => {
         fetch("http://localhost:3000/notes")
@@ -54,8 +54,8 @@ export default function NotesPage() {
             })
             .catch((err) => {
                 setError(err.message === "Failed to fetch"
-                    ? "Не удалось подключиться к серверу."
-                    : err.message || "Что-то пошло не так")
+                    ? "Failed to connect to the server."
+                    : err.message || "Something went wrong")
             })
             .finally(() => {
                 setLoading(false)
@@ -85,7 +85,7 @@ export default function NotesPage() {
     }
 
     const handleDelete = (id: string) => {
-        if (!window.confirm("Вы действительно хотите удалить эту заметку? Это действие нельзя отменить.")) {
+        if (!window.confirm("Are you sure you want to delete this note?")) {
             return
         }
         setError(null)
@@ -98,7 +98,7 @@ export default function NotesPage() {
                 setNotes((prev) => prev.filter((note) => note.id !== id))
             })
             .catch((err) => {
-                setError(err.message || "Что-то пошло не так")
+                setError(err.message || "Something went wrong")
             })
     }
 
@@ -148,7 +148,7 @@ export default function NotesPage() {
             {error && <p>Error: {error}</p>}
 
             {!loading && !error && notes.length === 0 && (
-                <p>Заметок не найдено</p>
+                <p>No notes found</p>
             )}
 
             <div className="flex flex-col gap-4">{!loading &&

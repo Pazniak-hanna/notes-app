@@ -53,7 +53,12 @@ export default function CreateNotePage() {
         if (isEditMode && id) {
             fetch(`http://localhost:3000/notes/${id}`)
                 .then((res) => {
-                    if (!res.ok) throw new Error("Failed to fetch note")
+                    if (!res.ok) {
+                        if (res.status === 404) {
+                            throw new Error("NOTE_NOT_FOUND")
+                        }
+                        throw new Error(`Ошибка сервера: ${res.status}`)
+                    }
                     return res.json()
                 })
                 .then((data: NoteDTO) => {
@@ -147,7 +152,7 @@ export default function CreateNotePage() {
                     <textarea
                         className="w-full  px-3 py-2 bg-white border border-orange-200 rounded-md focus:outline-none focus:border-orange-400 resize-none min-h-[100px] "
                         placeholder="Content"
-                        maxLength={500}
+                        maxLength={5000}
                         {...register("content", {
                             required: {
                                 value: true,
@@ -155,7 +160,7 @@ export default function CreateNotePage() {
                             }
                         })}
                     />
-                    <p className="text-xs text-gray-500 ml-auto">{content.length} / 500</p>
+                    <p className="text-xs text-gray-500 ml-auto">{content.length} / 5000</p>
                 </div>
 
                 <div className="w-full text-center">
