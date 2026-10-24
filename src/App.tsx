@@ -7,9 +7,12 @@ import { AuthProvider } from "./hooks/useAuthContext"
 import CreateNotePage from "./pages/CreateNotePage"
 import Layout from "./pages/layout"
 import RegisterPage from "./pages/RegisterPage"
+import NoteViewPage from "./pages/ReadPage"
 
 
 const router = createBrowserRouter([
+  //сделать страницу 404 и сделать мтраницу просмотра заметки
+
   {
     path: "/",
     element: (
@@ -49,7 +52,10 @@ const router = createBrowserRouter([
   }, {
     path: "/register",
     element: <RegisterPage />
-  }
+  }, {
+    path: "/notes/:id",
+    element: <NoteViewPage />
+  },
 
 ])
 
