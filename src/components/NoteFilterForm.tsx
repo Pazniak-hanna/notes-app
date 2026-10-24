@@ -33,6 +33,8 @@ export default function NoteFilterForm({ onFilterChange, availableTags, onTagsCh
         onFilterChange("showHidden", (params) => {
             if (!e.target.checked) {
                 params.set("hidden", "false")
+            } else {
+                params.delete("hidden")
             }
         })
     }

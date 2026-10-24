@@ -121,7 +121,7 @@ export default function CreateNotePage() {
     }
     return (
         <div className="min-h-screen flex items-center justify-center bg-white p-4">
-            <form onSubmit={handleSubmit(handleFormSubmit)} className="w-full max-w-sm space-y-5 p-6 flex flex-col items-center bg-amber-100 rounded-lg shadow-2xs">
+            <form onSubmit={handleSubmit(handleFormSubmit)} className="w-full max-w-xl space-y-8 p-10 flex flex-col items-center bg-amber-100 rounded-lg shadow-lg">
                 <label className="block py-3 text-2xl font-medium text-gray-700 mb-2">
                     {isEditMode ? "Edit Note" : "Create new Note"}
                 </label>

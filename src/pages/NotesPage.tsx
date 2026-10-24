@@ -98,20 +98,21 @@ export default function NotesPage() {
         navigate(`/notes/${id}/edit`)
     }
 
-    const filteredNotes = notes.filter((note) => {
-        if (selectedTags.length === 0) return true
-        return note.tags.some((tag) => selectedTags.includes(tag))
-    }).sort((a, b) => {
-        const countA = selectedTags.filter((tag) => a.tags.includes(tag)).length
-        const countB = selectedTags.filter((tag) => b.tags.includes(tag)).length
-        return countB - countA
-    })
+    const filteredNotes = notes
+        .filter((note) => note.authorId === user?.id)
+        .filter((note) => {
+            if (selectedTags.length === 0) return true
+            return note.tags.some((tag) => selectedTags.includes(tag))
+        })
+        .sort((a, b) => {
+            const countA = selectedTags.filter((tag) => a.tags.includes(tag)).length
+            const countB = selectedTags.filter((tag) => b.tags.includes(tag)).length
+            return countB - countA
+        })
 
 
     return (
         <>
-
-            <label className="block py-3 text-2xl font-medium text-gray-700 mb-2" >Notes</label>
             <Link className="w-3xl py-2 px-2 mt-2  text-sm text-white bg-orange-400 hover:bg-orange-600 rounded-md transition-colors "
                 to="/notes/new">
                 + Create Note
