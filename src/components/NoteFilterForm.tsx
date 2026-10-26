@@ -8,9 +8,18 @@ interface Props {
         apply: (params: URLSearchParams) => void
     ) => void
     onTagsChange: (tags: string[]) => void
+    showHidden: boolean
+    setShowHidden: (value: boolean) => void
 }
 
-export default function NoteFilterForm({ onFilterChange, selectedTags, availableTags, onTagsChange }: Props) {
+export default function NoteFilterForm({
+    onFilterChange,
+    selectedTags,
+    availableTags,
+    onTagsChange,
+    showHidden,
+    setShowHidden }
+    : Props) {
 
     const [search, setSearch] = useState("")
     const handleSearchChange = (
@@ -25,7 +34,7 @@ export default function NoteFilterForm({ onFilterChange, selectedTags, available
         })
     }
 
-    const [showHidden, setShowHidden] = useState(true)
+
     const handleShowHiddenChange = (
         e: React.ChangeEvent<HTMLInputElement>
     ) => {

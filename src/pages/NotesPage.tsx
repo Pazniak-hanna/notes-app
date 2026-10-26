@@ -17,6 +17,7 @@ export default function NotesPage() {
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState<string | null>(null)
     const [sortOrder, setSortOrder] = useState<'newest' | 'oldest'>('newest')
+    const [showHidden, setShowHidden] = useState(true)
 
     const [filters, setFilters] = useState<NoteFilters>({
         showHidden: () => { },
@@ -64,14 +65,18 @@ export default function NotesPage() {
 
     const userNotes = allNotes.filter((note) => note.authorId === user?.id)
 
-    const tagMap = new Map<string, boolean>()
-    userNotes.forEach((note) => {
+    const notesForTagCalculation = showHidden
+        ? userNotes
+        : userNotes.filter((note) => !note.hidden)
+
+    const uniqueTags = new Set<string>()
+    notesForTagCalculation.forEach((note) => {
         note.tags.forEach((tag) => {
-            tagMap.set(tag, true)
+            uniqueTags.add(tag)
         })
     })
 
-    const availableTags = Array.from(tagMap.keys())
+    const availableTags = Array.from(uniqueTags).sort()
 
     const handleFilterChange = (filter: string, apply: (param: URLSearchParams) => void) => {
         setFilters((prev) => ({ ...prev, [filter]: apply }))
@@ -142,6 +147,8 @@ export default function NotesPage() {
                 selectedTags={selectedTags}
                 onFilterChange={handleFilterChange}
                 onTagsChange={setSelectedTags}
+                showHidden={showHidden}
+                setShowHidden={setShowHidden}
             />
 
             {loading && <p>Loading...</p>}

@@ -11,6 +11,7 @@ import NoteViewPage from "./pages/ReadPage"
 import ErrorPage from "./pages/ErrorPage"
 import NotFoundPage from "./pages/NotFoundPage"
 import notesIllustration from "./images/assets/308849.svg"
+import EditNotePage from "./pages/EditNotePage"
 
 
 
@@ -60,14 +61,13 @@ const router = createBrowserRouter([
     path: "/notes/new",
     element: <CreateNotePage />,
     errorElement: <ErrorPage />,
-  },
-  {
-    path: "/notes/:id/edit",
-    element: <CreateNotePage />,
-    errorElement: <ErrorPage />,
   }, {
     path: "/register",
     element: <RegisterPage />,
+    errorElement: <ErrorPage />,
+  }, {
+    path: "/notes/:id/edit",
+    element: <EditNotePage />,
     errorElement: <ErrorPage />,
   }, {
     path: "/notes/:id",

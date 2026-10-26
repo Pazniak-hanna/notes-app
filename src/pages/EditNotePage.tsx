@@ -1,0 +1,237 @@
+import { useAuthContext } from "../hooks/useAuthContext"
+import { useForm, type SubmitHandler, useFieldArray } from "react-hook-form"
+import type { Note } from "../types"
+import { useNavigate, useParams } from "react-router"
+import { useState, useEffect } from "react"
+
+type EditNoteFormValues = {
+    title: string
+    content: string
+    hidden: boolean
+    tags: {
+        value: string
+    }[]
+}
+
+export default function EditNotePage() {
+    const { user } = useAuthContext()
+    const navigate = useNavigate()
+    const { id } = useParams<{ id: string }>()
+
+    const [isLoading, setIsLoading] = useState(true)
+    const [originalData, setOriginalData] = useState<Note | null>(null)
+
+    const {
+        register,
+        handleSubmit,
+        reset,
+        watch,
+        control,
+        trigger,
+        formState: { errors },
+    } = useForm<EditNoteFormValues>({
+        mode: "onChange",
+        defaultValues: {
+            title: "",
+            content: "",
+            hidden: false,
+            tags: [{ value: "" }],
+        },
+    })
+
+    const { fields: tagFields, append, remove } = useFieldArray({
+        control,
+        name: "tags",
+        rules: {
+            validate: {
+                minTags: (tags) => tags.length >= 1 || "At least one tag is required",
+                maxTags: (tags) => tags.length <= 5 || "You can only add up to 5 tags",
+            },
+        },
+    })
+
+    useEffect(() => {
+        if (!id) {
+            navigate("/error", { state: { errorMessage: "Note ID is missing." } })
+            return
+        }
+
+        fetch(`http://localhost:3000/notes/${id}`)
+            .then((res) => {
+                if (!res.ok) {
+                    throw new Error(`Server returned error ${res.status}`)
+                }
+                return res.json()
+            })
+            .then((data: Note) => {
+                setOriginalData(data)
+                reset({
+                    title: data.title,
+                    content: data.content,
+                    hidden: data.hidden,
+                    tags: data.tags && data.tags.length > 0
+                        ? data.tags.map((tag: string) => ({ value: tag }))
+                        : [{ value: "" }],
+                })
+                setIsLoading(false)
+            })
+            .catch((err) => {
+                console.error("Failed to load note:", err)
+                navigate("/error", {
+                    state: { errorMessage: "Failed to load the note. It may not exist." }
+                })
+            })
+    }, [id, reset, navigate])
+
+
+    const handleFormSubmit: SubmitHandler<EditNoteFormValues> = (data) => {
+        if (!user || !originalData) {
+            navigate("/error", { state: { errorMessage: "You must be logged in to edit a note." } })
+            return
+        }
+
+        const updatedNote = {
+            ...originalData,
+            title: data.title.trim(),
+            content: data.content.trim(),
+            hidden: data.hidden,
+            tags: data.tags
+                .map((tag) => tag.value.trim())
+                .filter(Boolean)
+                .filter((tag, index, arr) => arr.indexOf(tag) === index),
+        } satisfies Note
+
+        fetch(`http://localhost:3000/notes/${id}`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(updatedNote),
+        })
+            .then((res) => {
+                if (!res.ok) {
+                    throw new Error(`Server returned error ${res.status}`)
+                }
+                return res.json()
+            })
+            .then(() => {
+                navigate(`/notes/${id}`)
+            })
+            .catch((err) => {
+                console.error("Update note error:", err)
+                navigate("/error", {
+                    state: {
+                        errorMessage: "Failed to connect to the server. Please make sure json-server is running."
+                    }
+                })
+            })
+    }
+
+    const content = watch("content") ?? ""
+
+    if (isLoading) {
+        return (
+            <div className="min-h-screen flex items-center justify-center bg-white p-4">
+                <p className="text-gray-500 text-xl">Loading note...</p>
+            </div>
+        )
+    }
+
+    return (
+        <div className="min-h-screen flex items-center justify-center bg-white p-4">
+            <form onSubmit={handleSubmit(handleFormSubmit)} className="w-full max-w-xl space-y-8 p-10 flex flex-col items-center bg-amber-100 rounded-lg shadow-lg">
+                <label className="block py-3 text-2xl font-medium text-gray-700 mb-2">
+                    Edit Note
+                </label>
+
+                <div className="w-full text-center">
+                    <input
+                        className="w-full px-3 py-2 bg-white border border-orange-200 rounded-md focus:outline-none focus:border-orange-400"
+                        type="text"
+                        placeholder="Title"
+                        {...register("title", {
+                            required: { value: true, message: "Title is required" },
+                            maxLength: { value: 64, message: "Title must be at most 64 characters" }
+                        })}
+                    />
+                    {errors.title && <p className="text-sm text-red-500 mt-1">{errors.title.message}</p>}
+                </div>
+
+                <div className="w-full text-center">
+                    <textarea
+                        className="w-full px-3 py-2 bg-white border border-orange-200 rounded-md focus:outline-none focus:border-orange-400 resize-none min-h-[100px]"
+                        placeholder="Content"
+                        maxLength={5000}
+                        {...register("content", {
+                            required: { value: true, message: "Content is required" }
+                        })}
+                    />
+                    <p className="text-xs text-gray-500 text-right mt-1">{content.length} / 5000</p>
+                </div>
+
+                <div className="w-full text-center">
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Tags</label>
+                    {tagFields.map((field, index) => (
+                        <div key={field.id} className="flex gap-[5px] mt-2 justify-center">
+                            <input
+                                type="text"
+                                className="flex-1 px-3 py-2 bg-white border border-orange-200 rounded-md focus:outline-none focus:border-orange-400"
+                                placeholder="Tag name"
+                                maxLength={100}
+                                {...register(`tags.${index}.value`, {
+                                    validate: (value) =>
+                                        value.trim().length > 0 ? true : `Tag ${index + 1} cannot be empty`
+                                })}
+                            />
+                            {tagFields.length > 1 && (
+                                <button
+                                    type="button"
+                                    className="px-3 py-2 text-sm text-white bg-orange-400 hover:bg-red-600 rounded-md transition-colors"
+                                    onClick={() => {
+                                        remove(index)
+                                        setTimeout(() => trigger("tags"), 0)
+                                    }}
+                                >
+                                    Add tags
+                                </button>
+                            )}
+                        </div>
+                    ))}
+
+                    {tagFields.length < 5 && (
+                        <button
+                            type="button"
+                            className="w-full py-2 mt-2 text-sm text-white bg-orange-400 hover:bg-orange-600 rounded-md transition-colors"
+                            onClick={() => append({ value: "" })}
+                        >
+                            + Add tag
+                        </button>
+                    )}
+
+                    {errors.tags?.root?.type === "maxTags" && (
+                        <p className="text-sm text-red-500 mt-1">{errors.tags.root.message}</p>
+                    )}
+                    {errors.tags?.root?.type === "minTags" && (
+                        <p className="text-sm text-red-500 mt-1">{errors.tags.root.message}</p>
+                    )}
+                </div>
+
+                <div className="w-full text-center">
+                    <label className="text-sm text-gray-700 cursor-pointer inline-flex items-center gap-2">
+                        <input
+                            className="w-4 h-4 accent-orange-500"
+                            type="checkbox"
+                            {...register("hidden")}
+                        />
+                        Hidden
+                    </label>
+                </div>
+
+                <button
+                    className="w-full py-2.5 bg-orange-400 hover:bg-orange-500 text-white font-medium rounded-md transition-colors disabled:opacity-50"
+                    type="submit"
+                >
+                    Save Changes
+                </button>
+            </form>
+        </div>
+    )
+}

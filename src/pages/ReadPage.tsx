@@ -2,23 +2,26 @@ import { useState, useEffect } from "react"
 import { useParams, useNavigate, Link } from "react-router"
 import type { Note, NoteDTO } from "../types"
 import { mapNoteFromDTO } from "../utils"
-import { useAuthContext } from "../hooks/useAuthContext"
 
 export default function NoteViewPage() {
     const { id } = useParams<{ id: string }>()
-    const { user } = useAuthContext()
     const navigate = useNavigate()
 
     const [note, setNote] = useState<Note | null>(null)
     const [loading, setLoading] = useState(true)
-    const [error, setError] = useState<string | null>(null)
+
 
     useEffect(() => {
         if (!id) return
 
         fetch(`http://localhost:3000/notes/${id}`)
             .then((res) => {
-                if (!res.ok) throw new Error("Заметка не найдена")
+                if (res.status === 404) {
+                    throw new Error("Note not found")
+                }
+                if (!res.ok) {
+                    throw new Error("Server returned error ${res.status}")
+                }
                 return res.json()
             })
             .then((data: NoteDTO) => {
@@ -27,32 +30,32 @@ export default function NoteViewPage() {
                 setNote(mappedNote)
             })
             .catch((err) => {
-                console.error(err)
-                setError(err.message || "Ошибка загрузки")
+                navigate("/error", {
+                    state: { errorMessage: err.message || "Failed to load the note." }
+                })
             })
             .finally(() => {
                 setLoading(false)
             })
-    }, [id, user])
+    }, [id, navigate])
 
     const handleDelete = () => {
-        if (!note || !window.confirm("Удалить эту заметку?")) return
+        if (!note || !window.confirm("Are you sure you want to delete this note?")) return
 
         fetch(`http://localhost:3000/notes/${note.id}`, { method: "DELETE" })
             .then((res) => {
-                if (!res.ok) throw new Error("Ошибка удаления")
+                if (!res.ok) throw new Error("Failed to delete the note")
                 navigate("/notes")
             })
-            .catch((err) => alert(err.message))
+            .catch((err) => {
+                navigate("/error", {
+                    state: { errorMessage: err.message || "Failed to delete the note." }
+                })
+            })
     }
 
     if (loading) return <div className="p-8 text-center text-gray-500">Loading note...</div>
-    if (error) return (
-        <div className="p-8 text-center">
-            <p className="text-red-500 mb-4">{error}</p>
-            <Link to="/notes" className="text-orange-500 hover:underline">Back to all notes</Link>
-        </div>
-    )
+
     if (!note) return null
 
     return (

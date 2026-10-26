@@ -10,7 +10,6 @@ interface Props {
 export default function NoteCard({
   note,
   onDelete,
-  onEdit
 }: Props) {
   const navigate = useNavigate()
   return (
@@ -31,12 +30,6 @@ export default function NoteCard({
       <p className="text-gray-500">{note.content}</p>
 
       <div className="flex gap-1 mt-4">
-        <button
-          className="w-1/12 py-2  mt-2    text-sm text-white bg-orange-400 hover:bg-orange-600 rounded-md transition-colors "
-          onClick={() => onEdit(note.id)}
-        >
-          Edit
-        </button>
 
         <button
           className="w-1/12 py-2  mt-2   text-sm text-white bg-orange-400 hover:bg-orange-600 rounded-md transition-colors "
@@ -48,6 +41,11 @@ export default function NoteCard({
           className="w-1/12 py-2  mt-2    text-sm text-white bg-orange-400 hover:bg-orange-600 rounded-md transition-colors "
         >
           Open note
+        </button>
+        <button onClick={() => navigate(`/notes/${note.id}/edit`)}
+          className="w-1/12 py-2  mt-2    text-sm text-white bg-orange-400 hover:bg-orange-600 rounded-md transition-colors "
+        >
+          Edit
         </button>
       </div>
     </div>

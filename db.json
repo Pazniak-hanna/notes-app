@@ -161,17 +161,6 @@
       "id": "Zj3GA8_ojgU"
     },
     {
-      "title": "Already have an account? Log in",
-      "authorId": "x2",
-      "content": "Already have an account? Log in",
-      "createdAt": "2026-10-24T19:26:09.328Z",
-      "hidden": false,
-      "tags": [
-        "Not specified"
-      ],
-      "id": "GdR2zotOFWY"
-    },
-    {
       "title": "fg",
       "authorId": "g7-cgEONBR8",
       "content": "<Link to=\"/login\" className=\"flex justify-center text-sm text-gray-600\">\n                    Already have an account? <span className=\"text-orange-500 font-medium hover:underline\">Log in</span>\n                </Link>                <Link to=\"/login\" className=\"flex justify-center text-sm text-gray-600\">\n                    Already have an account? <span className=\"text-orange-500 font-medium hover:underline\">Log in</span>\n                </Link>                <Link to=\"/login\"",
