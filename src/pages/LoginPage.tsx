@@ -31,8 +31,7 @@ export default function LoginPage() {
                     alert("Неверный email или пароль!")
                 }
             })
-            .catch((err) => {
-                console.error("Ошибка сети:", err)
+            .catch(() => {
                 navigate("/error", {
                     state: {
                         errorMessage: "Failed to connect to the server."

@@ -53,10 +53,11 @@ export default function CreateNotePage() {
             content: data.content.trim(),
             createdAt: new Date(),
             hidden: data.hidden,
-            tags: data.tags
-                .map((tag) => tag.value.trim())
-                .filter(Boolean)
-                .filter((tag, index, arr) => arr.indexOf(tag) === index),
+            tags: [...new Set(
+                data.tags
+                    .map((tag) => tag.value.trim())
+                    .filter(Boolean)
+            )],
         } satisfies Omit<Note, "id">
 
         fetch("http://localhost:3000/notes", {

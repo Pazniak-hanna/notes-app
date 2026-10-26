@@ -137,11 +137,13 @@ export default function NotesPage() {
 
 
     return (
-        <>
-            <Link className="w-3xl py-2 px-2 mt-2  text-sm text-white bg-orange-400 hover:bg-orange-600 rounded-md transition-colors "
-                to="/notes/new">
-                + Create Note
-            </Link>
+        < div className="flex flex-col gap-4 mb-6">
+            <div className="flex items-center gap-3 mb-4">
+                <Link className="py-2 px-2 text-sm text-white bg-orange-400 hover:bg-orange-600 rounded-md transition-colors"
+                    to="/notes/new">
+                    + Create Note
+                </Link>
+            </div>
             <NoteFilterForm
                 availableTags={availableTags}
                 selectedTags={selectedTags}
@@ -169,6 +171,6 @@ export default function NotesPage() {
                     />
                 ))}
             </div>
-        </>
+        </div>
     )
 }

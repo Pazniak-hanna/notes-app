@@ -115,8 +115,7 @@ export default function EditNotePage() {
             .then(() => {
                 navigate(`/notes/${id}`)
             })
-            .catch((err) => {
-                console.error("Update note error:", err)
+            .catch(() => {
                 navigate("/error", {
                     state: {
                         errorMessage: "Failed to connect to the server. Please make sure json-server is running."

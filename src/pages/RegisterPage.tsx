@@ -41,9 +41,12 @@ export default function RegisterPage() {
                         })
                 }
             })
-            .catch((err) => {
-                console.error(err)
-                alert("Что-то пошло не так при регистрации")
+            .catch(() => {
+                navigate("/error", {
+                    state: {
+                        errorMessage: "Что-то пошло не так:("
+                    }
+                })
             })
     }
 
