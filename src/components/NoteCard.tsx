@@ -1,0 +1,53 @@
+import type { Note } from "../types"
+import { useNavigate } from "react-router"
+
+interface Props {
+  note: Note
+  onDelete: (id: string) => void
+  onEdit: (id: string) => void
+}
+
+export default function NoteCard({
+  note,
+  onDelete,
+}: Props) {
+  const navigate = useNavigate()
+  return (
+    <div className={`p-3 border rounded-md ${note.hidden ? "opacity-50" : ""}`}>
+      <h2 className="text-lg font-bold">{note.title}</h2>
+      <div className="flex gap-2 items-center">
+        <div className="flex gap-1 mt-4">
+          {note.createdAt.toLocaleDateString()}
+        </div>
+        <div className="flex gap-1 mt-4">
+          {note.tags.map((tag) => (
+            <span key={tag} className="border rounded-md px-2 py-0.5 text-gray-700">
+              {tag}
+            </span>
+          ))}
+        </div>
+      </div>
+      <p className="text-gray-500">{note.content}</p>
+
+      <div className="flex gap-1 mt-4">
+
+        <button
+          className="w-1/12 py-2  mt-2   text-sm text-white bg-orange-400 hover:bg-orange-600 rounded-md transition-colors "
+          onClick={() => onDelete(note.id)}
+        >
+          Delete
+        </button>
+        <button onClick={() => navigate(`/notes/${note.id}/`)}
+          className="w-1/12 py-2  mt-2    text-sm text-white bg-orange-400 hover:bg-orange-600 rounded-md transition-colors "
+        >
+          Open note
+        </button>
+        <button onClick={() => navigate(`/notes/${note.id}/edit`)}
+          className="w-1/12 py-2  mt-2    text-sm text-white bg-orange-400 hover:bg-orange-600 rounded-md transition-colors "
+        >
+          Edit
+        </button>
+      </div>
+    </div>
+  )
+}

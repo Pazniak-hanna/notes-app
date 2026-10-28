@@ -1,156 +1,95 @@
-import { useState, useEffect } from "react"
-import type { Note, NoteDTO, NoteFilters } from "./types"
-import NoteCard from "./NoteCard"
-import CreateNoteForm from "./CreateNoteForm"
-import { mapNoteFromDTO } from "./utils"
-import styles from "./NoteCard.module.css"
-import NoteFilterForm from "./NoteFilterForm"
+import { createBrowserRouter, Link } from "react-router"
+import { RouterProvider } from "react-router/dom"
+import LoginPage from "./pages/LoginPage"
+import NotesPage from "./pages/NotesPage"
+import { AuthProvider } from "./hooks/useAuthContext"
 
-function App() {
-  const [notes, setNotes] = useState<Note[]>([])
-  const [allNotes, setAllNotes] = useState<Note[]>([])
-  const [selectedTags, setSelectedTags] = useState<string[]>([])
+import CreateNotePage from "./pages/CreateNotePage"
+import Layout from "./pages/layout"
+import RegisterPage from "./pages/RegisterPage"
+import NoteViewPage from "./pages/ReadPage"
+import ErrorPage from "./pages/ErrorPage"
+import NotFoundPage from "./pages/NotFoundPage"
+import notesIllustration from "./images/assets/308849.svg"
+import EditNotePage from "./pages/EditNotePage"
 
-  const [loading, setLoading] = useState(true)
-  const [submitting, setSubmitting] = useState(false)
-  const [error, setError] = useState<string | null>(null)
 
-  const [filters, setFilters] = useState<NoteFilters>({
-    showHidden: () => { },
-    sort: (params) => {
-      params.set("_sort", "-createdAt")
-    },
-    showElderNotes: () => { },
-    tags: () => { }
-  })
 
-  useEffect(() => {
-    fetch("http://localhost:3000/notes")
-      .then((res) => res.json())
-      .then((data: NoteDTO[]) => {
-        setAllNotes(data.map(mapNoteFromDTO))
-      })
-      .catch((err) => console.error(err))
-  }, [])
+const router = createBrowserRouter([
 
-  useEffect(() => {
-    const params = new URLSearchParams()
-    Object.values(filters).forEach((apply) => apply(params))
+  {
+    path: "/",
+    element: (
+      <>
+        <header className="bg-orange-100 p-4 md:p-4 lg:p-6 flex items-center justify-between">
 
-    fetch(`http://localhost:3000/notes?${params.toString()}`)
-      .then((res) => {
-        if (!res.ok) {
-          throw new Error(`Сервер вернул ошибку ${res.status}`)
-        }
-        return res.json()
-      })
-      .then((data: NoteDTO[]) => {
-        setNotes(data.map(mapNoteFromDTO))
-      })
-      .catch((err) => {
-        setError(err.message === "Failed to fetch"
-          ? "Не удалось подключиться к серверу."
-          : err.message || "Что-то пошло не так")
-      })
-      .finally(() => {
-        setLoading(false)
-      })
-  }, [filters])
+          <Link className="text-3xl font-bold px-5" to="/">Home Page</Link>
+          <div className="flex gap-[5px] ml-auto">
+            <Link className="py-2 px-4 bg-orange-400 hover:bg-orange-500 text-white font-medium rounded-md transition-colors text-center"
+              to="/login">Login</Link>
+            <Link className="py-2 px-4 bg-orange-400 hover:bg-orange-500 text-white font-medium rounded-md transition-colors text-center"
+              to="/register">Register</Link>
 
-  const tagMap = new Map<string, boolean>()
-  allNotes.forEach((note) => {
-    note.tags.forEach((tag) => {
-      tagMap.set(tag, true)
-    })
-  })
+          </div>
+        </header>
+        <div className="w-full max-w-4xl mx-auto py-12 px-4 flex justify-center">
+          <Link to="/notes">          <img
+            src={notesIllustration}
+            alt="Notes illustration"
+            className="w-1/2 h-auto opacity-50"
+          /></Link>
 
-  const availableTags = Array.from(tagMap.keys())
+        </div>
+      </>
+    ), errorElement: <ErrorPage />,
+  },
+  {
+    path: "/login",
+    element: <LoginPage />,
+    errorElement: <ErrorPage />,
+  },
+  {
+    element: <Layout />,
+    children: [
+      {
+        path: "/notes",
+        element: <NotesPage />
+      }
+    ],
+    errorElement: <ErrorPage />,
+  },
+  {
+    path: "/notes/new",
+    element: <CreateNotePage />,
+    errorElement: <ErrorPage />,
+  }, {
+    path: "/register",
+    element: <RegisterPage />,
+    errorElement: <ErrorPage />,
+  }, {
+    path: "/notes/:id/edit",
+    element: <EditNotePage />,
+    errorElement: <ErrorPage />,
+  }, {
+    path: "/notes/:id",
+    element: <NoteViewPage />,
+    errorElement: <ErrorPage />,
+  },
+  {
+    path: "/error",
+    element: <ErrorPage />
+  },
+  {
+    path: "*",
+    element: <NotFoundPage />
+  },
 
-  const handleFilterChange = (filter: string, apply: (param: URLSearchParams) => void) => {
-    setFilters((prev) => ({ ...prev, [filter]: apply }))
-  }
+])
 
-  const handleSubmit = (note: Omit<Note, "id">) => {
-    setSubmitting(true)
-    setError(null)
-
-    fetch("http://localhost:3000/notes", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(note),
-    })
-      .then((res) => {
-        if (!res.ok) {
-          throw new Error(`Сервер вернул ошибку ${res.status}`)
-        }
-        return res.json()
-      })
-      .then((created: NoteDTO) => {
-        setNotes((prev) => [mapNoteFromDTO(created), ...prev])
-        setAllNotes((prev) => [mapNoteFromDTO(created), ...prev])
-      })
-      .catch((err) => {
-        setError(err.message || "Что-то пошло не так")
-      })
-      .finally(() => {
-        setSubmitting(false)
-      })
-  }
-
-  const handleDelete = (id: string) => {
-    setError(null)
-
-    fetch(`http://localhost:3000/notes/${id}`, { method: "DELETE" })
-      .then((res) => {
-        if (!res.ok) {
-          throw new Error(`Сервер вернул ошибку ${res.status}`)
-        }
-        setNotes((prev) => prev.filter((note) => note.id !== id))
-      })
-      .catch((err) => {
-        setError(err.message || "Что-то пошло не так")
-      })
-  }
-  const filteredNotes = notes.filter((note) => {
-    if (selectedTags.length === 0) return true
-    return note.tags.some((tag) => selectedTags.includes(tag))
-  }).sort((a, b) => {
-    const countA = selectedTags.filter((tag) => a.tags.includes(tag)).length
-    const countB = selectedTags.filter((tag) => b.tags.includes(tag)).length
-    return countB - countA
-  })
-
+export default function App() {
   return (
-    <div className={styles.page}>
-      <h1 className={styles.title}>Notes</h1>
-      <CreateNoteForm
-        onSubmit={handleSubmit}
-        submitting={submitting}
-      />
-
-      <NoteFilterForm
-        availableTags={availableTags}
-        onFilterChange={handleFilterChange}
-        onTagsChange={setSelectedTags}
-      />
-
-      {loading && <p>Loading...</p>}
-      {error && <p>Error: {error}</p>}
-
-      {!loading && !error && notes.length === 0 && (
-        <p>Заметок не найдено</p>
-      )}
-
-      {!loading &&
-        !error &&
-        filteredNotes.map((note) => (
-          <NoteCard
-            key={note.id}
-            note={note}
-            onDelete={handleDelete}
-          />
-        ))}
-    </div>
+    <AuthProvider>
+      <RouterProvider router={router} />
+    </AuthProvider>
   )
 }
-export default App
