@@ -17,7 +17,8 @@ export default function RegisterPage() {
         })
 
     const handleRegister = (data: RegisterFormValues) => {
-        fetch(`http://localhost:3000/users?email=${encodeURIComponent(data.email)}`)
+        const email = encodeURIComponent(String(data.email).trim())
+        fetch(`http://localhost:3000/users?email_eq=${email}`)
             .then((res) => res.json())
             .then((users) => {
                 if (users.length > 0) {
@@ -27,8 +28,8 @@ export default function RegisterPage() {
                         method: "POST",
                         headers: { "Content-Type": "application/json" },
                         body: JSON.stringify({
-                            email: data.email,
-                            password: data.password,
+                            email: String(data.email).trim(),
+                            password: String(data.password),
                         }),
                     })
                         .then((res) => {

@@ -6,7 +6,7 @@ export default function ErrorPage() {
     const location = useLocation()
     const customMessage = location.state?.errorMessage
 
-    const statusCode = customMessage ? 503 : (routerError?.status || 500)
+    const statusCode = customMessage ? 503 : (routerError?.status || 500)//?
     const message = customMessage || routerError?.statusText || routerError?.message || "Неизвестная ошибка"
 
     return (

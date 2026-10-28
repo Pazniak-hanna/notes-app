@@ -114,7 +114,7 @@ export default function CreateNotePage() {
                 </div>
                 <div className="w-full text-center">
                     <textarea
-                        className="w-full  px-3 py-2 bg-white border border-orange-200 rounded-md focus:outline-none focus:border-orange-400 resize-none min-h-[100px] "
+                        className="w-full  px-3 py-2 bg-white border border-orange-200 rounded-md focus:outline-none focus:border-orange-400 resize-none min-height: 100px "
                         placeholder="Content"
                         maxLength={5000}
                         {...register("content", {
@@ -130,7 +130,7 @@ export default function CreateNotePage() {
                 <div className="w-full text-center">
                     <label className="block text-sm font-medium text-gray-700 mb-2">Tags</label>
                     {tagFields.map((field, index) => (
-                        <div key={field.id} className="flex gap-[5px] mt-2 justify-center">
+                        <div key={field.id} className="flex gap: 5px mt-2 justify-center">
                             <input type="text"
                                 className="flex-1 px-3 py-2 bg-white border border-orange-200 rounded-md focus:outline-none focus:border-orange-400 "
                                 placeholder={`Not specified`}

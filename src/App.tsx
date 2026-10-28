@@ -33,11 +33,12 @@ const router = createBrowserRouter([
           </div>
         </header>
         <div className="w-full max-w-4xl mx-auto py-12 px-4 flex justify-center">
-          <img
+          <Link to="/notes">          <img
             src={notesIllustration}
             alt="Notes illustration"
             className="w-1/2 h-auto opacity-50"
-          />
+          /></Link>
+
         </div>
       </>
     ), errorElement: <ErrorPage />,
