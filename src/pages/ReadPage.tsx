@@ -1,66 +1,21 @@
-import { useState, useEffect } from "react"
 import { useParams, useNavigate, Link } from "react-router"
-import type { Note, NoteDTO } from "../types"
+import type { Note } from "../types"
 import { mapNoteFromDTO } from "../utils"
+import { useQuery } from "@tanstack/react-query"
 
 const localRu = new Intl.Locale("ru-RU")
 
-export default function NoteViewPage() {
+export default function ReadPage() {
     const { id } = useParams<{ id: string }>()
+    const { isLoading, error, data: note } = useQuery<Note>({
+        queryKey: ["note", id],
+        queryFn: ({ signal }) =>
+            fetch(`http://localhost:3000/notes/${id}`, { signal }).
+                then((res) => res.json()).
+                then(mapNoteFromDTO),
+        staleTime: 1000 * 60 * 5,
+    })
     const navigate = useNavigate()
-
-    const [note, setNote] = useState<Note | null>(null)
-    const [loading, setLoading] = useState(true)
-
-
-    useEffect(() => {
-        const abortController = new AbortController()
-        if (!id) return
-            ; (async () => {
-                setLoading(true)
-                await new Promise((resolve) => setTimeout(resolve, 3000))
-                try {
-                    const retries = 3
-                    for (let i = 0; i < retries; i++) {
-                        try {
-                            const res = await fetch(`http://localhost:3000/notes/${id}`,
-                                { signal: abortController.signal }
-                            )
-                            if (!res.ok) {
-                                if (res.status === 404) {
-                                    throw new Error("Note not found")
-                                }
-                                throw new Error(`Server returned error ${res.status}`)
-                            }
-                            const data: NoteDTO = await res.json()
-                            console.log(..."data fetched", data)
-                            setNote(mapNoteFromDTO(data))
-                            return
-                        } catch (err) {
-                            if (i === (retries - 1)) {
-                                throw err
-                            }
-                        }
-                    }
-                }
-                catch (err) {
-                    if (err instanceof Error && err.name === "AbortError") {
-                        return
-                    }
-                    const errorMessage = err instanceof Error ? err.message : "Failed to load the note."
-                    navigate("/error", {
-                        state: { errorMessage }
-                    })
-                }
-                finally {
-                    setLoading(false)
-                }
-            })()
-        return () => {
-            console.log("aborting fetch")
-            abortController.abort()
-        }
-    }, [id, navigate])
 
     const handleDelete = () => {
         if (!note || !window.confirm("Are you sure you want to delete this note?")) return
@@ -77,7 +32,14 @@ export default function NoteViewPage() {
             })
     }
 
-    if (loading) return <div className="p-8 text-center text-gray-500">Loading note...</div>
+    if (isLoading) return <div className="p-8 text-center text-gray-500">Loading note...</div>
+    if (error) {
+        return (
+            <div className="p-8 text-center text-gray-500">
+                {error.message}
+            </div>
+        )
+    }
     if (!note) return <div className="p-8 text-center text-gray-500">No note...</div>
 
     return (

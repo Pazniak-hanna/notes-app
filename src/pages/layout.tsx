@@ -11,7 +11,7 @@ export default function Layout() {
         <>
             <header className="bg-orange-100 p-4 md:p-4 lg:p-6 flex items-center justify-between">
                 <div>
-                    <Link className="text-3xl font-bold px-5" to="/">Notes</Link>
+                    <Link className="text-3xl font-bold px-5" to="/notes">Notes</Link>
                 </div>
                 <div>
                     <button className="w-1xl py-2 px-2 mt-2  bg-orange-300 hover:bg-orange-600 rounded-md" onClick={() => setUser(null)}>

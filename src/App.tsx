@@ -7,13 +7,14 @@ import { AuthProvider } from "./hooks/useAuthContext"
 import CreateNotePage from "./pages/CreateNotePage"
 import Layout from "./pages/layout"
 import RegisterPage from "./pages/RegisterPage"
-import NoteViewPage from "./pages/ReadPage"
+import ReadPage from "./pages/ReadPage"
 import ErrorPage from "./pages/ErrorPage"
 import NotFoundPage from "./pages/NotFoundPage"
 import notesIllustration from "./images/assets/308849.svg"
 import EditNotePage from "./pages/EditNotePage"
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 
-
+const quertyClient = new QueryClient()
 
 const router = createBrowserRouter([
 
@@ -72,7 +73,7 @@ const router = createBrowserRouter([
     errorElement: <ErrorPage />,
   }, {
     path: "/notes/:id",
-    element: <NoteViewPage />,
+    element: <ReadPage />,
     errorElement: <ErrorPage />,
   },
   {
@@ -88,8 +89,10 @@ const router = createBrowserRouter([
 
 export default function App() {
   return (
-    <AuthProvider>
-      <RouterProvider router={router} />
-    </AuthProvider>
+    <QueryClientProvider client={quertyClient}>
+      <AuthProvider>
+        <RouterProvider router={router} />
+      </AuthProvider>
+    </QueryClientProvider>
   )
 }
