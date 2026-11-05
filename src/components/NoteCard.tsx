@@ -27,7 +27,6 @@ export default function NoteCard({
           ))}
         </div>
       </div>
-      <p className="text-gray-500">{note.content}</p>
 
       <div className="flex gap-1 mt-4">
 

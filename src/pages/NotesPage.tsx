@@ -163,12 +163,14 @@ export default function NotesPage() {
             <div className="flex flex-col gap-4">{!loading &&
                 !error &&
                 filteredNotes.map((note) => (
-                    <NoteCard
-                        key={note.id}
-                        note={note}
-                        onDelete={handleDelete}
-                        onEdit={handleEdit}
-                    />
+                    <Link key={note.id} to={`/notes/${note.id}`} className="hover:bg-amber-100 rounded-md px-0 py-0">
+                        <NoteCard
+                            key={note.id}
+                            note={note}
+                            onDelete={handleDelete}
+                            onEdit={handleEdit}
+                        />
+                    </Link >
                 ))}
             </div>
         </div>
