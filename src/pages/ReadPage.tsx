@@ -1,7 +1,7 @@
 import { useParams, useNavigate, Link } from "react-router"
 import type { Note } from "../types"
-import { mapNoteFromDTO } from "../utils"
 import { useQuery } from "@tanstack/react-query"
+import { fetchNote } from "../api"
 
 const localRu = new Intl.Locale("ru-RU")
 
@@ -9,11 +9,9 @@ export default function ReadPage() {
     const { id } = useParams<{ id: string }>()
     const { isLoading, error, data: note } = useQuery<Note>({
         queryKey: ["note", id],
-        queryFn: ({ signal }) =>
-            fetch(`http://localhost:3000/notes/${id}`, { signal }).
-                then((res) => res.json()).
-                then(mapNoteFromDTO),
+        queryFn: ({ signal }) => fetchNote({ signal, id: id! }),
         staleTime: 1000 * 60 * 5,
+        enabled: !!id
     })
     const navigate = useNavigate()
 
