@@ -2,7 +2,8 @@ import { useAuthContext } from "../hooks/useAuthContext"
 import { useForm, type SubmitHandler, useFieldArray } from "react-hook-form"
 import type { Note } from "../types"
 import { useNavigate } from "react-router"
-
+import { useState } from "react"
+import { createNote } from "../api"
 
 type CreateNoteFormValues = {
     title: string
@@ -16,6 +17,9 @@ type CreateNoteFormValues = {
 export default function CreateNotePage() {
     const { user } = useAuthContext()
     const navigate = useNavigate()
+
+    const [submitError, setSubmitError] = useState<string | null>(null)
+    const [isSubmitting, setIsSubmitting] = useState(false)
 
     const { register,
         handleSubmit,
@@ -45,44 +49,38 @@ export default function CreateNotePage() {
     })
 
 
-    const handleFormSubmit: SubmitHandler<CreateNoteFormValues> = (data) => {
 
-        const note = {
-            title: data.title.trim(),
-            authorId: user!.id,
-            content: data.content.trim(),
-            createdAt: new Date(),
-            hidden: data.hidden,
-            tags: [...new Set(
-                data.tags
-                    .map((tag) => tag.value.trim())
-                    .filter(Boolean)
-            )],
-        } satisfies Omit<Note, "id">
+    const handleFormSubmit: SubmitHandler<CreateNoteFormValues> = async (data) => {
+        setSubmitError(null)
+        setIsSubmitting(true)
 
-        fetch("http://localhost:3000/notes", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(note),
-        })
-            .then((res) => {
-                if (!res.ok) {
-                    throw new Error(`Сервер вернул ошибку ${res.status}`)
-                }
-                return res.json()
-            })
-            .then(() => {
-                reset()
-                navigate("/notes")
-            })
-            .catch(() => {
-                navigate("/error", {
-                    state: {
-                        errorMessage: "Failed to connect to the server. Please make sure json-server is running."
-                    }
-                })
-            })
+        try {
+            const note = {
+                title: data.title.trim(),
+                authorId: user!.id,
+                content: data.content.trim(),
+                createdAt: new Date(),
+                hidden: data.hidden,
+                tags: [...new Set(
+                    data.tags
+                        .map((tag) => tag.value.trim())
+                        .filter(Boolean)
+                )],
+            } satisfies Omit<Note, "id">
 
+            await createNote(note)
+            reset()
+            navigate("/notes")
+        }
+        catch (err) {
+            const errorMessage = err instanceof Error
+                ? err.message
+                : "Не удалось сохранить заметку. Проверьте соединение."
+
+            setSubmitError(errorMessage)
+        } finally {
+            setIsSubmitting(false)
+        }
     }
 
     const content = watch("content") ?? ""
@@ -184,12 +182,17 @@ export default function CreateNotePage() {
                     </label>
                 </div>
 
+                {submitError && (
+                    <div className="w-full p-3 bg-red-50 border border-red-200 text-red-700 rounded-md text-sm text-center">
+                        {submitError}
+                    </div>
+                )}
 
                 <button
                     className="w-full py-2.5 bg-orange-400 hover:bg-orange-500 text-white font-medium rounded-md transition-colors disabled:opacity-50"
                     type="submit"
                 >
-                    Add Note
+                    {isSubmitting ? "Saving..." : "Add Note"}
                 </button>
 
             </form>
