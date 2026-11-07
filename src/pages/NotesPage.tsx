@@ -4,13 +4,12 @@ import NoteCard from "../components/NoteCard"
 import NoteFilterForm from "../components/NoteFilterForm"
 import { useAuthContext } from "../hooks/useAuthContext"
 import { Link, useNavigate } from "react-router"
-import { useQuery, useQueryClient } from "@tanstack/react-query"
+import { useQuery } from "@tanstack/react-query"
 import { fetchAllNotes, fetchNotes, deleteNote } from "../api"
 
 export default function NotesPage() {
     const { user } = useAuthContext()
     const navigate = useNavigate()
-    const queryClient = useQueryClient()
 
     const [selectedTags, setSelectedTags] = useState<string[]>([])
 
@@ -80,8 +79,7 @@ export default function NotesPage() {
         try {
             await deleteNote(id)
 
-            queryClient.invalidateQueries({ queryKey: ["notes"] })
-            queryClient.invalidateQueries({ queryKey: ["allNotes"] })
+            navigate("/notes")
         } catch (err: unknown) {
             const errorMessage = err instanceof Error
                 ? err.message
