@@ -39,6 +39,16 @@ export const fetchNote=async ({
 
 }
 
+export const createNote = async (note: Omit<Note, "id">): Promise<Note> => {
+    const data = await post<NoteDTO>("/notes", note)
+    return mapNoteFromDTO(data)
+}
+
+export const deleteNote = async (id: string): Promise<void> => {
+    await del(`/notes/${id}`)
+}
+
+
 async function get<T>(url: string,{signal}:{signal: AbortSignal}){
     const response = await fetch(API_URL+ url,{signal})
 
@@ -47,4 +57,26 @@ async function get<T>(url: string,{signal}:{signal: AbortSignal}){
     }
 
     return response.json() as Promise<T>
+}
+
+async function post<T>(url: string, body: any): Promise<T> {
+    const response = await fetch(`${API_URL}${url}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+    })
+    if (!response.ok) {
+        throw new Error(`Сервер вернул ошибку ${response.status}`)
+    }
+    return response.json() as Promise<T>
+}
+
+// 3. Новая простая функция для DELETE запросов (удаление)
+async function del(url: string): Promise<void> {
+    const response = await fetch(`${API_URL}${url}`, {
+        method: "DELETE",
+    })
+    if (!response.ok) {
+        throw new Error(`Сервер вернул ошибку ${response.status}`)
+    }
 }
