@@ -25,7 +25,7 @@ const router = createBrowserRouter([
         <header className="bg-orange-100 p-4 md:p-4 lg:p-6 flex items-center justify-between">
 
           <Link className="text-3xl font-bold px-5" to="/">Home Page</Link>
-          <div className="flex gap-[5px] ml-auto">
+          <div className="flex gap:5px ml-auto">
             <Link className="py-2 px-4 bg-orange-400 hover:bg-orange-500 text-white font-medium rounded-md transition-colors text-center"
               to="/login">Login</Link>
             <Link className="py-2 px-4 bg-orange-400 hover:bg-orange-500 text-white font-medium rounded-md transition-colors text-center"

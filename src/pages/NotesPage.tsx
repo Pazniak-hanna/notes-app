@@ -1,11 +1,11 @@
 import { useState } from "react"
 import type { Note, NoteFilters } from "../types"
-import NoteCard from "../components/NoteCard"
 import NoteFilterForm from "../components/NoteFilterForm"
 import { useAuthContext } from "../hooks/useAuthContext"
 import { Link, useNavigate } from "react-router"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
-import { fetchAllNotes, fetchNotes, deleteNote } from "../api"
+import { fetchAllNotes, deleteNote } from "../api"
+import NotesList from "../components/NotesList"
 
 export default function NotesPage() {
     const { user } = useAuthContext()
@@ -28,17 +28,6 @@ export default function NotesPage() {
         showElderNotes: () => { },
         tags: () => { }
     })
-
-
-    const { isLoading, error, data: notes }
-        = useQuery<Note[]>(
-            {
-                queryKey: ["notes", filters],
-                queryFn: ({ signal }) =>
-                    fetchNotes({ signal, filters }),
-            },
-
-        )
 
     const { data: allNotes = [] } = useQuery<Note[]>({
         queryKey: ["allNotes"],
@@ -94,30 +83,6 @@ export default function NotesPage() {
         navigate(`/notes/${id}/edit`)
     }
 
-
-    const filteredNotes = (notes ?? [])
-        .filter((note) => {
-            if (selectedTags.length === 0) return true
-            return note.tags.some((tag) => selectedTags.includes(tag))
-        })
-        .sort((a, b) => {
-            const dateA = new Date(a.createdAt).getTime()
-            const dateB = new Date(b.createdAt).getTime()
-
-            if (sortOrder === "newest") {
-                if (dateB !== dateA) return dateB - dateA
-            } else {
-                if (dateA !== dateB) return dateA - dateB
-            }
-
-            if (selectedTags.length === 0) return 0
-
-            const countA = selectedTags.filter((tag) => a.tags.includes(tag)).length
-            const countB = selectedTags.filter((tag) => b.tags.includes(tag)).length
-
-            return countB - countA
-        })
-
     return (
         <div className="flex flex-col gap-4 mb-6">
             <div className="flex items-center gap-3 mb-4">
@@ -142,29 +107,14 @@ export default function NotesPage() {
                 showHidden={showHidden}
                 setShowHidden={setShowHidden}
             />
-
-            {isLoading ? (
-                <div> Loading...</div>
-            ) : error ? (
-                <div> Error: {error.message}</div>
-            ) : filteredNotes.length === 0 ? (
-                <p className="text-center text-gray-500 py-4">No notes found</p>
-            ) : (
-
-                <div className="flex flex-col gap-4">
-                    {filteredNotes.map((note) => (
-                        <div key={note.id} className="hover:bg-amber-100 rounded-md px-0 py-0">
-                            <NoteCard
-                                //key={note.id} to={`/notes/${note.id}`}
-                                note={note}
-                                onDelete={handleDelete}
-                                onEdit={handleEdit}
-                            />
-                        </div >
-                    ))}
-                </div>
-            )
-            }
+            <NotesList
+                filters={filters}
+                selectedTags={selectedTags}
+                sortOrder={sortOrder}
+                onDelete={handleDelete}
+                onEdit={handleEdit}
+                showHidden={showHidden}
+            />
         </div>
     )
 }

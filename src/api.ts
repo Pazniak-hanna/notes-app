@@ -4,39 +4,56 @@ import { mapNoteFromDTO } from "./utils"
 const API_URL=import.meta.env.VITE_API_URL
 console.log(API_URL)
 
-export const fetchNotes= async({ signal ,filters
-}:{
-    signal: AbortSignal,
-    filters: NoteFilters
-}) => {
-        const params = new URLSearchParams()
-        Object.values(filters).forEach((fn) => fn(params))
-        const query = params.toString()
-            ? `?${params.toString()}` :""
-        
-        const data=await get < NoteDTO[]>(`/notes${query}`,{signal})
-        return data.map(mapNoteFromDTO)
+interface NotesResponsePaginated{
+    data:NoteDTO[]
+    first:number
+    last:number
+    next:number | null
+    prev:null | null
+    items:number
+    pages:number
 }
 
 export const fetchAllNotes = async ({ signal }: {
     signal: AbortSignal
 }): Promise<Note[]> => {
-    const data = await get<NoteDTO[]>("/notes", { signal })
-    return data.map(mapNoteFromDTO)
+    const body = await get<NotesResponsePaginated>("/notes", { signal })
+    return body.data.map(mapNoteFromDTO)
 }
 
-export const fetchNote=async ({
+export const fetchNote = async ({
     signal,
     id,
-}:{
-    id:string
-    signal:AbortSignal
-})=>{
-    const data = await get<NoteDTO>(`/notes/${id}` ,
-        {signal}
-    )
+}: {
+    id: string
+    signal: AbortSignal
+}) => {
+    const data = await get<NoteDTO>(`/notes/${id}`, { signal })
     return mapNoteFromDTO(data)
+}
 
+export const fetchNotes = async ({
+    signal,
+    filters,
+    page = 1 ,
+}: {
+    signal: AbortSignal
+    filters: NoteFilters
+    page?: number
+}) => {
+    const params = new URLSearchParams()
+
+    params.set("_page", page.toString())
+    params.set("_per_page", "2") 
+
+    Object.values(filters).forEach((fn) => fn(params))
+    const query = params.toString() ? `?${params.toString()}` : ""
+
+    const body = await get<NotesResponsePaginated>(`/notes${query}`, { signal })
+    return {
+        ...body,
+        data: body.data.map(mapNoteFromDTO),
+    }
 }
 
 export const createNote = async (note: Omit<Note, "id">): Promise<Note> => {
@@ -45,13 +62,11 @@ export const createNote = async (note: Omit<Note, "id">): Promise<Note> => {
 }
 
 export const deleteNote = async (id: string): Promise<void> => {
-    console.log("🗑️ Отправляем DELETE запрос для ID:", id)
     const response = await fetch(`${API_URL}/notes/${id}`, {
         method: "DELETE",
     })
     
     if (response.status === 404) {
-        console.log("✅ Заметки уже нет в базе. Считаем удаление успешным.")
         return 
     }
 
