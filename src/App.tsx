@@ -13,6 +13,7 @@ import NotFoundPage from "./pages/NotFoundPage"
 import notesIllustration from "./images/assets/308849.svg"
 import EditNotePage from "./pages/EditNotePage"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
+import { ReactQueryDevtools } from "@tanstack/react-query-devtools"
 
 const quertyClient = new QueryClient()
 
@@ -93,6 +94,7 @@ export default function App() {
       <AuthProvider>
         <RouterProvider router={router} />
       </AuthProvider>
+      <ReactQueryDevtools initialIsOpen={false} />
     </QueryClientProvider>
   )
 }
