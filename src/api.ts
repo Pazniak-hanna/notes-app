@@ -45,7 +45,19 @@ export const createNote = async (note: Omit<Note, "id">): Promise<Note> => {
 }
 
 export const deleteNote = async (id: string): Promise<void> => {
-    await del(`/notes/${id}`)
+    console.log("🗑️ Отправляем DELETE запрос для ID:", id)
+    const response = await fetch(`${API_URL}/notes/${id}`, {
+        method: "DELETE",
+    })
+    
+    if (response.status === 404) {
+        console.log("✅ Заметки уже нет в базе. Считаем удаление успешным.")
+        return 
+    }
+
+    if (!response.ok) {
+        throw new Error(`Сервер вернул ошибку ${response.status}`)
+    }
 }
 
 
@@ -59,7 +71,7 @@ async function get<T>(url: string,{signal}:{signal: AbortSignal}){
     return response.json() as Promise<T>
 }
 
-async function post<T>(url: string, body: any): Promise<T> {
+async function post<T>(url: string, body: unknown): Promise<T> {
     const response = await fetch(`${API_URL}${url}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -69,14 +81,4 @@ async function post<T>(url: string, body: any): Promise<T> {
         throw new Error(`Сервер вернул ошибку ${response.status}`)
     }
     return response.json() as Promise<T>
-}
-
-// 3. Новая простая функция для DELETE запросов (удаление)
-async function del(url: string): Promise<void> {
-    const response = await fetch(`${API_URL}${url}`, {
-        method: "DELETE",
-    })
-    if (!response.ok) {
-        throw new Error(`Сервер вернул ошибку ${response.status}`)
-    }
 }

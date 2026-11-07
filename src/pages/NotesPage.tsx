@@ -4,12 +4,13 @@ import NoteCard from "../components/NoteCard"
 import NoteFilterForm from "../components/NoteFilterForm"
 import { useAuthContext } from "../hooks/useAuthContext"
 import { Link, useNavigate } from "react-router"
-import { useQuery } from "@tanstack/react-query"
+import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { fetchAllNotes, fetchNotes, deleteNote } from "../api"
 
 export default function NotesPage() {
     const { user } = useAuthContext()
     const navigate = useNavigate()
+    const queryClient = useQueryClient()
 
     const [selectedTags, setSelectedTags] = useState<string[]>([])
 
@@ -79,7 +80,8 @@ export default function NotesPage() {
         try {
             await deleteNote(id)
 
-            navigate("/notes")
+            queryClient.invalidateQueries({ queryKey: ["notes"] })
+            queryClient.invalidateQueries({ queryKey: ["allNotes"] })
         } catch (err: unknown) {
             const errorMessage = err instanceof Error
                 ? err.message
@@ -151,14 +153,14 @@ export default function NotesPage() {
 
                 <div className="flex flex-col gap-4">
                     {filteredNotes.map((note) => (
-                        <Link key={note.id} to={`/notes/${note.id}`} className="hover:bg-amber-100 rounded-md px-0 py-0">
+                        <div key={note.id} className="hover:bg-amber-100 rounded-md px-0 py-0">
                             <NoteCard
-                                //key={note.id}
+                                //key={note.id} to={`/notes/${note.id}`}
                                 note={note}
                                 onDelete={handleDelete}
                                 onEdit={handleEdit}
                             />
-                        </Link >
+                        </div >
                     ))}
                 </div>
             )

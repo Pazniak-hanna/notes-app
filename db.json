@@ -63,21 +63,6 @@
       "id": "aUx6QF_0LB8"
     },
     {
-      "title": "note2",
-      "authorId": "x2",
-      "content": "234",
-      "createdAt": "2026-10-24T14:55:25.872Z",
-      "hidden": true,
-      "tags": [
-        "1",
-        "2",
-        "3",
-        "4",
-        "5"
-      ],
-      "id": "sZFbXtzn55E"
-    },
-    {
       "title": "note3",
       "authorId": "x1",
       "content": "9876",
@@ -91,17 +76,6 @@
       "id": "vVvxLdf7iG4"
     },
     {
-      "title": "note4",
-      "authorId": "x2",
-      "content": "dfd",
-      "createdAt": "2026-10-17T16:30:38.513Z",
-      "hidden": false,
-      "tags": [
-        "11"
-      ],
-      "id": "xFnFXoHV1_E"
-    },
-    {
       "title": "note5",
       "authorId": "x1",
       "content": "iuytre",
@@ -113,17 +87,6 @@
       "id": "ThFu_DLQuqY"
     },
     {
-      "title": "note6",
-      "authorId": "x2",
-      "content": "ууу",
-      "createdAt": "2026-10-23T17:58:53.017Z",
-      "hidden": false,
-      "tags": [
-        "Not specified"
-      ],
-      "id": "LlgkhMJNsIg"
-    },
-    {
       "title": "helloword",
       "authorId": "x1",
       "content": "hi hanna\ni am glad to see you",
@@ -133,62 +96,6 @@
         "Not specified"
       ],
       "id": "_gViaO7hqLQ"
-    },
-    {
-      "title": "12",
-      "authorId": "x2",
-      "content": "4",
-      "createdAt": "2026-10-23T18:07:43.350Z",
-      "hidden": true,
-      "tags": [
-        "Not specified"
-      ],
-      "id": "FEjcSKere4o"
-    },
-    {
-      "title": "no",
-      "authorId": "x2",
-      "content": "1\n2сссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссссс\n4            g\n                       h\n5\n7\n\n0",
-      "createdAt": "2026-10-24T14:40:38.808Z",
-      "hidden": false,
-      "tags": [
-        "Not specified"
-      ],
-      "id": "m5KttczGomY"
-    },
-    {
-      "title": "d",
-      "authorId": "x2",
-      "content": "f",
-      "createdAt": "2026-10-23T19:19:21.495Z",
-      "hidden": false,
-      "tags": [
-        "Not specified"
-      ],
-      "id": "LmB_Pb2eV8k"
-    },
-    {
-      "title": "it is my life",
-      "authorId": "x2",
-      "content": "wwwwoooooooowoooooowowo\n\nwowowo\n\n\n\n\n                                                wwwwwwwwwwwwoooooooooooooooooooooowwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwooooooooooooooooooooooo",
-      "createdAt": "2026-10-24T14:46:33.900Z",
-      "hidden": false,
-      "tags": [
-        "Not specified"
-      ],
-      "id": "xodn1zHWZpM"
-    },
-    {
-      "title": "hello",
-      "authorId": "x2",
-      "content": "Already have an account? Log in\nAlready have an account? Log in\nAlready have an account? Log in\nAlready have an account? Log inAlready have an account? Log in\nAlready have an account? Log inAlready have an account? Log inAlready have an account? Log in                                            \n\nAlready have an account? Log in\n                                                        Already have an account? Log in",
-      "createdAt": "2026-10-24T19:25:25.128Z",
-      "hidden": true,
-      "tags": [
-        "Not specified",
-        "ptptptpttptptptp"
-      ],
-      "id": "Zj3GA8_ojgU"
     },
     {
       "title": "fg",
@@ -237,17 +144,6 @@
       "id": "O42YILB5mLQ"
     },
     {
-      "title": "s1",
-      "authorId": "x2",
-      "content": "errorMessage: \"\"\n                        errorMessage: \"\"\n      <div className=\"flex gap-2 items-center\">\n        <div className=\"flex gap-1 mt-4\">\n          {note.createdAt.toLocaleDateString()}\n        </div>\n        <div className=\"flex gap-1 mt-4\">\n          {note.tags.map((tag) => (\n            <span key={tag} className=\"border rounded-md px-2 py-0.5 text-gray-700\">\n              {tag}\n            </span>\n          ))}\n        </div>\n      </div>\n      <p className=\"text-gray-500\">{note.content}</p>\n\n      <div className=\"flex gap-1 mt-4\">\n\n        <button\n          className=\"w-1/12 py-2  mt-2   text-sm text-white bg-orange-400 hover:bg-orange-600 rounded-md transition-colors \"\n          onClick={() => onDelete(note.id)}\n        >\n          Delete",
-      "createdAt": "2026-10-26T21:25:45.060Z",
-      "hidden": false,
-      "tags": [
-        "code"
-      ],
-      "id": "eviz28ydbPk"
-    },
-    {
       "title": "mnbmnbmnb",
       "authorId": "fdU_9qSVG_U",
       "content": "nbvnbvnbvnv",
@@ -257,39 +153,6 @@
         "Not specified"
       ],
       "id": "rpxZI0bQInQ"
-    },
-    {
-      "title": "ff",
-      "authorId": "x2",
-      "content": "f",
-      "createdAt": "2026-11-05T20:04:43.153Z",
-      "hidden": false,
-      "tags": [
-        "Not specified"
-      ],
-      "id": "0lOgH6cFNyg"
-    },
-    {
-      "title": "f",
-      "authorId": "x2",
-      "content": "f",
-      "createdAt": "2026-11-05T20:04:53.467Z",
-      "hidden": false,
-      "tags": [
-        "Not specified"
-      ],
-      "id": "D9sTzATpr7M"
-    },
-    {
-      "title": "w",
-      "authorId": "x2",
-      "content": "w",
-      "createdAt": "2026-11-05T20:06:07.281Z",
-      "hidden": false,
-      "tags": [
-        "Not specified"
-      ],
-      "id": "tOY0uBthGmo"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

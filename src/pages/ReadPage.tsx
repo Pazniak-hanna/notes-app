@@ -1,7 +1,8 @@
 import { useParams, useNavigate, Link } from "react-router"
 import type { Note } from "../types"
 import { useQuery } from "@tanstack/react-query"
-import { fetchNote } from "../api"
+import { deleteNote, fetchNote } from "../api"
+import { useState } from "react"
 
 const localRu = new Intl.Locale("ru-RU")
 
@@ -15,19 +16,26 @@ export default function ReadPage() {
     })
     const navigate = useNavigate()
 
-    const handleDelete = () => {
+    const [deleteError, setDeleteError] = useState<string | null>(null)
+    const [isDeleting, setIsDeleting] = useState(false)
+
+    const handleDelete = async () => {
         if (!note || !window.confirm("Are you sure you want to delete this note?")) return
 
-        fetch(`http://localhost:3000/notes/${note.id}`, { method: "DELETE" })
-            .then((res) => {
-                if (!res.ok) throw new Error("Failed to delete the note")
-                navigate("/notes")
-            })
-            .catch((err) => {
-                navigate("/error", {
-                    state: { errorMessage: err.message || "Failed to delete the note." }
-                })
-            })
+        setDeleteError(null)
+        setIsDeleting(true)
+
+        try {
+            await deleteNote(note.id)
+            navigate("/notes", { replace: true })
+        } catch (err: unknown) {
+            const errorMessage = err instanceof Error
+                ? err.message
+                : "Не удалось удалить заметку"
+            setDeleteError(errorMessage)
+        } finally {
+            setIsDeleting(false)
+        }
     }
 
     if (isLoading) return <div className="p-8 text-center text-gray-500">Loading note...</div>
@@ -46,7 +54,7 @@ export default function ReadPage() {
                 Back to notes
             </Link>
 
-            <form className="w-full py-2 px-2 bg-orange-100 text-gray border-amber-500 border font-medium rounded-md transition-colors text-center">
+            <div className="w-full py-2 px-2 bg-orange-100 text-gray border-amber-500 border font-medium rounded-md transition-colors text-center">
 
                 <h1 className="text-3xl font-bold">{note.title}</h1>
                 <div className="text-sm text-gray-500 ">
@@ -71,22 +79,31 @@ export default function ReadPage() {
                     </div>
                 </div>
 
+                {deleteError && (
+                    <div className="mt-4 p-3 bg-red-50 border border-red-200 text-red-700 rounded-md text-sm text-center flex justify-between items-center">
+                        <span>{deleteError}</span>
+                        <button onClick={() => setDeleteError(null)} className="font-bold text-lg leading-none ml-2">×</button>
+                    </div>
+                )}
+
                 <div className="flex gap-3 mt-8 pt-4 border-t border-gray-200">
                     <button
+                        type="button"
                         onClick={() => navigate(`/notes/${note.id}/edit`)}
                         className="w-1/12 py-2  mt-2    text-sm text-white bg-orange-400 hover:bg-orange-600 rounded-md transition-colors "
                     >
                         Edit
                     </button>
                     <button
+                        type="button"
                         onClick={handleDelete}
                         className="w-1/12 py-2  mt-2    text-sm text-white bg-orange-400 hover:bg-orange-600 rounded-md transition-colors "
                     >
-                        Delete
+                        {isDeleting ? "Deleting..." : "Delete"}
                     </button>
 
                 </div>
-            </form >
+            </div >
         </div >
     )
 }
