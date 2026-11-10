@@ -1,8 +1,8 @@
 import { useParams, useNavigate, Link } from "react-router"
 import type { Note } from "../types"
 import { useQuery } from "@tanstack/react-query"
-import { deleteNote, fetchNote } from "../api"
-import { useState } from "react"
+import { fetchNote } from "../api"
+import { useDeleteNote } from "../hooks/useNoteMutations"
 
 const localRu = new Intl.Locale("ru-RU")
 
@@ -15,26 +15,12 @@ export default function ReadPage() {
         enabled: !!id
     })
     const navigate = useNavigate()
+    const deleteMutation = useDeleteNote()
 
-    const [deleteError, setDeleteError] = useState<string | null>(null)
-    const [isDeleting, setIsDeleting] = useState(false)
-
-    const handleDelete = async () => {
-        if (!note || !window.confirm("Are you sure you want to delete this note?")) return
-
-        setDeleteError(null)
-        setIsDeleting(true)
-
-        try {
-            await deleteNote(note.id)
-            navigate("/notes", { replace: true })
-        } catch (err: unknown) {
-            const errorMessage = err instanceof Error
-                ? err.message
-                : "Не удалось удалить заметку"
-            setDeleteError(errorMessage)
-        } finally {
-            setIsDeleting(false)
+    const handleDelete = () => {
+        if (!note) return
+        if (window.confirm("Are you sure you want to delete this note?")) {
+            deleteMutation.mutate(note.id)
         }
     }
 
@@ -79,10 +65,10 @@ export default function ReadPage() {
                     </div>
                 </div>
 
-                {deleteError && (
+                {deleteMutation.isError && (
                     <div className="mt-4 p-3 bg-red-50 border border-red-200 text-red-700 rounded-md text-sm text-center flex justify-between items-center">
-                        <span>{deleteError}</span>
-                        <button onClick={() => setDeleteError(null)} className="font-bold text-lg leading-none ml-2">×</button>
+                        <span>Не удалось удалить заметку. Попробуйте снова.</span>
+                        <button onClick={() => deleteMutation.reset()} className="font-bold text-lg leading-none ml-2">×</button>
                     </div>
                 )}
 
@@ -97,9 +83,10 @@ export default function ReadPage() {
                     <button
                         type="button"
                         onClick={handleDelete}
+                        disabled={deleteMutation.isPending}
                         className="w-1/12 py-2  mt-2    text-sm text-white bg-orange-400 hover:bg-orange-600 rounded-md transition-colors "
                     >
-                        {isDeleting ? "Deleting..." : "Delete"}
+                        {deleteMutation.isPending ? "Deleting..." : "Delete"}
                     </button>
 
                 </div>

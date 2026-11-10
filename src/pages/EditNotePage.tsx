@@ -1,8 +1,10 @@
 import { useAuthContext } from "../hooks/useAuthContext"
 import { useForm, type SubmitHandler, useFieldArray } from "react-hook-form"
-import type { Note } from "../types"
 import { useNavigate, useParams } from "react-router"
-import { useState, useEffect } from "react"
+import { useEffect } from "react"
+import { useUpdateNote } from "../hooks/useNoteMutations"
+import { useQuery } from "@tanstack/react-query"
+import { fetchNote } from "../api"
 
 type EditNoteFormValues = {
     title: string
@@ -18,8 +20,17 @@ export default function EditNotePage() {
     const navigate = useNavigate()
     const { id } = useParams<{ id: string }>()
 
-    const [isLoading, setIsLoading] = useState(true)
-    const [originalData, setOriginalData] = useState<Note | null>(null)
+    const updateMutation = useUpdateNote()
+
+    const {
+        data: note,
+        isLoading,
+        error
+    } = useQuery({
+        queryKey: ["note", id],
+        queryFn: ({ signal }) => fetchNote({ signal, id: id! }),
+        enabled: !!id,
+    })
 
     const {
         register,
@@ -56,42 +67,26 @@ export default function EditNotePage() {
             return
         }
 
-        fetch(`http://localhost:3000/notes/${id}`)
-            .then((res) => {
-                if (!res.ok) {
-                    throw new Error(`Server returned error ${res.status}`)
-                }
-                return res.json()
+        if (note) {
+            reset({
+                title: note.title,
+                content: note.content,
+                hidden: note.hidden,
+                tags: note.tags && note.tags.length > 0
+                    ? note.tags.map((tag: string) => ({ value: tag }))
+                    : [{ value: "" }],
             })
-            .then((data: Note) => {
-                setOriginalData(data)
-                reset({
-                    title: data.title,
-                    content: data.content,
-                    hidden: data.hidden,
-                    tags: data.tags && data.tags.length > 0
-                        ? data.tags.map((tag: string) => ({ value: tag }))
-                        : [{ value: "" }],
-                })
-                setIsLoading(false)
-            })
-            .catch((err) => {
-                console.error("Failed to load note:", err)
-                navigate("/error", {
-                    state: { errorMessage: "Failed to load the note. It may not exist." }
-                })
-            })
-    }, [id, reset, navigate])
+        }
+    }, [id, note, reset, navigate])
 
 
     const handleFormSubmit: SubmitHandler<EditNoteFormValues> = (data) => {
-        if (!user || !originalData) {
+        if (!user || !id) {
             navigate("/error", { state: { errorMessage: "You must be logged in to edit a note." } })
             return
         }
 
-        const updatedNote = {
-            ...originalData,
+        const updatedData = {
             title: data.title.trim(),
             content: data.content.trim(),
             hidden: data.hidden,
@@ -99,29 +94,24 @@ export default function EditNotePage() {
                 .map((tag) => tag.value.trim())
                 .filter(Boolean)
                 .filter((tag, index, arr) => arr.indexOf(tag) === index),
-        } satisfies Note
+        }
 
-        fetch(`http://localhost:3000/notes/${id}`, {
-            method: "PUT",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(updatedNote),
-        })
-            .then((res) => {
-                if (!res.ok) {
-                    throw new Error(`Server returned error ${res.status}`)
+        updateMutation.mutate(
+            { id, data: updatedData },
+            {
+                onSuccess: () => {
+                    navigate(`/notes/${id}`)
+                },
+                onError: (err) => {
+                    console.error("Failed to update note:", err)
+                    navigate("/error", {
+                        state: {
+                            errorMessage: "Failed to connect to the server. Please make sure json-server is running."
+                        }
+                    })
                 }
-                return res.json()
-            })
-            .then(() => {
-                navigate(`/notes/${id}`)
-            })
-            .catch(() => {
-                navigate("/error", {
-                    state: {
-                        errorMessage: "Failed to connect to the server. Please make sure json-server is running."
-                    }
-                })
-            })
+            }
+        )
     }
 
     const content = watch("content") ?? ""
@@ -130,6 +120,13 @@ export default function EditNotePage() {
         return (
             <div className="min-h-screen flex items-center justify-center bg-white p-4">
                 <p className="text-gray-500 text-xl">Loading note...</p>
+            </div>
+        )
+    }
+    if (error) {
+        return (
+            <div className="min-h-screen flex items-center justify-center bg-white p-4">
+                <p className="text-red-500 text-xl">Error loading note. It may not exist.</p>
             </div>
         )
     }
@@ -189,7 +186,7 @@ export default function EditNotePage() {
                                         setTimeout(() => trigger("tags"), 0)
                                     }}
                                 >
-                                    Add tags
+                                    Remove
                                 </button>
                             )}
                         </div>
@@ -227,8 +224,9 @@ export default function EditNotePage() {
                 <button
                     className="w-full py-2.5 bg-orange-400 hover:bg-orange-500 text-white font-medium rounded-md transition-colors disabled:opacity-50"
                     type="submit"
+                    disabled={updateMutation.isPending}
                 >
-                    Save Changes
+                    {updateMutation.isPending ? "Saving..." : "Save Changes"}
                 </button>
             </form>
         </div>

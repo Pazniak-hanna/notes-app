@@ -10,6 +10,7 @@ interface Props {
     onDelete: (id: string) => void
     onEdit: (id: string) => void
     showHidden: boolean
+    searchQuery: string
 }
 
 export default function NotesList({
@@ -18,7 +19,8 @@ export default function NotesList({
     sortOrder,
     onDelete,
     onEdit,
-    showHidden
+    showHidden,
+    searchQuery
 }: Props) {
     const {
         isLoading,
@@ -28,7 +30,8 @@ export default function NotesList({
         hasNextPage,
         isFetchingNextPage
     } = useInfiniteQuery({
-        queryKey: ["notes", filters, selectedTags, sortOrder, showHidden],
+        // Возвращаем как у тебя было изначально
+        queryKey: ["notes", filters, selectedTags, sortOrder, showHidden, searchQuery],
         queryFn: ({ signal, pageParam = 1 }) =>
             fetchNotes({
                 signal,
@@ -40,10 +43,10 @@ export default function NotesList({
     })
 
     if (isLoading) {
-        return <div>Loading...</div>
+        return <div className="p-8 text-center text-gray-500">Loading...</div>
     }
     if (error) {
-        return <div>Error: {error.message}</div>
+        return <div className="p-8 text-center text-red-500">Error: {error instanceof Error ? error.message : "Unknown error"}</div>
     }
 
     const allFetchedNotes = notes ? notes.pages.flatMap(page => page.data) : []
@@ -51,26 +54,18 @@ export default function NotesList({
     const filteredNotes = allFetchedNotes
         .filter((note) => {
             if (selectedTags.length === 0) return true
-            return note.tags.some((tag) => selectedTags.includes(tag))
+            return note.tags?.some((tag) => selectedTags.includes(tag)) ?? false
         })
         .sort((a, b) => {
             const dateA = new Date(a.createdAt).getTime()
             const dateB = new Date(b.createdAt).getTime()
 
             if (sortOrder === "newest") {
-                if (dateB !== dateA) return dateB - dateA
+                return dateB - dateA
             } else {
-                if (dateA !== dateB) return dateA - dateB
+                return dateA - dateB
             }
-
-            if (selectedTags.length === 0) return 0
-
-            const countA = selectedTags.filter((tag) => a.tags.includes(tag)).length
-            const countB = selectedTags.filter((tag) => b.tags.includes(tag)).length
-
-            return countB - countA
         })
-
 
     if (filteredNotes.length === 0) {
         return <p className="text-center text-gray-500 py-4">No notes found</p>
@@ -96,7 +91,6 @@ export default function NotesList({
                     {isFetchingNextPage ? "Loading more..." : "Load more notes"}
                 </button>
             )}
-
         </div>
     )
 }

@@ -3,7 +3,8 @@ import { useForm, type SubmitHandler, useFieldArray } from "react-hook-form"
 import type { Note } from "../types"
 import { useNavigate } from "react-router"
 import { useState } from "react"
-import { createNote } from "../api"
+//import { createNote } from "../api"
+import { useCreateNote } from "../hooks/useNoteMutations"
 
 type CreateNoteFormValues = {
     title: string
@@ -18,8 +19,10 @@ export default function CreateNotePage() {
     const { user } = useAuthContext()
     const navigate = useNavigate()
 
+    const createMutation = useCreateNote()
+
     const [submitError, setSubmitError] = useState<string | null>(null)
-    const [isSubmitting, setIsSubmitting] = useState(false)
+
 
     const { register,
         handleSubmit,
@@ -50,38 +53,39 @@ export default function CreateNotePage() {
 
 
 
-    const handleFormSubmit: SubmitHandler<CreateNoteFormValues> = async (data) => {
+    const handleFormSubmit: SubmitHandler<CreateNoteFormValues> = (data) => {
         setSubmitError(null)
-        setIsSubmitting(true)
+        // setIsSubmitting(true)
 
-        try {
-            const note = {
-                title: data.title.trim(),
-                authorId: user!.id,
-                content: data.content.trim(),
-                createdAt: new Date(),
-                hidden: data.hidden,
-                tags: [...new Set(
-                    data.tags
-                        .map((tag) => tag.value.trim())
-                        .filter(Boolean)
-                )],
-            } satisfies Omit<Note, "id">
 
-            await createNote(note)
-            reset()
-            navigate("/notes")
-        }
-        catch (err) {
-            const errorMessage = err instanceof Error
-                ? err.message
-                : "Не удалось сохранить заметку. Проверьте соединение."
+        const note = {
+            title: data.title.trim(),
+            authorId: user!.id,
+            content: data.content.trim(),
+            createdAt: new Date(),
+            hidden: data.hidden,
+            tags: [...new Set(
+                data.tags
+                    .map((tag) => tag.value.trim())
+                    .filter(Boolean)
+            )],
+        } satisfies Omit<Note, "id">
 
-            setSubmitError(errorMessage)
-        } finally {
-            setIsSubmitting(false)
-        }
+        // await createNote(note)
+        // reset()
+        // navigate("/notes")
+        createMutation.mutate(note, {
+            onSuccess: () => {
+                reset()
+                navigate("/notes") // Переходим к списку после успеха
+            },
+            onError: (err) => {
+                setSubmitError(err instanceof Error ? err.message : "Не удалось создать заметку")
+            }
+        })
     }
+
+
 
     const content = watch("content") ?? ""
 
@@ -181,7 +185,11 @@ export default function CreateNotePage() {
                         Hidden
                     </label>
                 </div>
-
+                {createMutation.isError && !submitError && (
+                    <div className="w-full p-3 bg-red-50 border border-red-200 text-red-700 rounded-md text-sm text-center">
+                        Не удалось создать заметку. Попробуйте снова.
+                    </div>
+                )}
                 {submitError && (
                     <div className="w-full p-3 bg-red-50 border border-red-200 text-red-700 rounded-md text-sm text-center">
                         {submitError}
@@ -191,8 +199,9 @@ export default function CreateNotePage() {
                 <button
                     className="w-full py-2.5 bg-orange-400 hover:bg-orange-500 text-white font-medium rounded-md transition-colors disabled:opacity-50"
                     type="submit"
+                    disabled={createMutation.isPending}
                 >
-                    {isSubmitting ? "Saving..." : "Add Note"}
+                    {createMutation.isPending ? "Saving..." : "Add Note"}
                 </button>
 
             </form>
