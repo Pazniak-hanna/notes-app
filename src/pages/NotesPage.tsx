@@ -3,21 +3,22 @@ import type { Note, NoteFilters } from "../types"
 import NoteFilterForm from "../components/NoteFilterForm"
 import { useAuthContext } from "../hooks/useAuthContext"
 import { Link, useNavigate } from "react-router"
-import { useQuery, useQueryClient } from "@tanstack/react-query"
-import { fetchAllNotes, deleteNote } from "../api"
+import { useQuery } from "@tanstack/react-query"
+import { fetchAllNotes } from "../api"
 import NotesList from "../components/NotesList"
+import { useDeleteNote } from "../hooks/useNoteMutations"
 
 export default function NotesPage() {
     const { user } = useAuthContext()
     const navigate = useNavigate()
-    const queryClient = useQueryClient()
 
     const [selectedTags, setSelectedTags] = useState<string[]>([])
-
     const [sortOrder, setSortOrder] = useState<'newest' | 'oldest'>('newest')
     const [showHidden, setShowHidden] = useState(true)
 
-    const [deleteError, setDeleteError] = useState<string | null>(null)
+    const [searchQuery, setSearchQuery] = useState("")
+
+    const deleteMutation = useDeleteNote()
 
     const [filters, setFilters] = useState<NoteFilters>({
         showHidden: () => { },
@@ -26,7 +27,8 @@ export default function NotesPage() {
         },
         authorId: (params) => params.set("authorId", user!.id),
         showElderNotes: () => { },
-        tags: () => { }
+        tags: () => { },
+        search: () => { } // Добавлено, чтобы не было ошибок при первом рендере
     })
 
     const { data: allNotes = [] } = useQuery<Note[]>({
@@ -35,7 +37,6 @@ export default function NotesPage() {
     })
 
     const userNotes = allNotes.filter((note) => note.authorId === user?.id)
-
     const notesForTagCalculation = showHidden
         ? userNotes
         : userNotes.filter((note) => !note.hidden)
@@ -58,24 +59,17 @@ export default function NotesPage() {
             const sortValue = tempParams.get("_sort")
             setSortOrder(sortValue === "createdAt" ? "oldest" : "newest")
         }
+        if (filter === "search") {
+            const tempParams = new URLSearchParams()
+            apply(tempParams)
+            const searchValue = tempParams.get("title:contains") || ""
+            setSearchQuery(searchValue)
+        }
     }
 
-    const handleDelete = async (id: string) => {
-        if (!window.confirm("Are you sure you want to delete this note?")) {
-            return
-        }
-        setDeleteError(null)
-
-        try {
-            await deleteNote(id)
-
-            queryClient.invalidateQueries({ queryKey: ["notes"] })
-            queryClient.invalidateQueries({ queryKey: ["allNotes"] })
-        } catch (err: unknown) {
-            const errorMessage = err instanceof Error
-                ? err.message
-                : "Не удалось удалить заметку"
-            setDeleteError(errorMessage)
+    const handleDelete = (id: string) => {
+        if (window.confirm("Are you sure you want to delete this note?")) {
+            deleteMutation.mutate(id)
         }
     }
 
@@ -92,10 +86,10 @@ export default function NotesPage() {
                 </Link>
             </div>
 
-            {deleteError && (
+            {deleteMutation.isError && (
                 <div className="w-full p-3 bg-red-50 border border-red-200 text-red-700 rounded-md text-sm flex justify-between items-center">
-                    <span>{deleteError}</span>
-                    <button onClick={() => setDeleteError(null)} className="font-bold text-lg leading-none ml-2">×</button>
+                    <span>Не удалось удалить заметку. Попробуйте снова.</span>
+                    <button onClick={() => deleteMutation.reset()} className="font-bold text-lg leading-none ml-2">×</button>
                 </div>
             )}
 
@@ -114,6 +108,7 @@ export default function NotesPage() {
                 onDelete={handleDelete}
                 onEdit={handleEdit}
                 showHidden={showHidden}
+                searchQuery={searchQuery}
             />
         </div>
     )
