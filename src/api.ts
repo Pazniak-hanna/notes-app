@@ -17,8 +17,8 @@ interface NotesResponsePaginated{
 export const fetchAllNotes = async ({ signal }: {
     signal: AbortSignal
 }): Promise<Note[]> => {
-    const body = await get<NotesResponsePaginated>("/notes", { signal })
-    return body.data.map(mapNoteFromDTO)
+    const data = await get<NoteDTO[]>("/notes", { signal })
+    return data.map(mapNoteFromDTO)
 }
 
 export const fetchNote = async ({
@@ -74,6 +74,25 @@ export const deleteNote = async (id: string): Promise<void> => {
         throw new Error(`Сервер вернул ошибку ${response.status}`)
     }
 }
+
+
+export const updateNote = async (id: string, data: Partial<Note>): Promise<Note> => {
+    const response = await fetch(`${API_URL}/notes/${id}`, {
+        method: "PATCH",
+        headers: { 
+            "Content-Type": "application/json" 
+        },
+        body: JSON.stringify(data),
+    })
+
+    if (!response.ok) {
+        throw new Error(`Сервер вернул ошибку ${response.status} при обновлении заметки`)
+    }
+
+    const updatedDTO = await response.json() as NoteDTO
+    return mapNoteFromDTO(updatedDTO)
+}
+
 
 
 async function get<T>(url: string,{signal}:{signal: AbortSignal}){
