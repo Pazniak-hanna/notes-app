@@ -20,7 +20,11 @@ export default function ReadPage() {
     const handleDelete = () => {
         if (!note) return
         if (window.confirm("Are you sure you want to delete this note?")) {
-            deleteMutation.mutate(note.id)
+            deleteMutation.mutate(note.id, {
+                onSuccess: () => {
+                    navigate("/notes")
+                }
+            })
         }
     }
 
