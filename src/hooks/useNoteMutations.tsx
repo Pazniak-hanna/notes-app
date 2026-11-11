@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { createNote, updateNote, deleteNote } from "../api"
 import type { Note } from "../types"
@@ -125,7 +126,6 @@ export const useUpdateNote = () => {
             queryClient.setQueryData(["allNotes"], context?.previousAllNotes)
         },
         onSettled: (data, error, variables) => {
-            //console.log("перезапрашиваем данные")
             queryClient.invalidateQueries()
         }
     })

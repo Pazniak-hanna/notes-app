@@ -1,4 +1,4 @@
-import type { Note, NoteDTO, NoteFilters } from "./types"
+import type { Note, NoteDTO, NoteFilters, User } from "./types"
 import { mapNoteFromDTO } from "./utils"
 
 const API_URL=import.meta.env.VITE_API_URL
@@ -93,6 +93,22 @@ export const updateNote = async (id: string, data: Partial<Note>): Promise<Note>
     return mapNoteFromDTO(updatedDTO)
 }
 
+export const loginUser = async (email: string, password: string): Promise<User> => {
+   const response = await fetch(`${API_URL}/users?email=${encodeURIComponent(email)}`)
+    
+    if (!response.ok) {
+        throw new Error("Failed to connect to the server.")
+    }
+    
+    const users = await response.json() as User[]
+    const user = users[0]
+
+    if (!user || String(user.password) !== String(password).trim()) {
+        throw new Error("Неверный email или пароль!")
+    }
+    
+    return user
+}
 
 
 async function get<T>(url: string,{signal}:{signal: AbortSignal}){

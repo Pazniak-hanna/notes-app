@@ -28,7 +28,7 @@ export default function NotesPage() {
         authorId: (params) => params.set("authorId", user!.id),
         showElderNotes: () => { },
         tags: () => { },
-        search: () => { } // Добавлено, чтобы не было ошибок при первом рендере
+        search: () => { }
     })
 
     const { data: allNotes = [] } = useQuery<Note[]>({

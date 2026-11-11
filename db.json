@@ -14,213 +14,86 @@
       "email": "b@com",
       "password": "b",
       "id": "g7-cgEONBR8"
-    },
-    {
-      "email": "a@gmail",
-      "password": "a",
-      "id": "BtGYywFXeGE"
-    },
-    {
-      "email": "1@1.1",
-      "password": "111",
-      "id": "fdU_9qSVG_U"
-    },
-    {
-      "email": "a@a.a",
-      "password": "aaa",
-      "id": "yDCRAnvqmwg"
-    },
-    {
-      "email": "s@s",
-      "password": "111",
-      "id": "mrwF_cVfF3E"
-    },
-    {
-      "email": "fff@f",
-      "password": "111",
-      "id": "pucEJsweNMc"
-    },
-    {
-      "email": "k@l",
-      "password": "111",
-      "id": "Bc6ZYlbKzx0"
     }
   ],
   "notes": [
     {
-      "title": "note1",
-      "authorId": "x1",
-      "content": "1\n2\n3\n4\n\n\n6\n7",
-      "createdAt": "2026-10-15T10:38:04.802Z",
-      "hidden": true,
-      "tags": [
-        "ффф",
-        "ффф",
-        "ффф",
-        "п",
-        "ффф"
-      ],
-      "id": "aUx6QF_0LB8"
-    },
-    {
-      "title": "note3",
-      "authorId": "x1",
-      "content": "9876",
-      "createdAt": "2026-10-17T16:30:24.616Z",
-      "hidden": false,
-      "tags": [
-        "9",
-        "8",
-        "7"
-      ],
-      "id": "vVvxLdf7iG4"
-    },
-    {
-      "title": "note5",
-      "authorId": "x1",
-      "content": "iuytre",
-      "createdAt": "2026-10-17T16:34:13.731Z",
-      "hidden": true,
-      "tags": [
-        "Not specified"
-      ],
-      "id": "ThFu_DLQuqY"
-    },
-    {
-      "title": "helloword",
-      "authorId": "x1",
-      "content": "hi hanna\ni am glad to see you",
-      "createdAt": "2026-10-20T21:46:14.948Z",
-      "hidden": true,
-      "tags": [
-        "Not specified"
-      ],
-      "id": "_gViaO7hqLQ"
-    },
-    {
-      "title": "fg",
-      "authorId": "g7-cgEONBR8",
-      "content": "<Link to=\"/login\" className=\"flex justify-center text-sm text-gray-600\">\n                    Already have an account? <span className=\"text-orange-500 font-medium hover:underline\">Log in</span>\n                </Link>                <Link to=\"/login\" className=\"flex justify-center text-sm text-gray-600\">\n                    Already have an account? <span className=\"text-orange-500 font-medium hover:underline\">Log in</span>\n                </Link>                <Link to=\"/login\"",
-      "createdAt": "2026-10-24T19:35:12.211Z",
-      "hidden": false,
-      "tags": [
-        "Not specified"
-      ],
-      "id": "EEhVo3sQTIw"
-    },
-    {
-      "title": "c",
-      "authorId": "g7-cgEONBR8",
-      "content": "<Link to=\"/login\" className=\"flex justify-center text-sm text-gray-600\">\n                    Already have an account? <span className=\"text-orange-500 font-medium hover:underline\">Log in</span>\n                </Link>                <Link to=\"/login\" className=\"flex justify-center text-sm text-gray-600\">\n                    Already have an account? <span className=\"text-orange-500 font-medium hover:underline\">Log in</span>\n                </Link>                <Link to=\"/login\" className=\"flex justify-center text-sm text-gray-600\">\n                    Already have an account? <span className=\"text-orange-500 font-medium hover:underline\">Log in</span>\n                </Link>                <Link to=\"/login\" className=\"flex justify-center text-sm text-gray-600\">\n                    Already have an account? <span className=\"text-orange-500 font-medium hover:underline\">Log in</span>\n                </Link>                <Link to=\"/login\" className=\"flex justify-center text-sm text-gray-600\">\n                    Already have an account? <span className=\"text-orange-500 font-medium hover:underline\">Log in</span>\n                </Link>                <Link to=\"/login\" className=\"flex justify-center text-sm text-gray-600\">\n                    Already have an account? <span className=\"text-orange-500 font-medium hover:underline\">Log in</span>\n                </Link>                <Link to=\"/login\" className=\"flex justify-center text-sm text-gray-600\">\n                    Already have an account? <span className=\"text-orange-500 font-medium hover:underline\">Log in</span>\n                </Link>                <Link to=\"/login\" className=\"flex justify-center text-sm text-gray-600\">\n                    Already have an account? <span className=\"text-orange-500 font-medium hover:underline\">Log in</span>\n                </Link>                <Link to=\"/login\" className=\"flex justify-center text-sm text-gray-600\">\n                    Already have an account? <span className=\"text-orange-500 font-medium hover:underline\">Log in</span>\n                </Link>                <Link to=\"/login\" className=\"flex justify-center text-sm text-gray-600\">\n                    Already have an account? <span className=\"text-orange-500 font-medium hover:underline\">Log in</span>\n                </Link>                <Link to=\"/login\" className=\"flex justify-center text-sm text-gray-600\">\n                    Already have an account? <span className=\"text-orange-500 font-medium hover:underline\">Log in</span>\n                </Link>                <Link to=\"/login\" className=\"flex justify-center text-sm text-gray-600\">\n                    Already have an account? <span className=\"text-orange-500 font-medium hover:underline\">Log in</span>\n                </Link>                <Link to=\"/login\" className=\"flex justify-center text-sm text-gray-600\">\n                    Already have an account? <span className=\"text-orange-500 font-medium hover:underline\">Log in</span>\n                </Link>                <Link to=\"/login\" className=\"flex justify-center text-sm text-gray-600\">\n                    Already have an account? <span className=\"text-orange-500 font-medium hover:underline\">Log in</span>\n                </Link>                <Link to=\"/login\" className=\"flex justify-center text-sm text-gray-600\">\n                    Already have an account? <span className=\"text-orange-500 font-medium hover:underline\">Log in</span>\n                </Link>                <Link to=\"/login\" className=\"flex justify-center text-sm text-gray-600\">\n                    Already have an account? <span className=\"text-orange-500 font-medium hover:underline\">Log in</span>\n                </Link>                <Link to=\"/login\" className=\"flex justify-center text-sm text-gray-600\">\n                    Already have an account? <span className=\"text-orange-500 font-medium hover:underline\">Log in</span>\n                </Link>                <Link to=\"/login\" className=\"flex justify-center text-sm text-gray-600\">\n                    Already have an account? <span className=\"text-orange-500 font-medium hover:underline\">Log in</span>\n                </Link>                <Link to=\"/login\" className=\"flex justify-center text-sm text-gray-600\">\n                    Already have an account? <span className=\"text-orange-500 font-medium hover:underline\">Log in</span>\n                </Link>                <Link to=\"/login\" className=\"flex justify-center text-sm text-gray-600\">\n                    Already have an account? <span className=\"text-orange-500 font-medium hover:underline\">Log in</span>\n                </Link>                <Link to=\"/login\" className=\"flex justify-center text-sm text-gray-600\">\n                    Already have an account? <span className=\"text-orange-500 font-medium hover:underline\">Log in</span>\n                </Link>                <Link to=\"/login\" className=\"flex justify-center text-sm text-gray-600\">",
-      "createdAt": "2026-10-24T19:37:16.470Z",
-      "hidden": false,
-      "tags": [
-        "<Link to=\"/login\" className=\"flex justify-center text-sm text-gray-600\">"
-      ],
-      "id": "vA7EuAfZhXQ"
-    },
-    {
-      "title": "g",
-      "authorId": "g7-cgEONBR8",
-      "content": "ff",
-      "createdAt": "2026-10-24T19:39:22.370Z",
+      "title": "q",
+      "authorId": "x2",
+      "content": "qааа",
+      "createdAt": "2026-11-09T20:43:47.935Z",
       "hidden": false,
       "tags": [
         "Not specified",
-        "ff",
-        "f"
+        "проверка"
       ],
-      "id": "qewBwJdd1lo"
+      "id": "jv6QUlSpqKY"
     },
     {
-      "title": ",",
-      "authorId": "g7-cgEONBR8",
-      "content": ".",
-      "createdAt": "2026-10-24T19:40:33.733Z",
+      "title": "р",
+      "authorId": "x2",
+      "content": "рр",
+      "createdAt": "2026-11-10T19:32:24.926Z",
       "hidden": false,
       "tags": [
         "Not specified"
       ],
-      "id": "O42YILB5mLQ"
+      "id": "PVa6TDA8diY"
     },
     {
-      "title": "mnbmnbmnb",
-      "authorId": "fdU_9qSVG_U",
-      "content": "nbvnbvnbvnv",
-      "createdAt": "2026-10-27T10:24:06.190Z",
+      "title": "ап",
+      "authorId": "x2",
+      "content": "п",
+      "createdAt": "2026-11-10T19:33:03.343Z",
       "hidden": false,
       "tags": [
         "Not specified"
       ],
-      "id": "rpxZI0bQInQ"
+      "id": "VS7Ed0WJlZ4"
     },
     {
-      "title": "dddddddd",
+      "title": "f",
       "authorId": "x2",
-      "content": "ddddddddddddddddddddd",
-      "createdAt": "2026-11-07T14:23:21.716Z",
+      "content": "f",
+      "createdAt": "2026-11-11T21:10:09.175Z",
       "hidden": false,
       "tags": [
         "Not specified"
       ],
-      "id": "ABvGmtRX2zE"
+      "id": "heVzdi8oCuI"
     },
     {
-      "title": "asas",
+      "title": "ffff",
       "authorId": "x2",
-      "content": "aaaaaaaaaaaa",
-      "createdAt": "2026-11-07T14:23:30.857Z",
+      "content": "ffffffffffff",
+      "createdAt": "2026-11-11T21:10:18.567Z",
       "hidden": false,
       "tags": [
         "Not specified"
       ],
-      "id": "afQCBxYoYc0"
+      "id": "aqPrFS_DC6o"
     },
     {
-      "title": "</button>",
+      "title": "0000000000000",
       "authorId": "x2",
-      "content": "</button>  </button>  </button>  </button>\n\n\n  </button>",
-      "createdAt": "2026-11-07T20:04:30.145Z",
+      "content": "11199999999999999",
+      "createdAt": "2026-11-11T21:10:29.488Z",
       "hidden": false,
       "tags": [
         "Not specified"
       ],
-      "id": "MUF1ddYvIBw"
+      "id": "41xCrNvTxMw"
     },
     {
-      "title": "</div>",
+      "title": "ff",
       "authorId": "x2",
-      "content": "</div>        </div>        </div>        </div>        </div>        </div>        </div>        </div>        </div>        </div>        </div>",
-      "createdAt": "2026-11-07T20:04:49.913Z",
+      "content": "ffffffff",
+      "createdAt": "2026-11-11T21:13:21.819Z",
       "hidden": false,
       "tags": [
-        "Not specified",
-        "</div>"
+        "Not specified"
       ],
-      "id": "nD2UV-9suTQ"
-    },
-    {
-      "title": "onDelete={onDelete}",
-      "authorId": "x2",
-      "content": "onDelete={onDelete}\n onDelete={onDelete}\n onDelete={onDelete} onDelete={onDelete} onDelete={onDelete}\nv onDelete={onDelete} onDelete={onDelete} onDelete={onDelete} onDelete={onDelete} onDelete={onDelete} onDelete={onDelete} onDelete={onDelete}",
-      "createdAt": "2026-11-07T20:05:38.972Z",
-      "hidden": false,
-      "tags": [
-        "onDelete={onDelete}"
-      ],
-      "id": "d7sUoJ3l8mo"
-    },
-    {
-      "title": "</button>",
-      "authorId": "x2",
-      "content": "</button>     </button>     </button>     </button>     </button>     </button>     </button>     </button>     </button>     </button>     </button>",
-      "createdAt": "2026-11-07T20:05:55.372Z",
-      "hidden": true,
-      "tags": [
-        "Not specified",
-        "</button>"
-      ],
-      "id": "h_tIG1yq6pc"
+      "id": "S5TFlZl4ssQ"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

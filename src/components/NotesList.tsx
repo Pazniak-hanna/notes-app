@@ -30,7 +30,6 @@ export default function NotesList({
         hasNextPage,
         isFetchingNextPage
     } = useInfiniteQuery({
-        // Возвращаем как у тебя было изначально
         queryKey: ["notes", filters, selectedTags, sortOrder, showHidden, searchQuery],
         queryFn: ({ signal, pageParam = 1 }) =>
             fetchNotes({

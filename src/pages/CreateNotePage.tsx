@@ -77,7 +77,7 @@ export default function CreateNotePage() {
         createMutation.mutate(note, {
             onSuccess: () => {
                 reset()
-                navigate("/notes") // Переходим к списку после успеха
+                navigate("/notes")
             },
             onError: (err) => {
                 setSubmitError(err instanceof Error ? err.message : "Не удалось создать заметку")
