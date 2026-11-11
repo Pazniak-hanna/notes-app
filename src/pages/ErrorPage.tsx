@@ -1,13 +1,14 @@
-import { useRouteError, Link, useLocation } from "react-router"
+import { useRouteError, Link } from "react-router"
 
 export default function ErrorPage() {
-    const routerError = useRouteError() as { status?: number; statusText?: string; message?: string }
+    const error = useRouteError() as { status?: number; message?: string }
+    const statusCode = error?.status || 500
 
-    const location = useLocation()
-    const customMessage = location.state?.errorMessage
-
-    const statusCode = customMessage ? 503 : (routerError?.status || 500)//?
-    const message = customMessage || routerError?.statusText || routerError?.message || "Неизвестная ошибка"
+    const getMessage = () => {
+        if (statusCode === 403) return "Доступ запрещен"
+        if (statusCode === 500) return "Внутренняя ошибка сервера"
+        return "Произошла непредвиденная ошибка"
+    }
 
     return (
         <div className="min-h-screen flex items-center justify-center bg-white p-4">
@@ -17,14 +18,17 @@ export default function ErrorPage() {
                 </h1>
                 <div className="space-y-2">
                     <h2 className="text-2xl font-medium text-gray-700">
-                        Something went wrong
+                        {getMessage()}
                     </h2>
                     <p className="text-gray-600 text-sm">
-                        {message}
+                        Пожалуйста, попробуйте позже или вернитесь на главную страницу.
                     </p>
                 </div>
-                <Link to="/notes" className="w-full py-2.5 bg-orange-400 hover:bg-orange-500 text-white font-medium rounded-md transition-colors text-center">
-                    Back to notes
+                <Link
+                    to="/"
+                    className="w-full py-2.5 bg-orange-400 hover:bg-orange-500 text-white font-medium rounded-md transition-colors text-center"
+                >
+                    На главную
                 </Link>
             </div>
         </div>
