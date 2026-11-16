@@ -2,8 +2,6 @@ import { useAuthContext } from "../hooks/useAuthContext"
 import { useForm, type SubmitHandler, useFieldArray } from "react-hook-form"
 import type { Note } from "../types"
 import { useNavigate } from "react-router"
-import { useState } from "react"
-//import { createNote } from "../api"
 import { useCreateNote } from "../hooks/useNoteMutations"
 
 type CreateNoteFormValues = {
@@ -20,8 +18,6 @@ export default function CreateNotePage() {
     const navigate = useNavigate()
 
     const createMutation = useCreateNote()
-
-    const [submitError, setSubmitError] = useState<string | null>(null)
 
 
     const { register,
@@ -54,9 +50,6 @@ export default function CreateNotePage() {
 
 
     const handleFormSubmit: SubmitHandler<CreateNoteFormValues> = (data) => {
-        setSubmitError(null)
-        // setIsSubmitting(true)
-
 
         const note = {
             title: data.title.trim(),
@@ -71,16 +64,13 @@ export default function CreateNotePage() {
             )],
         } satisfies Omit<Note, "id">
 
-        // await createNote(note)
-        // reset()
-        // navigate("/notes")
         createMutation.mutate(note, {
             onSuccess: () => {
                 reset()
                 navigate("/notes")
             },
             onError: (err) => {
-                setSubmitError(err instanceof Error ? err.message : "Не удалось создать заметку")
+                console.error("ошибка мутации", err)
             }
         })
     }
@@ -185,17 +175,25 @@ export default function CreateNotePage() {
                         Hidden
                     </label>
                 </div>
-                {createMutation.isError && !submitError && (
-                    <div className="w-full p-3 bg-red-50 border border-red-200 text-red-700 rounded-md text-sm text-center">
-                        Не удалось создать заметку. Попробуйте снова.
+                {createMutation.isError && (
+                    <div className="p-3 bg-red-50 border border-red-200 text-red-700 rounded-md text-sm flex justify-between items-center">
+                        <span>
+                            <span className="font-medium">Ошибка создания заметки.</span>
+                            <span className="ml-1">
+                                {createMutation.error instanceof Error
+                                    ? createMutation.error.message
+                                    : "Попробуйте снова"}
+                            </span>
+                        </span>
+                        <button
+                            type="button"
+                            onClick={() => createMutation.reset()}
+                            className="ml-2 hover:text-red-900"
+                        >
+                            Закрыть
+                        </button>
                     </div>
                 )}
-                {submitError && (
-                    <div className="w-full p-3 bg-red-50 border border-red-200 text-red-700 rounded-md text-sm text-center">
-                        {submitError}
-                    </div>
-                )}
-
                 <button
                     className="w-full py-2.5 bg-orange-400 hover:bg-orange-500 text-white font-medium rounded-md transition-colors disabled:opacity-50"
                     type="submit"

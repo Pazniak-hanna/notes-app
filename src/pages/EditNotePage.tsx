@@ -1,7 +1,7 @@
 import { useAuthContext } from "../hooks/useAuthContext"
 import { useForm, type SubmitHandler, useFieldArray } from "react-hook-form"
 import { useNavigate, useParams } from "react-router"
-import { useEffect } from "react"
+import { useEffect, useRef } from "react"
 import { useUpdateNote } from "../hooks/useNoteMutations"
 import { useQuery } from "@tanstack/react-query"
 import { fetchNote } from "../api"
@@ -25,11 +25,12 @@ export default function EditNotePage() {
     const {
         data: note,
         isLoading,
-        error
+        error: queryError
     } = useQuery({
         queryKey: ["note", id],
         queryFn: ({ signal }) => fetchNote({ signal, id: id! }),
         enabled: !!id,
+        retry: 1,
     })
 
     const {
@@ -61,13 +62,9 @@ export default function EditNotePage() {
         },
     })
 
+    const hasInitializedForm = useRef(false)
     useEffect(() => {
-        if (!id) {
-            navigate("/error", { state: { errorMessage: "Note ID is missing." } })
-            return
-        }
-
-        if (note) {
+        if (note && !hasInitializedForm.current) {
             reset({
                 title: note.title,
                 content: note.content,
@@ -76,8 +73,9 @@ export default function EditNotePage() {
                     ? note.tags.map((tag: string) => ({ value: tag }))
                     : [{ value: "" }],
             })
+            hasInitializedForm.current = true
         }
-    }, [id, note, reset, navigate])
+    }, [note, reset])
 
 
     const handleFormSubmit: SubmitHandler<EditNoteFormValues> = (data) => {
@@ -104,11 +102,7 @@ export default function EditNotePage() {
                 },
                 onError: (err) => {
                     console.error("Failed to update note:", err)
-                    navigate("/error", {
-                        state: {
-                            errorMessage: "Failed to connect to the server. Please make sure json-server is running."
-                        }
-                    })
+
                 }
             }
         )
@@ -123,10 +117,13 @@ export default function EditNotePage() {
             </div>
         )
     }
-    if (error) {
+    if (queryError && !note) {
         return (
-            <div className="min-h-screen flex items-center justify-center bg-white p-4">
-                <p className="text-red-500 text-xl">Error loading note. It may not exist.</p>
+            <div className="min-h-screen flex items-center justify-center bg-white p-4 flex-col gap-4">
+                <p className="text-red-500 text-xl">Error loading note.</p>
+                <button onClick={() => navigate("/notes")} className="py-2 px-4 bg-orange-400 text-white rounded-md">
+                    Back to notes
+                </button>
             </div>
         )
     }
@@ -220,7 +217,25 @@ export default function EditNotePage() {
                         Hidden
                     </label>
                 </div>
-
+                {updateMutation.isError && (
+                    <div className="w-full p-3 bg-red-50 border border-red-200 text-red-700 rounded-md text-sm flex justify-between items-center">
+                        <span>
+                            <span className="font-medium">Ошибка сохранения.</span>
+                            <span className="ml-1">
+                                {updateMutation.error instanceof Error
+                                    ? updateMutation.error.message
+                                    : "Попробуйте снова"}
+                            </span>
+                        </span>
+                        <button
+                            type="button"
+                            onClick={() => updateMutation.reset()}
+                            className="ml-2 hover:text-red-900"
+                        >
+                            Закрыть
+                        </button>
+                    </div>
+                )}
                 <button
                     className="w-full py-2.5 bg-orange-400 hover:bg-orange-500 text-white font-medium rounded-md transition-colors disabled:opacity-50"
                     type="submit"

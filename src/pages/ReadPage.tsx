@@ -3,6 +3,7 @@ import type { Note } from "../types"
 import { useQuery } from "@tanstack/react-query"
 import { fetchNote } from "../api"
 import { useDeleteNote } from "../hooks/useNoteMutations"
+import NotFoundPage from "./NotFoundPage"
 
 const localRu = new Intl.Locale("ru-RU")
 
@@ -12,7 +13,8 @@ export default function ReadPage() {
         queryKey: ["note", id],
         queryFn: ({ signal }) => fetchNote({ signal, id: id! }),
         staleTime: 1000 * 60 * 5,
-        enabled: !!id
+        enabled: !!id,
+        retry: 1,
     })
     const navigate = useNavigate()
     const deleteMutation = useDeleteNote()
@@ -29,12 +31,8 @@ export default function ReadPage() {
     }
 
     if (isLoading) return <div className="p-8 text-center text-gray-500">Loading note...</div>
-    if (error) {
-        return (
-            <div className="p-8 text-center text-gray-500">
-                {error.message}
-            </div>
-        )
+    if (error?.message.includes("404")) {
+        return <NotFoundPage />
     }
     if (!note) return <div className="p-8 text-center text-gray-500">No note...</div>
 

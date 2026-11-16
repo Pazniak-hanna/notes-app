@@ -25,9 +25,6 @@ export const useCreateNote = () => {
         },
         onError: (err, newNote, context) => {
             queryClient.setQueryData(["allNotes"], context?.previousAllNotes)
-        },
-        onSettled: () => {
-            queryClient.invalidateQueries()
         }
     })
 }
@@ -125,8 +122,10 @@ export const useUpdateNote = () => {
             //console.error("откатываем", err)
             queryClient.setQueryData(["allNotes"], context?.previousAllNotes)
         },
-        onSettled: (data, error, variables) => {
-            queryClient.invalidateQueries()
+        onSuccess: (data, variables) => {
+            queryClient.invalidateQueries({ queryKey: ["notes"] })
+            queryClient.invalidateQueries({ queryKey: ["allNotes"] })
+            queryClient.invalidateQueries({ queryKey: ["note", variables.id] })
         }
     })
 }
