@@ -1,8 +1,10 @@
 import { useAuthContext } from "../hooks/useAuthContext"
 import { useForm, type SubmitHandler, useFieldArray } from "react-hook-form"
-import type { Note } from "../types"
 import { useNavigate, useParams } from "react-router"
-import { useState, useEffect } from "react"
+import { useEffect, useRef } from "react"
+import { useUpdateNote } from "../hooks/useNoteMutations"
+import { useQuery } from "@tanstack/react-query"
+import { fetchNote } from "../api"
 
 type EditNoteFormValues = {
     title: string
@@ -18,8 +20,18 @@ export default function EditNotePage() {
     const navigate = useNavigate()
     const { id } = useParams<{ id: string }>()
 
-    const [isLoading, setIsLoading] = useState(true)
-    const [originalData, setOriginalData] = useState<Note | null>(null)
+    const updateMutation = useUpdateNote()
+
+    const {
+        data: note,
+        isLoading,
+        error: queryError
+    } = useQuery({
+        queryKey: ["note", id],
+        queryFn: ({ signal }) => fetchNote({ signal, id: id! }),
+        enabled: !!id,
+        retry: 1,
+    })
 
     const {
         register,
@@ -50,48 +62,29 @@ export default function EditNotePage() {
         },
     })
 
+    const hasInitializedForm = useRef(false)
     useEffect(() => {
-        if (!id) {
-            navigate("/error", { state: { errorMessage: "Note ID is missing." } })
-            return
+        if (note && !hasInitializedForm.current) {
+            reset({
+                title: note.title,
+                content: note.content,
+                hidden: note.hidden,
+                tags: note.tags && note.tags.length > 0
+                    ? note.tags.map((tag: string) => ({ value: tag }))
+                    : [{ value: "" }],
+            })
+            hasInitializedForm.current = true
         }
-
-        fetch(`http://localhost:3000/notes/${id}`)
-            .then((res) => {
-                if (!res.ok) {
-                    throw new Error(`Server returned error ${res.status}`)
-                }
-                return res.json()
-            })
-            .then((data: Note) => {
-                setOriginalData(data)
-                reset({
-                    title: data.title,
-                    content: data.content,
-                    hidden: data.hidden,
-                    tags: data.tags && data.tags.length > 0
-                        ? data.tags.map((tag: string) => ({ value: tag }))
-                        : [{ value: "" }],
-                })
-                setIsLoading(false)
-            })
-            .catch((err) => {
-                console.error("Failed to load note:", err)
-                navigate("/error", {
-                    state: { errorMessage: "Failed to load the note. It may not exist." }
-                })
-            })
-    }, [id, reset, navigate])
+    }, [note, reset])
 
 
     const handleFormSubmit: SubmitHandler<EditNoteFormValues> = (data) => {
-        if (!user || !originalData) {
+        if (!user || !id) {
             navigate("/error", { state: { errorMessage: "You must be logged in to edit a note." } })
             return
         }
 
-        const updatedNote = {
-            ...originalData,
+        const updatedData = {
             title: data.title.trim(),
             content: data.content.trim(),
             hidden: data.hidden,
@@ -99,29 +92,20 @@ export default function EditNotePage() {
                 .map((tag) => tag.value.trim())
                 .filter(Boolean)
                 .filter((tag, index, arr) => arr.indexOf(tag) === index),
-        } satisfies Note
+        }
 
-        fetch(`http://localhost:3000/notes/${id}`, {
-            method: "PUT",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(updatedNote),
-        })
-            .then((res) => {
-                if (!res.ok) {
-                    throw new Error(`Server returned error ${res.status}`)
+        updateMutation.mutate(
+            { id, data: updatedData },
+            {
+                onSuccess: () => {
+                    navigate(`/notes/${id}`)
+                },
+                onError: (err) => {
+                    console.error("Failed to update note:", err)
+
                 }
-                return res.json()
-            })
-            .then(() => {
-                navigate(`/notes/${id}`)
-            })
-            .catch(() => {
-                navigate("/error", {
-                    state: {
-                        errorMessage: "Failed to connect to the server. Please make sure json-server is running."
-                    }
-                })
-            })
+            }
+        )
     }
 
     const content = watch("content") ?? ""
@@ -130,6 +114,16 @@ export default function EditNotePage() {
         return (
             <div className="min-h-screen flex items-center justify-center bg-white p-4">
                 <p className="text-gray-500 text-xl">Loading note...</p>
+            </div>
+        )
+    }
+    if (queryError && !note) {
+        return (
+            <div className="min-h-screen flex items-center justify-center bg-white p-4 flex-col gap-4">
+                <p className="text-red-500 text-xl">Error loading note.</p>
+                <button onClick={() => navigate("/notes")} className="py-2 px-4 bg-orange-400 text-white rounded-md">
+                    Back to notes
+                </button>
             </div>
         )
     }
@@ -156,7 +150,7 @@ export default function EditNotePage() {
 
                 <div className="w-full text-center">
                     <textarea
-                        className="w-full px-3 py-2 bg-white border border-orange-200 rounded-md focus:outline-none focus:border-orange-400 resize-none min-h-[100px]"
+                        className="w-full px-3 py-2 bg-white border border-orange-200 rounded-md focus:outline-none focus:border-orange-400 resize-none  min-height: 100px"
                         placeholder="Content"
                         maxLength={5000}
                         {...register("content", {
@@ -169,7 +163,7 @@ export default function EditNotePage() {
                 <div className="w-full text-center">
                     <label className="block text-sm font-medium text-gray-700 mb-2">Tags</label>
                     {tagFields.map((field, index) => (
-                        <div key={field.id} className="flex gap-[5px] mt-2 justify-center">
+                        <div key={field.id} className="flex gap: 5px mt-2 justify-center">
                             <input
                                 type="text"
                                 className="flex-1 px-3 py-2 bg-white border border-orange-200 rounded-md focus:outline-none focus:border-orange-400"
@@ -189,7 +183,7 @@ export default function EditNotePage() {
                                         setTimeout(() => trigger("tags"), 0)
                                     }}
                                 >
-                                    Add tags
+                                    Remove
                                 </button>
                             )}
                         </div>
@@ -223,12 +217,31 @@ export default function EditNotePage() {
                         Hidden
                     </label>
                 </div>
-
+                {updateMutation.isError && (
+                    <div className="w-full p-3 bg-red-50 border border-red-200 text-red-700 rounded-md text-sm flex justify-between items-center">
+                        <span>
+                            <span className="font-medium">Ошибка сохранения.</span>
+                            <span className="ml-1">
+                                {updateMutation.error instanceof Error
+                                    ? updateMutation.error.message
+                                    : "Попробуйте снова"}
+                            </span>
+                        </span>
+                        <button
+                            type="button"
+                            onClick={() => updateMutation.reset()}
+                            className="ml-2 hover:text-red-900"
+                        >
+                            Закрыть
+                        </button>
+                    </div>
+                )}
                 <button
                     className="w-full py-2.5 bg-orange-400 hover:bg-orange-500 text-white font-medium rounded-md transition-colors disabled:opacity-50"
                     type="submit"
+                    disabled={updateMutation.isPending}
                 >
-                    Save Changes
+                    {updateMutation.isPending ? "Saving..." : "Save Changes"}
                 </button>
             </form>
         </div>

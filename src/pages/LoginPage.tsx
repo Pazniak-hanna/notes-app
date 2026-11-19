@@ -1,6 +1,10 @@
 import { useForm } from "react-hook-form"
 import { Link, useNavigate } from "react-router"
 import { useAuthContext } from "../hooks/useAuthContext"
+import { useMutation } from "@tanstack/react-query"
+import { useState } from "react"
+import { loginUser } from "../api"
+import type { User } from "../types"
 
 type LoginFormValues = {
     email: string
@@ -11,37 +15,38 @@ export default function LoginPage() {
     const navigate = useNavigate()
     const { setUser } = useAuthContext()
 
+    const [loginError, setLoginError] = useState<string | null>(null)
+
     const { register, handleSubmit, formState: { isValid } } =
         useForm<LoginFormValues>({
             mode: "onBlur",
         })
-
-    const handleLogin = (data: LoginFormValues) => {
-
-        const params = new URLSearchParams()
-        params.set("email", data.email.trim())
-        params.set("password", data.password.trim())
-        console.log(`http://localhost:3000/users?email=${data.email}`)
-        fetch(`http://localhost:3000/users?email=${data.email}`, {})
-            .then((res) => res.json())
-            .then(([user]) => {
-                if (user) {
-                    if (user && String(user.password) === String(data.password).trim()) {
-                        setUser(user)
-                        navigate("/notes")
-                    }
-                } else {
-                    alert("Неверный email или пароль!")
-                }
-            })
-            .catch(() => {
+    const loginMutation = useMutation({
+        mutationFn: ({ email, password }: { email: string; password: string }) =>
+            loginUser(email, password),
+        onSuccess: (user: User) => {
+            setUser(user)
+            navigate("/notes")
+        },
+        onError: (error: Error) => {
+            if (error.message.includes("connect to the server")) {
                 navigate("/error", {
-                    state: {
-                        errorMessage: "Failed to connect to the server."
-                    }
+                    state: { errorMessage: "Failed to connect to the server." }
                 })
-            })
+            } else {
+                setLoginError(error.message)
+            }
+        }
+    })
+    const handleLogin = (data: LoginFormValues) => {
+        setLoginError(null)
+
+        loginMutation.mutate({
+            email: data.email.trim(),
+            password: data.password.trim()
+        })
     }
+
 
     return (
         <div className="min-h-screen flex items-center justify-center bg-white p-4">
@@ -54,9 +59,16 @@ export default function LoginPage() {
                         placeholder="Email" {...register("email", { required: true })} />
                     <input className="w-full px-3 py-2 bg-white border border-orange-200 rounded-md focus:outline-none focus:border-orange-400"
                         type="password" placeholder="Password" {...register("password", { required: true })} />
+
+                    {loginError && (
+                        <p className="text-sm text-red-600 text-center bg-red-50 p-2 rounded-md">
+                            {loginError}
+                        </p>
+                    )}
+
                     <button className="w-full py-2 px-2 mt-2  bg-orange-300 hover:bg-orange-600 rounded-md"
-                        title="submit" disabled={!isValid}>
-                        Login
+                        title="submit" disabled={loginMutation.isPending || !isValid}>
+                        {loginMutation.isPending ? "Logging in..." : "Login"}
                     </button>
                     <Link to="/register" className="flex justify-center text-sm text-gray-600">
                         Don't have an account? <span className="text-orange-500 font-medium hover:underline">Sign up</span>

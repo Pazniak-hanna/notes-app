@@ -1,62 +1,40 @@
-import { useState, useEffect } from "react"
 import { useParams, useNavigate, Link } from "react-router"
-import type { Note, NoteDTO } from "../types"
-import { mapNoteFromDTO } from "../utils"
+import type { Note } from "../types"
+import { useQuery } from "@tanstack/react-query"
+import { fetchNote } from "../api"
+import { useDeleteNote } from "../hooks/useNoteMutations"
+import NotFoundPage from "./NotFoundPage"
 
-export default function NoteViewPage() {
+const localRu = new Intl.Locale("ru-RU")
+
+export default function ReadPage() {
     const { id } = useParams<{ id: string }>()
+    const { isLoading, error, data: note } = useQuery<Note>({
+        queryKey: ["note", id],
+        queryFn: ({ signal }) => fetchNote({ signal, id: id! }),
+        staleTime: 1000 * 60 * 5,
+        enabled: !!id,
+        retry: 1,
+    })
     const navigate = useNavigate()
-
-    const [note, setNote] = useState<Note | null>(null)
-    const [loading, setLoading] = useState(true)
-
-
-    useEffect(() => {
-        if (!id) return
-
-        fetch(`http://localhost:3000/notes/${id}`)
-            .then((res) => {
-                if (res.status === 404) {
-                    throw new Error("Note not found")
-                }
-                if (!res.ok) {
-                    throw new Error("Server returned error ${res.status}")
-                }
-                return res.json()
-            })
-            .then((data: NoteDTO) => {
-                const mappedNote = mapNoteFromDTO(data)
-
-                setNote(mappedNote)
-            })
-            .catch((err) => {
-                navigate("/error", {
-                    state: { errorMessage: err.message || "Failed to load the note." }
-                })
-            })
-            .finally(() => {
-                setLoading(false)
-            })
-    }, [id, navigate])
+    const deleteMutation = useDeleteNote()
 
     const handleDelete = () => {
-        if (!note || !window.confirm("Are you sure you want to delete this note?")) return
-
-        fetch(`http://localhost:3000/notes/${note.id}`, { method: "DELETE" })
-            .then((res) => {
-                if (!res.ok) throw new Error("Failed to delete the note")
-                navigate("/notes")
+        if (!note) return
+        if (window.confirm("Are you sure you want to delete this note?")) {
+            deleteMutation.mutate(note.id, {
+                onSuccess: () => {
+                    navigate("/notes")
+                }
             })
-            .catch((err) => {
-                navigate("/error", {
-                    state: { errorMessage: err.message || "Failed to delete the note." }
-                })
-            })
+        }
     }
 
-    if (loading) return <div className="p-8 text-center text-gray-500">Loading note...</div>
-
-    if (!note) return null
+    if (isLoading) return <div className="p-8 text-center text-gray-500">Loading note...</div>
+    if (error?.message.includes("404")) {
+        return <NotFoundPage />
+    }
+    if (!note) return <div className="p-8 text-center text-gray-500">No note...</div>
 
     return (
         <div className="max-w-3xl mx-auto p-4">
@@ -64,11 +42,11 @@ export default function NoteViewPage() {
                 Back to notes
             </Link>
 
-            <form className="w-full py-2 px-2 bg-orange-100 text-gray border-amber-500 border font-medium rounded-md transition-colors text-center">
+            <div className="w-full py-2 px-2 bg-orange-100 text-gray border-amber-500 border font-medium rounded-md transition-colors text-center">
 
                 <h1 className="text-3xl font-bold">{note.title}</h1>
                 <div className="text-sm text-gray-500 ">
-                    Created: {note.createdAt.toLocaleDateString()} {note.createdAt.toLocaleTimeString()}
+                    Created: {note.createdAt.toLocaleDateString(localRu)} {note.createdAt.toLocaleTimeString(localRu)}
                 </div>
 
 
@@ -89,22 +67,32 @@ export default function NoteViewPage() {
                     </div>
                 </div>
 
+                {deleteMutation.isError && (
+                    <div className="mt-4 p-3 bg-red-50 border border-red-200 text-red-700 rounded-md text-sm text-center flex justify-between items-center">
+                        <span>Не удалось удалить заметку. Попробуйте снова.</span>
+                        <button onClick={() => deleteMutation.reset()} className="font-bold text-lg leading-none ml-2">×</button>
+                    </div>
+                )}
+
                 <div className="flex gap-3 mt-8 pt-4 border-t border-gray-200">
                     <button
+                        type="button"
                         onClick={() => navigate(`/notes/${note.id}/edit`)}
                         className="w-1/12 py-2  mt-2    text-sm text-white bg-orange-400 hover:bg-orange-600 rounded-md transition-colors "
                     >
                         Edit
                     </button>
                     <button
+                        type="button"
                         onClick={handleDelete}
+                        disabled={deleteMutation.isPending}
                         className="w-1/12 py-2  mt-2    text-sm text-white bg-orange-400 hover:bg-orange-600 rounded-md transition-colors "
                     >
-                        Delete
+                        {deleteMutation.isPending ? "Deleting..." : "Delete"}
                     </button>
 
                 </div>
-            </form >
+            </div >
         </div >
     )
 }

@@ -1,23 +1,24 @@
-import { useState, useEffect } from "react"
-import type { Note, NoteDTO, NoteFilters } from "../types"
-import NoteCard from "../components/NoteCard"
-import { mapNoteFromDTO } from "../utils"
+import { useState } from "react"
+import type { Note, NoteFilters } from "../types"
 import NoteFilterForm from "../components/NoteFilterForm"
 import { useAuthContext } from "../hooks/useAuthContext"
 import { Link, useNavigate } from "react-router"
+import { useQuery } from "@tanstack/react-query"
+import { fetchAllNotes } from "../api"
+import NotesList from "../components/NotesList"
+import { useDeleteNote } from "../hooks/useNoteMutations"
 
 export default function NotesPage() {
     const { user } = useAuthContext()
     const navigate = useNavigate()
 
-    const [notes, setNotes] = useState<Note[]>([])
-    const [allNotes, setAllNotes] = useState<Note[]>([])
     const [selectedTags, setSelectedTags] = useState<string[]>([])
-
-    const [loading, setLoading] = useState(true)
-    const [error, setError] = useState<string | null>(null)
     const [sortOrder, setSortOrder] = useState<'newest' | 'oldest'>('newest')
     const [showHidden, setShowHidden] = useState(true)
+
+    const [searchQuery, setSearchQuery] = useState("")
+
+    const deleteMutation = useDeleteNote()
 
     const [filters, setFilters] = useState<NoteFilters>({
         showHidden: () => { },
@@ -26,45 +27,16 @@ export default function NotesPage() {
         },
         authorId: (params) => params.set("authorId", user!.id),
         showElderNotes: () => { },
-        tags: () => { }
+        tags: () => { },
+        search: () => { }
     })
 
-
-    useEffect(() => {
-        fetch("http://localhost:3000/notes")
-            .then((res) => res.json())
-            .then((data: NoteDTO[]) => {
-                setAllNotes(data.map(mapNoteFromDTO))
-            })
-            .catch((err) => console.error(err))
-    }, [])
-
-    useEffect(() => {
-        const params = new URLSearchParams()
-        Object.values(filters).forEach((apply) => apply(params))
-
-        fetch(`http://localhost:3000/notes?${params.toString()}`)
-            .then((res) => {
-                if (!res.ok) {
-                    throw new Error(`Сервер вернул ошибку ${res.status}`)
-                }
-                return res.json()
-            })
-            .then((data: NoteDTO[]) => {
-                setNotes(data.map(mapNoteFromDTO))
-            })
-            .catch((err) => {
-                setError(err.message === "Failed to fetch"
-                    ? "Failed to connect to the server."
-                    : err.message || "Something went wrong")
-            })
-            .finally(() => {
-                setLoading(false)
-            })
-    }, [filters])
+    const { data: allNotes = [] } = useQuery<Note[]>({
+        queryKey: ["allNotes"],
+        queryFn: ({ signal }) => fetchAllNotes({ signal }),
+    })
 
     const userNotes = allNotes.filter((note) => note.authorId === user?.id)
-
     const notesForTagCalculation = showHidden
         ? userNotes
         : userNotes.filter((note) => !note.hidden)
@@ -87,63 +59,40 @@ export default function NotesPage() {
             const sortValue = tempParams.get("_sort")
             setSortOrder(sortValue === "createdAt" ? "oldest" : "newest")
         }
+        if (filter === "search") {
+            const tempParams = new URLSearchParams()
+            apply(tempParams)
+            const searchValue = tempParams.get("title:contains") || ""
+            setSearchQuery(searchValue)
+        }
     }
 
     const handleDelete = (id: string) => {
-        if (!window.confirm("Are you sure you want to delete this note?")) {
-            return
+        if (window.confirm("Are you sure you want to delete this note?")) {
+            deleteMutation.mutate(id)
         }
-        setError(null)
-
-        fetch(`http://localhost:3000/notes/${id}`, { method: "DELETE" })
-            .then((res) => {
-                if (!res.ok) {
-                    throw new Error(`Сервер вернул ошибку ${res.status}`)
-                }
-                setNotes((prev) => prev.filter((note) => note.id !== id))
-            })
-            .catch((err) => {
-                setError(err.message || "Something went wrong")
-            })
     }
 
     const handleEdit = (id: string) => {
         navigate(`/notes/${id}/edit`)
     }
 
-
-    const filteredNotes = notes
-        .filter((note) => {
-            if (selectedTags.length === 0) return true
-            return note.tags.some((tag) => selectedTags.includes(tag))
-        })
-        .sort((a, b) => {
-            const dateA = new Date(a.createdAt).getTime()
-            const dateB = new Date(b.createdAt).getTime()
-
-            if (sortOrder === "newest") {
-                if (dateB !== dateA) return dateB - dateA
-            } else {
-                if (dateA !== dateB) return dateA - dateB
-            }
-
-            if (selectedTags.length === 0) return 0
-
-            const countA = selectedTags.filter((tag) => a.tags.includes(tag)).length
-            const countB = selectedTags.filter((tag) => b.tags.includes(tag)).length
-
-            return countB - countA
-        })
-
-
     return (
-        < div className="flex flex-col gap-4 mb-6">
+        <div className="flex flex-col gap-4 mb-6">
             <div className="flex items-center gap-3 mb-4">
                 <Link className="py-2 px-2 text-sm text-white bg-orange-400 hover:bg-orange-600 rounded-md transition-colors"
                     to="/notes/new">
                     + Create Note
                 </Link>
             </div>
+
+            {deleteMutation.isError && (
+                <div className="w-full p-3 bg-red-50 border border-red-200 text-red-700 rounded-md text-sm flex justify-between items-center">
+                    <span>Не удалось удалить заметку. Попробуйте снова.</span>
+                    <button onClick={() => deleteMutation.reset()} className="font-bold text-lg leading-none ml-2">×</button>
+                </div>
+            )}
+
             <NoteFilterForm
                 availableTags={availableTags}
                 selectedTags={selectedTags}
@@ -152,25 +101,15 @@ export default function NotesPage() {
                 showHidden={showHidden}
                 setShowHidden={setShowHidden}
             />
-
-            {loading && <p>Loading...</p>}
-            {error && <p>Error: {error}</p>}
-
-            {!loading && !error && notes.length === 0 && (
-                <p>No notes found</p>
-            )}
-
-            <div className="flex flex-col gap-4">{!loading &&
-                !error &&
-                filteredNotes.map((note) => (
-                    <NoteCard
-                        key={note.id}
-                        note={note}
-                        onDelete={handleDelete}
-                        onEdit={handleEdit}
-                    />
-                ))}
-            </div>
+            <NotesList
+                filters={filters}
+                selectedTags={selectedTags}
+                sortOrder={sortOrder}
+                onDelete={handleDelete}
+                onEdit={handleEdit}
+                showHidden={showHidden}
+                searchQuery={searchQuery}
+            />
         </div>
     )
 }

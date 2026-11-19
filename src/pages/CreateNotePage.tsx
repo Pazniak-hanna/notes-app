@@ -2,7 +2,7 @@ import { useAuthContext } from "../hooks/useAuthContext"
 import { useForm, type SubmitHandler, useFieldArray } from "react-hook-form"
 import type { Note } from "../types"
 import { useNavigate } from "react-router"
-
+import { useCreateNote } from "../hooks/useNoteMutations"
 
 type CreateNoteFormValues = {
     title: string
@@ -16,6 +16,9 @@ type CreateNoteFormValues = {
 export default function CreateNotePage() {
     const { user } = useAuthContext()
     const navigate = useNavigate()
+
+    const createMutation = useCreateNote()
+
 
     const { register,
         handleSubmit,
@@ -45,6 +48,7 @@ export default function CreateNotePage() {
     })
 
 
+
     const handleFormSubmit: SubmitHandler<CreateNoteFormValues> = (data) => {
 
         const note = {
@@ -60,30 +64,18 @@ export default function CreateNotePage() {
             )],
         } satisfies Omit<Note, "id">
 
-        fetch("http://localhost:3000/notes", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(note),
-        })
-            .then((res) => {
-                if (!res.ok) {
-                    throw new Error(`Сервер вернул ошибку ${res.status}`)
-                }
-                return res.json()
-            })
-            .then(() => {
+        createMutation.mutate(note, {
+            onSuccess: () => {
                 reset()
                 navigate("/notes")
-            })
-            .catch(() => {
-                navigate("/error", {
-                    state: {
-                        errorMessage: "Failed to connect to the server. Please make sure json-server is running."
-                    }
-                })
-            })
-
+            },
+            onError: (err) => {
+                console.error("ошибка мутации", err)
+            }
+        })
     }
+
+
 
     const content = watch("content") ?? ""
 
@@ -183,13 +175,31 @@ export default function CreateNotePage() {
                         Hidden
                     </label>
                 </div>
-
-
+                {createMutation.isError && (
+                    <div className="p-3 bg-red-50 border border-red-200 text-red-700 rounded-md text-sm flex justify-between items-center">
+                        <span>
+                            <span className="font-medium">Ошибка создания заметки.</span>
+                            <span className="ml-1">
+                                {createMutation.error instanceof Error
+                                    ? createMutation.error.message
+                                    : "Попробуйте снова"}
+                            </span>
+                        </span>
+                        <button
+                            type="button"
+                            onClick={() => createMutation.reset()}
+                            className="ml-2 hover:text-red-900"
+                        >
+                            Закрыть
+                        </button>
+                    </div>
+                )}
                 <button
                     className="w-full py-2.5 bg-orange-400 hover:bg-orange-500 text-white font-medium rounded-md transition-colors disabled:opacity-50"
                     type="submit"
+                    disabled={createMutation.isPending}
                 >
-                    Add Note
+                    {createMutation.isPending ? "Saving..." : "Add Note"}
                 </button>
 
             </form>
