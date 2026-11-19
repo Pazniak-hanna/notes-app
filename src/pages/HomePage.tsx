@@ -1,14 +1,14 @@
 import { Link, useNavigate } from "react-router"
-import { useAuthContext } from "../hooks/useAuthContext"
 import notesIllustration from "../images/assets/308849.svg"
+import { useAuthStore } from "../stores/auth.state"
 
 export default function HomePage() {
-    const { user, setUser } = useAuthContext()
+    const user = useAuthStore((s) => s.user)
+    const logout = useAuthStore((s) => s.logout)
     const navigate = useNavigate()
 
     const handleLogout = () => {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        setUser(null as any)
+        logout()
         navigate("/")
 
     }

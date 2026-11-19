@@ -1,10 +1,10 @@
-import { useAuthContext } from "../hooks/useAuthContext"
 import { useForm, type SubmitHandler, useFieldArray } from "react-hook-form"
 import { useNavigate, useParams } from "react-router"
 import { useEffect, useRef } from "react"
 import { useUpdateNote } from "../hooks/useNoteMutations"
 import { useQuery } from "@tanstack/react-query"
 import { fetchNote } from "../api"
+import { useAuthStore } from "../stores/auth.state"
 
 type EditNoteFormValues = {
     title: string
@@ -16,7 +16,7 @@ type EditNoteFormValues = {
 }
 
 export default function EditNotePage() {
-    const { user } = useAuthContext()
+    const user = useAuthStore((s) => s.user)
     const navigate = useNavigate()
     const { id } = useParams<{ id: string }>()
 

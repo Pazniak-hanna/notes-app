@@ -1,10 +1,10 @@
 import { useForm } from "react-hook-form"
 import { Link, useNavigate } from "react-router"
-import { useAuthContext } from "../hooks/useAuthContext"
 import { useMutation } from "@tanstack/react-query"
 import { useState } from "react"
 import { loginUser } from "../api"
 import type { User } from "../types"
+import { useAuthStore } from "../stores/auth.state"
 
 type LoginFormValues = {
     email: string
@@ -13,7 +13,7 @@ type LoginFormValues = {
 
 export default function LoginPage() {
     const navigate = useNavigate()
-    const { setUser } = useAuthContext()
+    const login = useAuthStore((s) => s.login)
 
     const [loginError, setLoginError] = useState<string | null>(null)
 
@@ -25,7 +25,7 @@ export default function LoginPage() {
         mutationFn: ({ email, password }: { email: string; password: string }) =>
             loginUser(email, password),
         onSuccess: (user: User) => {
-            setUser(user)
+            login(user)
             navigate("/notes")
         },
         onError: (error: Error) => {

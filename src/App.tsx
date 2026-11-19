@@ -2,7 +2,6 @@ import { createBrowserRouter } from "react-router"
 import { RouterProvider } from "react-router/dom"
 import LoginPage from "./pages/LoginPage"
 import NotesPage from "./pages/NotesPage"
-import { AuthProvider } from "./hooks/useAuthContext"
 
 import CreateNotePage from "./pages/CreateNotePage"
 import Layout from "./pages/layout"
@@ -70,9 +69,9 @@ const router = createBrowserRouter([
 export default function App() {
   return (
     <QueryClientProvider client={quertyClient}>
-      <AuthProvider>
-        <RouterProvider router={router} />
-      </AuthProvider>
+
+      <RouterProvider router={router} />
+
       <ReactQueryDevtools initialIsOpen={false} />
     </QueryClientProvider>
   )

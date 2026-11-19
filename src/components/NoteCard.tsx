@@ -1,3 +1,4 @@
+import { useFavoriteStore } from "../stores/favorites.state"
 import type { Note } from "../types"
 import { useNavigate } from "react-router"
 
@@ -13,9 +14,27 @@ export default function NoteCard({
   , onEdit
 }: Props) {
   const navigate = useNavigate()
+  const toggleFavorite = useFavoriteStore((s) => s.toggleFavorite)
+  const isFavorite = useFavoriteStore((state) =>
+    state.noteIds.includes(note.id)
+  )
+  console.log("note render", note.id)
   return (
-    <div onClick={() => navigate(`/notes/${note.id}`)} className={`p-3 border rounded-md ${note.hidden ? "opacity-50" : ""}`}>
-      <h2 className="text-lg font-bold">{note.title}</h2>
+    <div onClick={() => navigate(`/notes/${note.id}`)}
+      className={`p-3 border rounded-md ${note.hidden ? "opacity-50" : ""}`}>
+      <div className="flex gap-2 justify-between items-center">
+        <h2 className="text-lg font-bold">{note.title}</h2>
+        <button
+          onClick={(e) => {
+            e.stopPropagation()
+            toggleFavorite(note.id)
+          }}
+          className="text-3xl"
+        >
+          {isFavorite ? "★" : "☆"}
+        </button>
+      </div>
+
       <div className="flex gap-2 items-center">
         <div className="flex gap-1 mt-4">
           {note.createdAt.toLocaleDateString()}

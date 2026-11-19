@@ -1,15 +1,15 @@
 import { useState } from "react"
 import type { Note, NoteFilters } from "../types"
 import NoteFilterForm from "../components/NoteFilterForm"
-import { useAuthContext } from "../hooks/useAuthContext"
 import { Link, useNavigate } from "react-router"
 import { useQuery } from "@tanstack/react-query"
 import { fetchAllNotes } from "../api"
 import NotesList from "../components/NotesList"
 import { useDeleteNote } from "../hooks/useNoteMutations"
+import { useAuthStore } from "../stores/auth.state"
 
 export default function NotesPage() {
-    const { user } = useAuthContext()
+    const user = useAuthStore((s) => s.user)
     const navigate = useNavigate()
 
     const [selectedTags, setSelectedTags] = useState<string[]>([])

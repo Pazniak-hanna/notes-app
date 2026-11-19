@@ -1,9 +1,10 @@
 import { Link, Outlet, useLocation, useNavigate } from "react-router"
-import { useAuthContext } from "../hooks/useAuthContext"
 import { useEffect } from "react"
+import { useAuthStore } from "../stores/auth.state"
 
 export default function Layout() {
-    const { user, setUser } = useAuthContext()
+    const user = useAuthStore((s) => s.user)
+    const logout = useAuthStore((s) => s.logout)
     const navigate = useNavigate()
     const location = useLocation()
 
@@ -16,7 +17,7 @@ export default function Layout() {
     const handleLogout = () => {
         navigate("/", { replace: true })
         setTimeout(() => {
-            setUser(null)
+            logout()
         }, 50)
     }
 

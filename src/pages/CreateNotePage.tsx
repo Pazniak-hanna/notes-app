@@ -1,8 +1,8 @@
-import { useAuthContext } from "../hooks/useAuthContext"
 import { useForm, type SubmitHandler, useFieldArray } from "react-hook-form"
 import type { Note } from "../types"
 import { useNavigate } from "react-router"
 import { useCreateNote } from "../hooks/useNoteMutations"
+import { useAuthStore } from "../stores/auth.state"
 
 type CreateNoteFormValues = {
     title: string
@@ -14,7 +14,7 @@ type CreateNoteFormValues = {
 }
 
 export default function CreateNotePage() {
-    const { user } = useAuthContext()
+    const user = useAuthStore((s) => s.user)
     const navigate = useNavigate()
 
     const createMutation = useCreateNote()
