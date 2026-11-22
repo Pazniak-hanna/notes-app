@@ -1,6 +1,7 @@
 import {create} from 'zustand'
 import { persist } from 'zustand/middleware'
 import type { User } from '../types'
+import { useEffect, useState } from 'react'
 
 interface AuthState{
     user: User | null
@@ -20,3 +21,20 @@ export const useAuthStore= create<AuthState>()(
     }
 )
 )
+export const useHasHydrated = () => {
+    const [hydrated, setHydrated] = useState(false)
+
+    useEffect(() => {
+        const unsubHydrate = useAuthStore.persist.onHydrate(() => setHydrated(false))
+        const unsubFinishHydration = useAuthStore.persist.onFinishHydration(() => setHydrated(true))
+
+        setHydrated(useAuthStore.persist.hasHydrated())
+
+        return () => {
+            unsubHydrate()
+            unsubFinishHydration()
+        }
+    }, [])
+
+    return hydrated
+}
