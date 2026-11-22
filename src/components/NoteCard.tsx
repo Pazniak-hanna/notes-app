@@ -18,7 +18,7 @@ export default function NoteCard({
   const isFavorite = useFavoriteStore((state) =>
     state.noteIds.includes(note.id)
   )
-  console.log("note render", note.id)
+  //console.log("note render", note.id)
   return (
     <div onClick={() => navigate(`/notes/${note.id}`)}
       className={`p-3 border rounded-md ${note.hidden ? "opacity-50" : ""}`}>
@@ -51,11 +51,14 @@ export default function NoteCard({
       <div className="flex gap-1 mt-4">
 
         <button
-          className="w-1/12 py-2  mt-2   text-sm text-white bg-orange-400 hover:bg-orange-600 rounded-md transition-colors "
+          type="button"
+
           onClick={(e) => {
+            e.preventDefault()
             e.stopPropagation();
             onDelete(note.id)
           }}
+          className="w-1/12 py-2  mt-2   text-sm text-white bg-orange-400 hover:bg-orange-600 rounded-md transition-colors "
         >
           Delete
         </button>

@@ -24,185 +24,255 @@
       "email": "s",
       "password": "1",
       "id": "XD-PA3E7m3w"
+    },
+    {
+      "email": "21@h",
+      "password": "1",
+      "id": "dE2YerZV7YU"
     }
   ],
   "notes": [
     {
-      "title": "q",
+      "title": "Zustand state",
       "authorId": "x2",
-      "content": "qааа",
-      "createdAt": "2026-11-09T20:43:47.935Z",
+      "content": "Add e.preventDefault() to all form submissions!",
+      "createdAt": "2026-11-24T01:42:00.791Z",
+      "hidden": true,
+      "tags": [
+        "math",
+        "study"
+      ],
+      "id": "44xrUgnuCmo"
+    },
+    {
+      "title": "CSS tricks",
+      "authorId": "x2",
+      "content": "Check toast notifications persistence after page reload.",
+      "createdAt": "2026-11-23T09:51:00.287Z",
+      "hidden": true,
+      "tags": [
+        "ideas",
+        "todo"
+      ],
+      "id": "8FIg4wlSGjQ"
+    },
+    {
+      "title": "Exam prep",
+      "authorId": "x2",
+      "content": "Review observer pattern and singleton pattern.",
+      "createdAt": "2026-11-23T03:06:00.730Z",
+      "hidden": true,
+      "tags": [
+        "personal"
+      ],
+      "id": "in1q81GOHLU"
+    },
+    {
+      "title": "ddddddd",
+      "authorId": "x2",
+      "content": "dddddddddddddddd",
+      "createdAt": "2026-11-22T22:01:33.039Z",
+      "hidden": false,
+      "tags": [
+        "Not specified"
+      ],
+      "id": "vheI13q--4o"
+    },
+    {
+      "title": "m",
+      "authorId": "x2",
+      "content": "m",
+      "createdAt": "2026-11-22T22:00:30.577Z",
       "hidden": false,
       "tags": [
         "Not specified",
-        "проверка"
+        "m"
       ],
-      "id": "jv6QUlSpqKY"
+      "id": "In8Ilzagl64"
     },
     {
-      "title": "р",
+      "title": "Networking basics",
       "authorId": "x2",
-      "content": "рр",
-      "createdAt": "2026-11-10T19:32:24.926Z",
+      "content": "Optimistic updates are working, but need to handle rollback on error.",
+      "createdAt": "2026-11-22T21:24:00.079Z",
       "hidden": false,
       "tags": [
-        "Not specified"
+        "java",
+        "study",
+        "javascript"
       ],
-      "id": "PVa6TDA8diY"
+      "id": "6J09vUnZHor"
     },
     {
-      "title": "f",
+      "title": "Java homework",
       "authorId": "x2",
-      "content": "f",
-      "createdAt": "2026-11-16T17:07:15.084Z",
+      "content": "Create a new Zustand store for favorites with persist middleware.",
+      "createdAt": "2026-11-22T20:15:00.451Z",
+      "hidden": true,
+      "tags": [
+        "javascript",
+        "work",
+        "study"
+      ],
+      "id": "MyEESMSRMAI"
+    },
+    {
+      "title": "Refactoring ideas",
+      "authorId": "x2",
+      "content": "Push to main branch only after CI/CD passes.",
+      "createdAt": "2026-11-22T15:01:00.708Z",
       "hidden": false,
       "tags": [
-        "Not specified"
+        "todo",
+        "personal"
       ],
-      "id": "ZvbzpkgAy0k"
+      "id": "Wt1SJpp41eA"
     },
     {
-      "title": "h",
+      "title": "API endpoints",
       "authorId": "x2",
-      "content": "h",
-      "createdAt": "2026-11-16T17:07:20.623Z",
+      "content": "Users table: id, email, password. Notes table: id, title, content, authorId.",
+      "createdAt": "2026-11-22T14:11:00.122Z",
+      "hidden": true,
+      "tags": [
+        "todo",
+        "important",
+        "study"
+      ],
+      "id": "edDIin0iVIU"
+    },
+    {
+      "title": "Weekly review",
+      "authorId": "x2",
+      "content": "Call mom on Sunday.",
+      "createdAt": "2026-11-22T10:18:00.573Z",
       "hidden": false,
       "tags": [
-        "Not specified"
+        "personal",
+        "javascript",
+        "math"
       ],
-      "id": "Jplf1C3eAvA"
+      "id": "Lh198Y1Iclj"
     },
     {
-      "title": "jjj",
+      "title": "Meeting notes",
       "authorId": "x2",
-      "content": "jj",
-      "createdAt": "2026-11-16T17:07:30.261Z",
+      "content": "Remember to check the documentation before the meeting.",
+      "createdAt": "2026-11-22T06:45:00.174Z",
       "hidden": false,
       "tags": [
-        "Not specified"
+        "todo",
+        "Not specified",
+        "personal"
       ],
-      "id": "Cmx7uXejzC8"
+      "id": "U6-Hp_CGH5B"
     },
     {
-      "title": "kkkk",
+      "title": "Bug fixes",
       "authorId": "x2",
-      "content": "kkkk",
-      "createdAt": "2026-11-16T17:07:44.906Z",
+      "content": "Flexbox vs Grid: use Grid for main layout, Flex for components.",
+      "createdAt": "2026-11-22T01:18:00.863Z",
       "hidden": false,
       "tags": [
-        "Not specified"
+        "work"
       ],
-      "id": "Obh8UjmzUwM"
+      "id": "yqxEFYdrSwN"
     },
     {
-      "title": "k",
+      "title": "JS array methods",
       "authorId": "x2",
-      "content": "kk",
-      "createdAt": "2026-11-16T17:07:51.616Z",
+      "content": "Buy milk, eggs, bread, and coffee.",
+      "createdAt": "2026-11-21T15:50:00.596Z",
       "hidden": false,
       "tags": [
-        "Not specified"
+        "ideas",
+        "work",
+        "important"
       ],
-      "id": "1Zch89_1OHc"
+      "id": "CqaqnxjuZp-"
     },
     {
-      "title": "kk",
+      "title": "React hooks guide",
       "authorId": "x2",
-      "content": "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
-      "createdAt": "2026-11-16T17:07:59.857Z",
+      "content": "Fix the double render issue in Layout component.",
+      "createdAt": "2026-11-21T10:42:00.315Z",
       "hidden": false,
       "tags": [
-        "Not specified"
+        "math"
       ],
-      "id": "KLq8MvDzZkI"
+      "id": "bw24rxQhH39"
     },
     {
-      "title": "k",
+      "title": "Deployment steps",
       "authorId": "x2",
-      "content": "hj",
-      "createdAt": "2026-11-16T17:08:08.223Z",
+      "content": "Finalize the presentation for the numerical methods colloquium.",
+      "createdAt": "2026-11-21T09:02:00.669Z",
       "hidden": false,
       "tags": [
-        "Not specified"
+        "personal",
+        "important",
+        "todo"
       ],
-      "id": "M2Keq4LvmfI"
+      "id": "JNJ-FxwHN6p"
     },
     {
-      "title": "м",
+      "title": "Math formulas",
       "authorId": "x2",
-      "content": "м",
-      "createdAt": "2026-11-16T22:10:24.483Z",
+      "content": "Integral of x^2 is x^3/3. Don't forget the constant C!",
+      "createdAt": "2026-11-21T08:36:00.968Z",
       "hidden": false,
       "tags": [
-        "Not specified"
+        "Not specified",
+        "ideas"
       ],
-      "id": "fSb-nRdLd_Q"
+      "id": "F4U1B3kiKqH"
     },
     {
-      "title": "g",
+      "title": "Book recommendations",
       "authorId": "x2",
-      "content": "g",
-      "createdAt": "2026-11-16T22:13:29.767Z",
-      "hidden": false,
+      "content": "Flight to Berlin on Dec 5th, hotel booking pending.",
+      "createdAt": "2026-11-21T02:11:00.386Z",
+      "hidden": true,
       "tags": [
-        "Not specified"
+        "important"
       ],
-      "id": "vjFGMKNcqF8"
+      "id": "ZScwpH4dAD0"
     },
     {
-      "title": "м",
+      "title": "Design patterns",
       "authorId": "x2",
-      "content": "м",
-      "createdAt": "2026-11-16T22:18:29.021Z",
-      "hidden": false,
+      "content": "Update json-server db with 20 new notes for testing.",
+      "createdAt": "2026-11-20T21:04:00.567Z",
+      "hidden": true,
       "tags": [
-        "Not specified"
+        "java",
+        "study"
       ],
-      "id": "8yn_sbAYwQU"
+      "id": "bx7tOFWDTnp"
     },
     {
-      "title": "g",
+      "title": "Travel plans",
       "authorId": "x2",
-      "content": "h",
-      "createdAt": "2026-11-16T22:38:53.084Z",
-      "hidden": false,
+      "content": "GET /notes, POST /notes, DELETE /notes/:id",
+      "createdAt": "2026-11-20T10:07:00.858Z",
+      "hidden": true,
       "tags": [
-        "Not specified"
+        "todo",
+        "Not specified",
+        "personal"
       ],
-      "id": "ldxWEVe8S0c"
+      "id": "nVIJFR4aQXz"
     },
     {
-      "title": "п",
+      "title": "и",
       "authorId": "x2",
       "content": "и",
-      "createdAt": "2026-11-16T22:46:17.736Z",
+      "createdAt": "2026-11-22T22:06:21.189Z",
       "hidden": false,
       "tags": [
         "Not specified"
       ],
-      "id": "e_lI6nD6yDs"
-    },
-    {
-      "title": "v",
-      "authorId": "x2",
-      "content": "vv",
-      "createdAt": "2026-11-16T22:47:51.535Z",
-      "hidden": false,
-      "tags": [
-        "Not specified"
-      ],
-      "id": "EKO3_vtBwdo"
-    },
-    {
-      "title": "d",
-      "authorId": "x2",
-      "content": "d",
-      "createdAt": "2026-11-16T22:48:43.346Z",
-      "hidden": false,
-      "tags": [
-        "Not specified"
-      ],
-      "id": "sN-CI6rp9Hk"
+      "id": "6iK0ymAfJIo"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

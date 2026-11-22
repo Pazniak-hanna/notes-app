@@ -10,6 +10,7 @@ import { useAuthStore } from "../stores/auth.state"
 
 export default function NotesPage() {
     const user = useAuthStore((s) => s.user)
+
     const navigate = useNavigate()
 
     const [selectedTags, setSelectedTags] = useState<string[]>([])
@@ -34,8 +35,15 @@ export default function NotesPage() {
     const { data: allNotes = [] } = useQuery<Note[]>({
         queryKey: ["allNotes"],
         queryFn: ({ signal }) => fetchAllNotes({ signal }),
+        enabled: !!user,
     })
-
+    if (!user) {
+        return (
+            <div className="min-h-screen flex items-center justify-center bg-white">
+                <p className="text-gray-500 text-xl">Загрузка данных пользователя...</p>
+            </div>
+        )
+    }
     const userNotes = allNotes.filter((note) => note.authorId === user?.id)
     const notesForTagCalculation = showHidden
         ? userNotes

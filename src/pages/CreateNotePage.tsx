@@ -51,6 +51,7 @@ export default function CreateNotePage() {
 
     const handleFormSubmit: SubmitHandler<CreateNoteFormValues> = (data) => {
 
+
         const note = {
             title: data.title.trim(),
             authorId: user!.id,
@@ -66,11 +67,14 @@ export default function CreateNotePage() {
 
         createMutation.mutate(note, {
             onSuccess: () => {
+                console.log("🚀 ВЫЗЫВАЮ НАВИГАЦИЮ К /notes")
+                //addToast(`Заметка "${note.title}" создана`, "success")
                 reset()
-                navigate("/notes")
+                navigate("/notes", { replace: true })
             },
             onError: (err) => {
                 console.error("ошибка мутации", err)
+                //addToast("Не удалось создать заметку. Попробуйте снова.", "error")
             }
         })
     }
