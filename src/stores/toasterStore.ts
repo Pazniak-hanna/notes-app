@@ -21,7 +21,7 @@ export const useToasterStore = create<ToasterStore>()(
   persist(
     (set) => ({
       toasts: [],
-      addToast: (message, type, duration = 7000) => {
+      addToast: (message, type, duration = 4000) => {
         const id = Date.now().toString() + Math.random().toString(36).slice(2, 11)
         set((state) => ({
           toasts: [...state.toasts, { id, message, type, duration, createdAt: Date.now() }],

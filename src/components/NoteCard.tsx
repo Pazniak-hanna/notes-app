@@ -1,4 +1,5 @@
 import { useFavoriteStore } from "../stores/favorites.state"
+import { useToasterStore } from "../stores/toasterStore"
 import type { Note } from "../types"
 import { useNavigate } from "react-router"
 
@@ -18,6 +19,7 @@ export default function NoteCard({
   const isFavorite = useFavoriteStore((state) =>
     state.noteIds.includes(note.id)
   )
+  const addToast = useToasterStore((s) => s.addToast)
   //console.log("note render", note.id)
   return (
     <div
@@ -30,7 +32,17 @@ export default function NoteCard({
         <h2 className="text-lg font-bold text-gray-900 dark:text-white">{note.title}</h2>
         <button
           type="button"
-          onClick={(e) => { e.stopPropagation(); toggleFavorite(note.id) }}
+
+          onClick={(e) => {
+            e.stopPropagation()
+            toggleFavorite(note.id)
+            if (isFavorite) {
+              addToast(`Заметка "${note.title}" удалена из избранных`, "info")
+            } else {
+              addToast(`Заметка "${note.title}" отмечена как избранная`, "success")
+            }
+
+          }}
           className="text-3xl text-yellow-500 hover:scale-110 transition-transform"
         >
           {isFavorite ? "★" : "☆"}

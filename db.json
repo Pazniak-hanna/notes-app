@@ -33,18 +33,6 @@
   ],
   "notes": [
     {
-      "title": "CSS tricks",
-      "authorId": "x2",
-      "content": "Check toast notifications persistence after page reload.",
-      "createdAt": "2026-11-23T09:51:00.287Z",
-      "hidden": true,
-      "tags": [
-        "ideas",
-        "todo"
-      ],
-      "id": "8FIg4wlSGjQ"
-    },
-    {
       "title": "Exam prep",
       "authorId": "x2",
       "content": "Review observer pattern and singleton pattern.",
