@@ -67,15 +67,9 @@ export default function CreateNotePage() {
 
         createMutation.mutate(note, {
             onSuccess: () => {
-                console.log("🚀 ВЫЗЫВАЮ НАВИГАЦИЮ К /notes")
-                //addToast(`Заметка "${note.title}" создана`, "success")
                 reset()
                 navigate("/notes", { replace: true })
             },
-            onError: (err) => {
-                console.error("ошибка мутации", err)
-                //addToast("Не удалось создать заметку. Попробуйте снова.", "error")
-            }
         })
     }
 

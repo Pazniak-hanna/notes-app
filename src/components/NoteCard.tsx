@@ -39,7 +39,7 @@ export default function NoteCard({
             if (isFavorite) {
               addToast(`Заметка "${note.title}" удалена из избранных`, "info")
             } else {
-              addToast(`Заметка "${note.title}" отмечена как избранная`, "success")
+              addToast(`Заметка "${note.title}" отмечена как избранная`, "info")
             }
 
           }}
@@ -68,7 +68,12 @@ export default function NoteCard({
       <div className="flex gap-2 mt-4">
         <button
           type="button"
-          onClick={(e) => { e.preventDefault(); e.stopPropagation(); onDelete(note.id) }}
+          onClick={(e) => {
+            e.preventDefault()
+            e.stopPropagation()
+            onDelete(note.id)
+          }
+          }
           className="flex-1 py-2 text-sm text-white bg-orange-400 hover:bg-orange-600 rounded-md transition-colors"
         >
           Delete

@@ -51,7 +51,6 @@ export default function Layout() {
                         type="button"
                         onClick={toggleTheme}
                         className="py-2 px-3 bg-orange-300 hover:bg-orange-400 dark:bg-gray-700 dark:hover:bg-gray-600 rounded-md text-xl transition-colors"
-                        aria-label="Переключить тему"
                     >
                         {theme === 'dark' ? 'Светлая тема' : 'Тёмная тема'}
                     </button>

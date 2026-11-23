@@ -27,8 +27,9 @@ export const useToasterStore = create<ToasterStore>()(
           toasts: [...state.toasts, { id, message, type, duration, createdAt: Date.now() }],
         }))
       },
-      removeToast: (id) =>
-        set((state) => ({ toasts: state.toasts.filter((t) => t.id !== id) })),
+      removeToast: (id) =>{
+        set((state) => ({ toasts: state.toasts.filter((t) => t.id !== id) }))
+      },
     }),
     {
       name: "toasts",

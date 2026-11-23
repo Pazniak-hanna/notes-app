@@ -33,17 +33,6 @@
   ],
   "notes": [
     {
-      "title": "Exam prep",
-      "authorId": "x2",
-      "content": "Review observer pattern and singleton pattern.",
-      "createdAt": "2026-11-23T03:06:00.730Z",
-      "hidden": true,
-      "tags": [
-        "personal"
-      ],
-      "id": "in1q81GOHLU"
-    },
-    {
       "title": "ddddddd",
       "authorId": "x2",
       "content": "dddddddddddddddd",
@@ -65,19 +54,6 @@
         "m"
       ],
       "id": "In8Ilzagl64"
-    },
-    {
-      "title": "Networking basics",
-      "authorId": "x2",
-      "content": "Optimistic updates are working, but need to handle rollback on error.",
-      "createdAt": "2026-11-22T21:24:00.079Z",
-      "hidden": false,
-      "tags": [
-        "java",
-        "study",
-        "javascript"
-      ],
-      "id": "6J09vUnZHor"
     },
     {
       "title": "Java homework",
@@ -262,16 +238,15 @@
       "id": "6yORnmzxbhw"
     },
     {
-      "title": "п",
+      "title": "в",
       "authorId": "x2",
-      "content": "п",
-      "createdAt": "2026-11-22T23:16:06.757Z",
+      "content": "вв",
+      "createdAt": "2026-11-23T20:02:49.388Z",
       "hidden": false,
       "tags": [
-        "Not specified",
-        "п"
+        "Not specified"
       ],
-      "id": "C0EOZb2G4YU"
+      "id": "-p_FuYuEmYc"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
