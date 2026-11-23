@@ -155,7 +155,7 @@ export const useUpdateNote = () => {
             queryClient.invalidateQueries({ queryKey: ["allNotes"] })
             queryClient.invalidateQueries({ queryKey: ["note", variables.id] })
 
-            const updatedTitle = (variables.data as any).title || "Заметка"
+            const updatedTitle = variables.data.title || "Заметка"
             addToast(`Заметка "${updatedTitle}" обновлена`, "success")
         }
     })
