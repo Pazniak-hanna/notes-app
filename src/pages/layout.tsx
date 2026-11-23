@@ -1,6 +1,7 @@
 import { Link, Outlet, useLocation, useNavigate } from "react-router"
 import { useEffect } from "react"
 import { useAuthStore, useHasHydrated } from "../stores/auth.state"
+import { useThemeStore } from "../stores/theme.state"
 
 export default function Layout() {
     const user = useAuthStore((s) => s.user)
@@ -8,6 +9,17 @@ export default function Layout() {
     const navigate = useNavigate()
     const location = useLocation()
     const isHydrated = useHasHydrated()
+
+    const theme = useThemeStore((s) => s.theme)
+    const toggleTheme = useThemeStore((s) => s.toggleTheme)
+
+    useEffect(() => {
+        if (theme === 'dark') {
+            document.documentElement.classList.add('dark')
+        } else {
+            document.documentElement.classList.remove('dark')
+        }
+    }, [theme])
 
     const handleLogout = () => {
         logout()
@@ -22,22 +34,30 @@ export default function Layout() {
 
     if (!isHydrated) {
         return (
-            <div className="min-h-screen flex items-center justify-center bg-white">
-                <p className="text-gray-500 text-xl">Загрузка приложения...</p>
+            <div className="min-h-screen flex items-center justify-center bg-white dark:bg-black">
+                <p className="text-gray-500 dark:text-gray-400 text-xl">Загрузка приложения...</p>
             </div>
         )
     }
 
     return (
-        <>
-            <header className="bg-orange-100 p-4 md:p-4 lg:p-6 flex items-center justify-between">
+        <div className="min-h-screen bg-white text-gray-900 dark:bg-black dark:text-white transition-colors duration-300">
+            <header className="bg-orange-100 dark:bg-gray-900 p-4 md:p-4 lg:p-6 flex items-center justify-between border-b border-orange-200 dark:border-gray-800">
                 <div>
-                    <Link className="text-3xl font-bold px-5" to="/">Notes</Link>
+                    <Link className="text-3xl font-bold px-5 text-gray-900 dark:text-white" to="/">Notes</Link>
                 </div>
-                <div>
+                <div className="flex gap-3">
                     <button
                         type="button"
-                        className="py-2 px-2 mt-2 bg-orange-300 hover:bg-orange-600 rounded-md"
+                        onClick={toggleTheme}
+                        className="py-2 px-3 bg-orange-300 hover:bg-orange-400 dark:bg-gray-700 dark:hover:bg-gray-600 rounded-md text-xl transition-colors"
+                        aria-label="Переключить тему"
+                    >
+                        {theme === 'dark' ? 'Светлая тема' : 'Тёмная тема'}
+                    </button>
+                    <button
+                        type="button"
+                        className="py-2 px-3 bg-orange-300 hover:bg-orange-600 rounded-md text-gray-900 dark:text-white transition-colors"
                         onClick={handleLogout}
                     >
                         Logout
@@ -47,6 +67,6 @@ export default function Layout() {
             <main className="p-4 md:p-8 lg:p-12">
                 <Outlet />
             </main>
-        </>
+        </div>
     )
 }

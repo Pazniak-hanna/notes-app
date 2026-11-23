@@ -111,136 +111,62 @@ export default function EditNotePage() {
     const content = watch("content") ?? ""
 
     if (isLoading) {
-        return (
-            <div className="min-h-screen flex items-center justify-center bg-white p-4">
-                <p className="text-gray-500 text-xl">Loading note...</p>
-            </div>
-        )
+        return <div className="min-h-screen flex items-center justify-center bg-white dark:bg-black p-4"><p className="text-gray-500 dark:text-gray-400 text-xl">Loading note...</p></div>
     }
     if (queryError && !note) {
         return (
-            <div className="min-h-screen flex items-center justify-center bg-white p-4 flex-col gap-4">
-                <p className="text-red-500 text-xl">Error loading note.</p>
-                <button onClick={() => navigate("/notes")} className="py-2 px-4 bg-orange-400 text-white rounded-md">
-                    Back to notes
-                </button>
+            <div className="min-h-screen flex items-center justify-center bg-white dark:bg-black p-4 flex-col gap-4">
+                <p className="text-red-500 dark:text-red-400 text-xl">Error loading note.</p>
+                <button onClick={() => navigate("/notes")} className="py-2 px-4 bg-orange-400 text-white rounded-md">Back to notes</button>
             </div>
         )
     }
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-white p-4">
-            <form onSubmit={handleSubmit(handleFormSubmit)} className="w-full max-w-xl space-y-8 p-10 flex flex-col items-center bg-amber-100 rounded-lg shadow-lg">
-                <label className="block py-3 text-2xl font-medium text-gray-700 mb-2">
-                    Edit Note
-                </label>
+        <div className="min-h-screen flex items-center justify-center bg-white dark:bg-black p-4 transition-colors duration-300">
+            <form onSubmit={handleSubmit(handleFormSubmit)} className="w-full max-w-xl space-y-8 p-10 flex flex-col items-center bg-amber-100 dark:bg-gray-900 rounded-lg shadow-lg transition-colors duration-300">
+                <label className="block py-3 text-2xl font-medium text-gray-700 dark:text-gray-200 mb-2">Edit Note</label>
 
                 <div className="w-full text-center">
-                    <input
-                        className="w-full px-3 py-2 bg-white border border-orange-200 rounded-md focus:outline-none focus:border-orange-400"
-                        type="text"
-                        placeholder="Title"
-                        {...register("title", {
-                            required: { value: true, message: "Title is required" },
-                            maxLength: { value: 64, message: "Title must be at most 64 characters" }
-                        })}
-                    />
-                    {errors.title && <p className="text-sm text-red-500 mt-1">{errors.title.message}</p>}
+                    <input className="w-full px-3 py-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-white border border-orange-200 dark:border-gray-700 rounded-md focus:outline-none focus:border-orange-400 transition-colors" type="text" placeholder="Title" {...register("title", { required: { value: true, message: "Title is required" }, maxLength: { value: 64, message: "Title must be at most 64 characters" } })} />
+                    {errors.title && <p className="text-sm text-red-500 dark:text-red-400 mt-1">{errors.title.message}</p>}
                 </div>
 
                 <div className="w-full text-center">
-                    <textarea
-                        className="w-full px-3 py-2 bg-white border border-orange-200 rounded-md focus:outline-none focus:border-orange-400 resize-none  min-height: 100px"
-                        placeholder="Content"
-                        maxLength={5000}
-                        {...register("content", {
-                            required: { value: true, message: "Content is required" }
-                        })}
-                    />
-                    <p className="text-xs text-gray-500 text-right mt-1">{content.length} / 5000</p>
+                    <textarea className="w-full px-3 py-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-white border border-orange-200 dark:border-gray-700 rounded-md focus:outline-none focus:border-orange-400 resize-none transition-colors" placeholder="Content" maxLength={5000} {...register("content", { required: { value: true, message: "Content is required" } })} />
+                    <p className="text-xs text-gray-500 dark:text-gray-400 text-right mt-1">{content.length} / 5000</p>
                 </div>
 
                 <div className="w-full text-center">
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Tags</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">Tags</label>
                     {tagFields.map((field, index) => (
-                        <div key={field.id} className="flex gap: 5px mt-2 justify-center">
-                            <input
-                                type="text"
-                                className="flex-1 px-3 py-2 bg-white border border-orange-200 rounded-md focus:outline-none focus:border-orange-400"
-                                placeholder="Tag name"
-                                maxLength={100}
-                                {...register(`tags.${index}.value`, {
-                                    validate: (value) =>
-                                        value.trim().length > 0 ? true : `Tag ${index + 1} cannot be empty`
-                                })}
-                            />
+                        <div key={field.id} className="flex gap-2 mt-2 justify-center">
+                            <input type="text" className="flex-1 px-3 py-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-white border border-orange-200 dark:border-gray-700 rounded-md focus:outline-none focus:border-orange-400 transition-colors" placeholder="Tag name" maxLength={100} {...register(`tags.${index}.value`, { validate: (value) => value.trim().length > 0 ? true : `Tag ${index + 1} cannot be empty` })} />
                             {tagFields.length > 1 && (
-                                <button
-                                    type="button"
-                                    className="px-3 py-2 text-sm text-white bg-orange-400 hover:bg-red-600 rounded-md transition-colors"
-                                    onClick={() => {
-                                        remove(index)
-                                        setTimeout(() => trigger("tags"), 0)
-                                    }}
-                                >
-                                    Remove
-                                </button>
+                                <button type="button" className="px-3 py-2 text-sm text-white bg-orange-400 hover:bg-red-600 rounded-md transition-colors" onClick={() => { remove(index); setTimeout(() => trigger("tags"), 0) }}>Remove</button>
                             )}
                         </div>
                     ))}
-
                     {tagFields.length < 5 && (
-                        <button
-                            type="button"
-                            className="w-full py-2 mt-2 text-sm text-white bg-orange-400 hover:bg-orange-600 rounded-md transition-colors"
-                            onClick={() => append({ value: "" })}
-                        >
-                            + Add tag
-                        </button>
+                        <button type="button" className="w-full py-2 mt-2 text-sm text-white bg-orange-400 hover:bg-orange-600 rounded-md transition-colors" onClick={() => append({ value: "" })}>+ Add tag</button>
                     )}
-
-                    {errors.tags?.root?.type === "maxTags" && (
-                        <p className="text-sm text-red-500 mt-1">{errors.tags.root.message}</p>
-                    )}
-                    {errors.tags?.root?.type === "minTags" && (
-                        <p className="text-sm text-red-500 mt-1">{errors.tags.root.message}</p>
-                    )}
+                    {errors.tags?.root?.message && <p className="text-sm text-red-500 dark:text-red-400 mt-1">{errors.tags.root.message}</p>}
                 </div>
 
                 <div className="w-full text-center">
-                    <label className="text-sm text-gray-700 cursor-pointer inline-flex items-center gap-2">
-                        <input
-                            className="w-4 h-4 accent-orange-500"
-                            type="checkbox"
-                            {...register("hidden")}
-                        />
-                        Hidden
+                    <label className="text-sm text-gray-700 dark:text-gray-200 cursor-pointer inline-flex items-center gap-2">
+                        <input className="w-4 h-4 accent-orange-500" type="checkbox" {...register("hidden")} /> Hidden
                     </label>
                 </div>
+
                 {updateMutation.isError && (
-                    <div className="w-full p-3 bg-red-50 border border-red-200 text-red-700 rounded-md text-sm flex justify-between items-center">
-                        <span>
-                            <span className="font-medium">Ошибка сохранения.</span>
-                            <span className="ml-1">
-                                {updateMutation.error instanceof Error
-                                    ? updateMutation.error.message
-                                    : "Попробуйте снова"}
-                            </span>
-                        </span>
-                        <button
-                            type="button"
-                            onClick={() => updateMutation.reset()}
-                            className="ml-2 hover:text-red-900"
-                        >
-                            Закрыть
-                        </button>
+                    <div className="w-full p-3 bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 rounded-md text-sm flex justify-between items-center">
+                        <span>Ошибка сохранения. Попробуйте снова.</span>
+                        <button type="button" onClick={() => updateMutation.reset()} className="ml-2 hover:text-red-900 dark:hover:text-red-200">Закрыть</button>
                     </div>
                 )}
-                <button
-                    className="w-full py-2.5 bg-orange-400 hover:bg-orange-500 text-white font-medium rounded-md transition-colors disabled:opacity-50"
-                    type="submit"
-                    disabled={updateMutation.isPending}
-                >
+
+                <button className="w-full py-2.5 bg-orange-400 hover:bg-orange-500 text-white font-medium rounded-md transition-colors disabled:opacity-50" type="submit" disabled={updateMutation.isPending}>
                     {updateMutation.isPending ? "Saving..." : "Save Changes"}
                 </button>
             </form>

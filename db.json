@@ -33,18 +33,6 @@
   ],
   "notes": [
     {
-      "title": "Zustand state",
-      "authorId": "x2",
-      "content": "Add e.preventDefault() to all form submissions!",
-      "createdAt": "2026-11-24T01:42:00.791Z",
-      "hidden": true,
-      "tags": [
-        "math",
-        "study"
-      ],
-      "id": "44xrUgnuCmo"
-    },
-    {
       "title": "CSS tricks",
       "authorId": "x2",
       "content": "Check toast notifications persistence after page reload.",
@@ -273,6 +261,29 @@
         "Not specified"
       ],
       "id": "6iK0ymAfJIo"
+    },
+    {
+      "title": "а",
+      "authorId": "x2",
+      "content": "а",
+      "createdAt": "2026-11-22T23:15:58.038Z",
+      "hidden": false,
+      "tags": [
+        "Not specified"
+      ],
+      "id": "6yORnmzxbhw"
+    },
+    {
+      "title": "п",
+      "authorId": "x2",
+      "content": "п",
+      "createdAt": "2026-11-22T23:16:06.757Z",
+      "hidden": false,
+      "tags": [
+        "Not specified",
+        "п"
+      ],
+      "id": "C0EOZb2G4YU"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

@@ -54,25 +54,35 @@ export default function RegisterPage() {
 
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-white p-4">
-            <div className="w-full max-w-sm space-y-5 p-6 flex flex-col items-center bg-amber-100 rounded-lg shadow-2xs">
-                <label className="block py-2 text-3xl font-medium text-gray-700 mb-2">
+        <div className="min-h-screen flex items-center justify-center bg-white dark:bg-black p-4 transition-colors duration-300">
+            <div className="w-full max-w-sm space-y-5 p-6 flex flex-col items-center bg-amber-100 dark:bg-gray-900 rounded-lg shadow-2xs transition-colors duration-300">
+                <label className="block py-2 text-3xl font-medium text-gray-700 dark:text-gray-200 mb-2">
                     Register page
                 </label>
-                <form onSubmit={handleSubmit(handleRegister)}>
-                    <input type="text" className="w-full  px-3 py-2 bg-white border border-orange-200 rounded-md focus:outline-none focus:border-orange-400"
-                        placeholder="Email" {...register("email", { required: true })} />
-                    <input className="w-full px-3 py-2 bg-white border border-orange-200 rounded-md focus:outline-none focus:border-orange-400"
+                <form onSubmit={handleSubmit(handleRegister)} className="w-full space-y-4">
+                    <input
+                        type="text"
+                        className="w-full px-3 py-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-white border border-orange-200 dark:border-gray-700 rounded-md focus:outline-none focus:border-orange-400 transition-colors"
+                        placeholder="Email"
+                        {...register("email", { required: true })}
+                    />
+                    <input
+                        className="w-full px-3 py-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-white border border-orange-200 dark:border-gray-700 rounded-md focus:outline-none focus:border-orange-400 transition-colors"
                         type="password"
-                        placeholder="Password" {...register("password", { required: true })} />
-                    <button className="w-full py-2 px-2 mt-2  bg-orange-300 hover:bg-orange-600 rounded-md"
+                        placeholder="Password"
+                        {...register("password", { required: true })}
+                    />
+                    <button
+                        className="w-full py-2 px-2 mt-2 bg-orange-300 hover:bg-orange-600 text-gray-900 dark:text-white rounded-md transition-colors disabled:opacity-50"
                         title="submit"
-                        disabled={!isValid}>Register</button>
-                    <Link to="/login" className="flex justify-center text-sm text-gray-600">
-                        Already have an account? <span className="text-orange-500 font-medium hover:underline">Log in</span>
+                        disabled={!isValid}
+                    >
+                        Register
+                    </button>
+                    <Link to="/login" className="flex justify-center text-sm text-gray-600 dark:text-gray-400">
+                        Already have an account? <span className="text-orange-500 dark:text-orange-400 font-medium hover:underline ml-1">Log in</span>
                     </Link>
                 </form>
-
             </div>
         </div>
     )
