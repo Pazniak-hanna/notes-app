@@ -11,16 +11,16 @@ export default function ErrorPage() {
     }
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-white p-4">
-            <div className="w-full max-w-sm p-8 flex flex-col items-center bg-amber-100 rounded-lg shadow-lg text-center space-y-6">
-                <h1 className="text-8xl font-bold text-red-500 leading-none">
+        <div className="min-h-screen flex items-center justify-center bg-white dark:bg-black p-4 transition-colors duration-300">
+            <div className="w-full max-w-sm p-8 flex flex-col items-center bg-amber-100 dark:bg-gray-900 rounded-lg shadow-lg text-center space-y-6 transition-colors duration-300">
+                <h1 className="text-8xl font-bold text-red-500 dark:text-red-400 leading-none">
                     {statusCode}
                 </h1>
                 <div className="space-y-2">
-                    <h2 className="text-2xl font-medium text-gray-700">
+                    <h2 className="text-2xl font-medium text-gray-700 dark:text-gray-200">
                         {getMessage()}
                     </h2>
-                    <p className="text-gray-600 text-sm">
+                    <p className="text-gray-600 dark:text-gray-400 text-sm">
                         Пожалуйста, попробуйте позже или вернитесь на главную страницу.
                     </p>
                 </div>

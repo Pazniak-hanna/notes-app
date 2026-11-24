@@ -13,14 +13,6 @@ export default function Layout() {
     const theme = useThemeStore((s) => s.theme)
     const toggleTheme = useThemeStore((s) => s.toggleTheme)
 
-    useEffect(() => {
-        if (theme === 'dark') {
-            document.documentElement.classList.add('dark')
-        } else {
-            document.documentElement.classList.remove('dark')
-        }
-    }, [theme])
-
     const handleLogout = () => {
         logout()
         navigate("/login", { replace: true })

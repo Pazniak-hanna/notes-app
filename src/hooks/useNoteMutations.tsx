@@ -33,8 +33,6 @@ export const useCreateNote = () => {
             queryClient.invalidateQueries({ queryKey: ["notes"] })
             queryClient.invalidateQueries({ queryKey: ["allNotes"] })
 
-            console.log("🔥 ВЫЗЫВАЮ ТОСТ ДЛЯ:", newNote.title) // <-- ДОБАВЬ ЭТУ СТРОКУ
-
             addToast(`Заметка "${newNote.title}" создана`, "success")
         }
     })
@@ -82,9 +80,7 @@ export const useDeleteNote = () => {
             queryClient.setQueryData(["allNotes"], context?.previousAllNotes)
             addToast(`Не удалось удалить заметку "${context?.noteTitle}"`, "error")
         },
-
         onSuccess: (data, id, context) => {
-            console.log("✅ onSuccess СРАБОТАЛ, title:", context?.noteTitle) // ← ДОБАВЬ
             queryClient.invalidateQueries({ queryKey: ["notes"] })
             queryClient.invalidateQueries({ queryKey: ["allNotes"] })
             addToast(`Заметка "${context?.noteTitle}" удалена`, "success", 10000)

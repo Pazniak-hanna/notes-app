@@ -13,6 +13,8 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools"
 import HomePage from "./pages/HomePage"
 import ToastContainer from "./components/ToastContainer"
+import { useEffect } from "react"
+import { useThemeStore } from "./stores/theme.state"
 
 const quertyClient = new QueryClient()
 
@@ -67,6 +69,15 @@ const router = createBrowserRouter([
 ])
 
 export default function App() {
+  const theme = useThemeStore((s) => s.theme)
+
+  useEffect(() => {
+    if (theme === 'dark') {
+      document.documentElement.classList.add('dark')
+    } else {
+      document.documentElement.classList.remove('dark')
+    }
+  }, [theme])
   return (
     <QueryClientProvider client={quertyClient}>
 
