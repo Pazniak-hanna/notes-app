@@ -214,39 +214,6 @@
         "personal"
       ],
       "id": "nVIJFR4aQXz"
-    },
-    {
-      "title": "и",
-      "authorId": "x2",
-      "content": "и",
-      "createdAt": "2026-11-22T22:06:21.189Z",
-      "hidden": false,
-      "tags": [
-        "Not specified"
-      ],
-      "id": "6iK0ymAfJIo"
-    },
-    {
-      "title": "а",
-      "authorId": "x2",
-      "content": "а",
-      "createdAt": "2026-11-22T23:15:58.038Z",
-      "hidden": false,
-      "tags": [
-        "Not specified"
-      ],
-      "id": "6yORnmzxbhw"
-    },
-    {
-      "title": "в",
-      "authorId": "x2",
-      "content": "вв",
-      "createdAt": "2026-11-23T20:02:49.388Z",
-      "hidden": false,
-      "tags": [
-        "Not specified"
-      ],
-      "id": "-p_FuYuEmYc"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

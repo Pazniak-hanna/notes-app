@@ -1,6 +1,6 @@
 import { Link, Outlet, useLocation, useNavigate } from "react-router"
 import { useEffect } from "react"
-import { useAuthStore, useHasHydrated } from "../stores/auth.state"
+import { useAuthStore } from "../stores/auth.state"
 import { useThemeStore } from "../stores/theme.state"
 
 export default function Layout() {
@@ -8,7 +8,6 @@ export default function Layout() {
     const logout = useAuthStore((s) => s.logout)
     const navigate = useNavigate()
     const location = useLocation()
-    const isHydrated = useHasHydrated()
 
     const theme = useThemeStore((s) => s.theme)
     const toggleTheme = useThemeStore((s) => s.toggleTheme)
@@ -19,18 +18,11 @@ export default function Layout() {
     }
 
     useEffect(() => {
-        if (isHydrated && !user && !["/", "/login", "/register"].includes(location.pathname)) {
+        if (!user && !["/", "/login", "/register"].includes(location.pathname)) {
             navigate("/login", { replace: true })
         }
-    }, [isHydrated, user, navigate, location.pathname])
+    }, [user, navigate, location.pathname])
 
-    if (!isHydrated) {
-        return (
-            <div className="min-h-screen flex items-center justify-center bg-white dark:bg-black">
-                <p className="text-gray-500 dark:text-gray-400 text-xl">Загрузка приложения...</p>
-            </div>
-        )
-    }
 
     return (
         <div className="min-h-screen bg-white text-gray-900 dark:bg-black dark:text-white transition-colors duration-300">

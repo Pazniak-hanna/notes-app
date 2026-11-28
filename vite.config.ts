@@ -5,4 +5,10 @@ import tailwindcss from "@tailwindcss/vite"
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(),tailwindcss()],
+  server: {
+    watch: {
+      // Vite будет игнорировать db.json при отслеживании изменений
+      ignored: ["**/db.json"],
+    },
+  },
 })
