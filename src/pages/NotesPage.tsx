@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useMemo, useState } from "react"
 import type { Note, NoteFilters } from "../types"
 import NoteFilterForm from "../components/NoteFilterForm"
 import { Link, useNavigate } from "react-router"
@@ -28,7 +28,7 @@ export default function NotesPage() {
         sort: (params) => {
             params.set("_sort", "-createdAt")
         },
-        authorId: (params) => params.set("authorId", user!.id),
+        authorId: (params) => params.set("authorId", user?.id || ""),
         showElderNotes: () => { },
         tags: () => { },
         search: () => { }
@@ -40,6 +40,28 @@ export default function NotesPage() {
         queryFn: ({ signal }) => fetchAllNotes({ signal }),
         enabled: !!user,
     })
+
+    const userNotes = useMemo(() => {
+        if (!user) return []
+        return allNotes.filter((note) => note.authorId === user.id)
+    }, [allNotes, user])
+
+    const availableTags = useMemo(() => {
+        if (!user) return []
+
+        const notesForTagCalculation = showHidden
+            ? userNotes
+            : userNotes.filter((note) => !note.hidden)
+
+        const uniqueTags = new Set<string>()
+        notesForTagCalculation.forEach((note) => {
+            note.tags.forEach((tag) => {
+                uniqueTags.add(tag)
+            })
+        })
+        return Array.from(uniqueTags).sort()
+    }, [userNotes, showHidden, user])
+
     if (!user) {
         return (
             <div className="min-h-screen flex items-center justify-center bg-white dark:bg-black">
@@ -47,19 +69,6 @@ export default function NotesPage() {
             </div>
         )
     }
-    const userNotes = allNotes.filter((note) => note.authorId === user?.id)
-    const notesForTagCalculation = showHidden
-        ? userNotes
-        : userNotes.filter((note) => !note.hidden)
-
-    const uniqueTags = new Set<string>()
-    notesForTagCalculation.forEach((note) => {
-        note.tags.forEach((tag) => {
-            uniqueTags.add(tag)
-        })
-    })
-
-    const availableTags = Array.from(uniqueTags).sort()
 
     const handleFilterChange = (filter: string, apply: (param: URLSearchParams) => void) => {
         setFilters((prev) => ({ ...prev, [filter]: apply }))
