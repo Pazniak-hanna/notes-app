@@ -7,6 +7,8 @@ import { fetchAllNotes } from "../api"
 import NotesList from "../components/NotesList"
 import { useDeleteNote } from "../hooks/useNoteMutations"
 import { useAuthStore } from "../stores/auth.state"
+import useDebounced from "../hooks/use-debounced"
+
 
 export default function NotesPage() {
     const user = useAuthStore((s) => s.user)
@@ -31,6 +33,7 @@ export default function NotesPage() {
         tags: () => { },
         search: () => { }
     })
+    const debouncedSearch = useDebounced(searchQuery, 500)
 
     const { data: allNotes = [] } = useQuery<Note[]>({
         queryKey: ["allNotes"],
@@ -118,7 +121,7 @@ export default function NotesPage() {
                 onDelete={handleDelete}
                 onEdit={handleEdit}
                 showHidden={showHidden}
-                searchQuery={searchQuery}
+                searchQuery={debouncedSearch}
             />
         </div>
     )
