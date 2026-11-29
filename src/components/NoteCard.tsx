@@ -1,3 +1,4 @@
+import { memo } from "react"
 import { useFavoriteStore } from "../stores/favorites.state"
 import { useToasterStore } from "../stores/toasterStore"
 import type { Note } from "../types"
@@ -9,7 +10,7 @@ interface Props {
   onEdit: (id: string) => void
 }
 
-export default function NoteCard({
+const NoteCard = memo(function NoteCard({
   note,
   onDelete
   , onEdit
@@ -96,3 +97,6 @@ export default function NoteCard({
     </div>
   )
 }
+)
+
+export default NoteCard
