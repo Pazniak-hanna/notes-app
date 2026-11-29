@@ -2,9 +2,12 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { createNote, updateNote, deleteNote } from "../api"
 import type { Note } from "../types"
+import { useToasterStore } from "../stores/toasterStore"
+
 
 export const useCreateNote = () => {
     const queryClient = useQueryClient()
+    const { addToast } = useToasterStore()
 
     return useMutation({
         mutationFn: (newNote: Omit<Note, "id">) => createNote(newNote),
@@ -25,12 +28,19 @@ export const useCreateNote = () => {
         },
         onError: (err, newNote, context) => {
             queryClient.setQueryData(["allNotes"], context?.previousAllNotes)
+        },
+        onSuccess: (data, newNote) => {
+            queryClient.invalidateQueries({ queryKey: ["notes"] })
+            queryClient.invalidateQueries({ queryKey: ["allNotes"] })
+
+            addToast(`Заметка "${newNote.title}" создана`, "success")
         }
     })
 }
 
 export const useDeleteNote = () => {
     const queryClient = useQueryClient()
+    const { addToast } = useToasterStore()
 
     return useMutation({
         mutationFn: (id: string) => deleteNote(id),
@@ -39,6 +49,10 @@ export const useDeleteNote = () => {
             await queryClient.cancelQueries({ queryKey: ["allNotes"] })
 
             const previousAllNotes = queryClient.getQueryData(["allNotes"])
+
+            const noteToDelete = (Array.isArray(previousAllNotes) ? previousAllNotes : [])
+                .find((note: Note) => note.id === id)
+            const noteTitle = noteToDelete?.title || "Без названия"
 
             queryClient.setQueryData(["allNotes"], (old: unknown) => {
                 if (!old) return old
@@ -60,19 +74,23 @@ export const useDeleteNote = () => {
                 return old
             })
 
-            return { previousAllNotes }
+            return { previousAllNotes, noteTitle }
         },
         onError: (err, id, context) => {
             queryClient.setQueryData(["allNotes"], context?.previousAllNotes)
+            addToast(`Не удалось удалить заметку "${context?.noteTitle}"`, "error")
         },
-        onSettled: () => {
-            queryClient.invalidateQueries()
+        onSuccess: (data, id, context) => {
+            queryClient.invalidateQueries({ queryKey: ["notes"] })
+            queryClient.invalidateQueries({ queryKey: ["allNotes"] })
+            addToast(`Заметка "${context?.noteTitle}" удалена`, "success", 10000)
         }
     })
 }
 
 export const useUpdateNote = () => {
     const queryClient = useQueryClient()
+    const { addToast } = useToasterStore()
 
     return useMutation({
         mutationFn: ({ id, data }: { id: string; data: Partial<Note> }) => {
@@ -84,6 +102,7 @@ export const useUpdateNote = () => {
             await queryClient.cancelQueries({ queryKey: ["note", id] })
 
             const previousAllNotes = queryClient.getQueryData(["allNotes"])
+            const previousNote = queryClient.getQueryData(["note", id])
 
             queryClient.setQueryData(["allNotes"], (old: unknown) => {
                 if (!old) return old
@@ -116,16 +135,24 @@ export const useUpdateNote = () => {
                 return old
             })
 
-            return { previousAllNotes }
+            return { previousAllNotes, previousNote }
         },
         onError: (err, variables, context) => {
-            //console.error("откатываем", err)
-            queryClient.setQueryData(["allNotes"], context?.previousAllNotes)
+            if (context?.previousAllNotes) {
+                queryClient.setQueryData(["allNotes"], context.previousAllNotes)
+            }
+            if (context?.previousNote) {
+                queryClient.setQueryData(["note", variables.id], context.previousNote)
+            }
+            addToast("Не удалось обновить заметку. Попробуйте снова.", "error")
         },
         onSuccess: (data, variables) => {
             queryClient.invalidateQueries({ queryKey: ["notes"] })
             queryClient.invalidateQueries({ queryKey: ["allNotes"] })
             queryClient.invalidateQueries({ queryKey: ["note", variables.id] })
+
+            const updatedTitle = variables.data.title || "Заметка"
+            addToast(`Заметка "${updatedTitle}" обновлена`, "success")
         }
     })
 }

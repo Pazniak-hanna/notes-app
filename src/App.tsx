@@ -2,8 +2,6 @@ import { createBrowserRouter } from "react-router"
 import { RouterProvider } from "react-router/dom"
 import LoginPage from "./pages/LoginPage"
 import NotesPage from "./pages/NotesPage"
-import { AuthProvider } from "./hooks/useAuthContext"
-
 import CreateNotePage from "./pages/CreateNotePage"
 import Layout from "./pages/layout"
 import RegisterPage from "./pages/RegisterPage"
@@ -14,6 +12,9 @@ import EditNotePage from "./pages/EditNotePage"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools"
 import HomePage from "./pages/HomePage"
+import ToastContainer from "./components/ToastContainer"
+import { useEffect } from "react"
+import { useThemeStore } from "./stores/theme.state"
 
 const quertyClient = new QueryClient()
 
@@ -68,12 +69,28 @@ const router = createBrowserRouter([
 ])
 
 export default function App() {
+  const theme = useThemeStore((s) => s.theme)
+
+  useEffect(() => {
+    if (theme === 'dark') {
+      document.documentElement.classList.add('dark')
+    } else {
+      document.documentElement.classList.remove('dark')
+    }
+  }, [theme])
   return (
     <QueryClientProvider client={quertyClient}>
-      <AuthProvider>
-        <RouterProvider router={router} />
-      </AuthProvider>
+
+      <RouterProvider router={router} />
       <ReactQueryDevtools initialIsOpen={false} />
     </QueryClientProvider>
+  )
+}
+export function AppWithToasts() {
+  return (
+    <>
+      <App />
+      <ToastContainer />
+    </>
   )
 }

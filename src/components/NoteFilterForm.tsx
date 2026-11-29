@@ -63,29 +63,29 @@ export default function NoteFilterForm({
 
     return (
         <div className="flex flex-wrap gap-2 items-center">
-            <div className="w-full md:w-auto px-3 py-2 bg-white border border-orange-200 rounded-md">
-                <span className="text-sm font-medium text-gray-700">Filters</span>
+            <div className="w-full md:w-auto px-3 py-2 bg-white dark:bg-gray-900 border border-orange-200 dark:border-gray-700 rounded-md transition-colors duration-300">
+                <span className="text-sm font-medium text-gray-700 dark:text-gray-200">Filters</span>
                 <input
                     type="text"
-                    className="my-2 w-full bg-orange-100 p-2 rounded-md focus:outline-none focus:border-orange-400"
+                    className="my-2 w-full bg-orange-100 dark:bg-gray-800 text-gray-900 dark:text-white p-2 rounded-md focus:outline-none focus:border-orange-400 transition-colors"
                     placeholder="Search"
                     value={search}
                     onChange={handleSearchChange}
                 />
             </div>
 
-            <label className="px-3 py-2 bg-white border border-orange-200 rounded-md flex items-center gap-2 cursor-pointer">
+            <label className="px-3 py-2 bg-white dark:bg-gray-900 border border-orange-200 dark:border-gray-700 rounded-md flex items-center gap-2 cursor-pointer transition-colors duration-300">
                 <input type="checkbox" checked={showHidden} onChange={handleShowHiddenChange} className="w-4 h-4 accent-orange-500" />
-                Show hidden
+                <span className="text-gray-700 dark:text-gray-200 text-sm">Show hidden</span>
             </label>
 
-            <label className="px-3 py-2 bg-white border border-orange-200 rounded-md flex items-center gap-2 cursor-pointer">
+            <label className="px-3 py-2 bg-white dark:bg-gray-900 border border-orange-200 dark:border-gray-700 rounded-md flex items-center gap-2 cursor-pointer transition-colors duration-300">
                 <input type="checkbox" checked={showElderNotes} onChange={handleShowElderNotes} className="w-4 h-4 accent-orange-500" />
-                Show elder Notes
+                <span className="text-gray-700 dark:text-gray-200 text-sm">Show elder Notes</span>
             </label>
 
-            <div className="w-full px-3 py-2 bg-white border border-orange-200 rounded-md">
-                <p className="text-sm font-medium text-gray-700 mb-2">Filter by Tags:</p>
+            <div className="w-full px-3 py-2 bg-white dark:bg-gray-900 border border-orange-200 dark:border-gray-700 rounded-md transition-colors duration-300">
+                <p className="text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">Filter by Tags:</p>
                 <div className="flex flex-wrap gap-3">
                     {availableTags.map((tag) => {
                         const isChecked = selectedTags.includes(tag)
@@ -97,7 +97,7 @@ export default function NoteFilterForm({
                                     className="w-4 h-4 accent-orange-500"
                                     onChange={() => handleTagToggle(tag)}
                                 />
-                                {tag}
+                                <span className="text-gray-700 dark:text-gray-300 text-sm">{tag}</span>
                             </label>
                         )
                     })}

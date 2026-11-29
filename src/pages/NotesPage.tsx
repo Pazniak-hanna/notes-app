@@ -1,15 +1,16 @@
 import { useState } from "react"
 import type { Note, NoteFilters } from "../types"
 import NoteFilterForm from "../components/NoteFilterForm"
-import { useAuthContext } from "../hooks/useAuthContext"
 import { Link, useNavigate } from "react-router"
 import { useQuery } from "@tanstack/react-query"
 import { fetchAllNotes } from "../api"
 import NotesList from "../components/NotesList"
 import { useDeleteNote } from "../hooks/useNoteMutations"
+import { useAuthStore } from "../stores/auth.state"
 
 export default function NotesPage() {
-    const { user } = useAuthContext()
+    const user = useAuthStore((s) => s.user)
+
     const navigate = useNavigate()
 
     const [selectedTags, setSelectedTags] = useState<string[]>([])
@@ -34,8 +35,15 @@ export default function NotesPage() {
     const { data: allNotes = [] } = useQuery<Note[]>({
         queryKey: ["allNotes"],
         queryFn: ({ signal }) => fetchAllNotes({ signal }),
+        enabled: !!user,
     })
-
+    if (!user) {
+        return (
+            <div className="min-h-screen flex items-center justify-center bg-white dark:bg-black">
+                <p className="text-gray-500 dark:text-gray-400 text-xl">Загрузка данных пользователя...</p>
+            </div>
+        )
+    }
     const userNotes = allNotes.filter((note) => note.authorId === user?.id)
     const notesForTagCalculation = showHidden
         ? userNotes
@@ -80,14 +88,16 @@ export default function NotesPage() {
     return (
         <div className="flex flex-col gap-4 mb-6">
             <div className="flex items-center gap-3 mb-4">
-                <Link className="py-2 px-2 text-sm text-white bg-orange-400 hover:bg-orange-600 rounded-md transition-colors"
-                    to="/notes/new">
+                <Link
+                    className="py-2 px-4 text-sm text-white bg-orange-400 hover:bg-orange-600 rounded-md transition-colors"
+                    to="/notes/new"
+                >
                     + Create Note
                 </Link>
             </div>
 
             {deleteMutation.isError && (
-                <div className="w-full p-3 bg-red-50 border border-red-200 text-red-700 rounded-md text-sm flex justify-between items-center">
+                <div className="w-full p-3 bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 rounded-md text-sm flex justify-between items-center">
                     <span>Не удалось удалить заметку. Попробуйте снова.</span>
                     <button onClick={() => deleteMutation.reset()} className="font-bold text-lg leading-none ml-2">×</button>
                 </div>

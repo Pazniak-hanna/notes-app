@@ -42,10 +42,10 @@ export default function NotesList({
     })
 
     if (isLoading) {
-        return <div className="p-8 text-center text-gray-500">Loading...</div>
+        return <div className="p-8 text-center text-gray-500 dark:text-gray-400">Loading...</div>
     }
     if (error) {
-        return <div className="p-8 text-center text-red-500">Error: {error instanceof Error ? error.message : "Unknown error"}</div>
+        return <div className="p-8 text-center text-red-500 dark:text-red-400">Error: {error instanceof Error ? error.message : "Unknown error"}</div>
     }
 
     const allFetchedNotes = notes ? notes.pages.flatMap(page => page.data) : []
@@ -67,7 +67,7 @@ export default function NotesList({
         })
 
     if (filteredNotes.length === 0) {
-        return <p className="text-center text-gray-500 py-4">No notes found</p>
+        return <p className="text-center text-gray-500 dark:text-gray-400 py-4">No notes found</p>
     }
 
     return (
