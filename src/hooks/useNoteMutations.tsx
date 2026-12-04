@@ -7,7 +7,7 @@ import { useToasterStore } from "../stores/toasterStore"
 
 export const useCreateNote = () => {
     const queryClient = useQueryClient()
-    const { addToast } = useToasterStore()
+    const addToast = useToasterStore((s) => s.addToast)
 
     return useMutation({
         mutationFn: (newNote: Omit<Note, "id">) => createNote(newNote),
@@ -40,7 +40,7 @@ export const useCreateNote = () => {
 
 export const useDeleteNote = () => {
     const queryClient = useQueryClient()
-    const { addToast } = useToasterStore()
+    const addToast = useToasterStore((s) => s.addToast)
 
     return useMutation({
         mutationFn: (id: string) => deleteNote(id),
@@ -90,7 +90,7 @@ export const useDeleteNote = () => {
 
 export const useUpdateNote = () => {
     const queryClient = useQueryClient()
-    const { addToast } = useToasterStore()
+    const addToast = useToasterStore((s) => s.addToast)
 
     return useMutation({
         mutationFn: ({ id, data }: { id: string; data: Partial<Note> }) => {
