@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react"
+import { useCallback, useMemo, useState } from "react"
 import type { Note, NoteFilters } from "../types"
 import NoteFilterForm from "../components/NoteFilterForm"
 import { Link, useNavigate } from "react-router"
@@ -62,14 +62,6 @@ export default function NotesPage() {
         return Array.from(uniqueTags).sort()
     }, [userNotes, showHidden, user])
 
-    if (!user) {
-        return (
-            <div className="min-h-screen flex items-center justify-center bg-white dark:bg-black">
-                <p className="text-gray-500 dark:text-gray-400 text-xl">Загрузка данных пользователя...</p>
-            </div>
-        )
-    }
-
     const handleFilterChange = (filter: string, apply: (param: URLSearchParams) => void) => {
         setFilters((prev) => ({ ...prev, [filter]: apply }))
 
@@ -87,14 +79,22 @@ export default function NotesPage() {
         }
     }
 
-    const handleDelete = (id: string) => {
+    const handleDelete = useCallback((id: string) => {
         if (window.confirm("Are you sure you want to delete this note?")) {
             deleteMutation.mutate(id)
         }
-    }
+    }, [deleteMutation])
 
-    const handleEdit = (id: string) => {
+    const handleEdit = useCallback((id: string) => {
         navigate(`/notes/${id}/edit`)
+    }, [navigate])
+
+    if (!user) {
+        return (
+            <div className="min-h-screen flex items-center justify-center bg-white dark:bg-black">
+                <p className="text-gray-500 dark:text-gray-400 text-xl">Загрузка данных пользователя...</p>
+            </div>
+        )
     }
 
     return (
