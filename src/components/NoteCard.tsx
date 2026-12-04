@@ -3,6 +3,7 @@ import { useFavoriteStore } from "../stores/favorites.state"
 import { useToasterStore } from "../stores/toasterStore"
 import type { Note } from "../types"
 import { useNavigate } from "react-router"
+import { useShallow } from "zustand/shallow"
 
 interface Props {
   note: Note
@@ -17,8 +18,8 @@ const NoteCard = memo(function NoteCard({
 }: Props) {
   const navigate = useNavigate()
   const toggleFavorite = useFavoriteStore((s) => s.toggleFavorite)
-  const isFavorite = useFavoriteStore((state) =>
-    state.noteIds.includes(note.id)
+  const isFavorite = useFavoriteStore(
+    useShallow((state) => state.noteIds.includes(note.id))
   )
   const addToast = useToasterStore((s) => s.addToast)
   //console.log("note render", note.id)
