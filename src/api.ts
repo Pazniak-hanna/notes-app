@@ -1,5 +1,5 @@
 import type { Note, NoteDTO, NoteFilters, User } from "./types"
-import { mapNoteFromDTO } from "./utils"
+import { mapNoteFromDTO, mapNoteToDTO } from "./utils"
 
 const API_URL=import.meta.env.VITE_API_URL
 console.log(API_URL)
@@ -14,10 +14,21 @@ interface NotesResponsePaginated{
     pages:number
 }
 
-export const fetchAllNotes = async ({ signal }: {
+export const fetchAllNotes = async ({ 
+    signal,
+    filters 
+}: {
     signal: AbortSignal
+    filters?: NoteFilters
 }): Promise<Note[]> => {
-    const data = await get<NoteDTO[]>("/notes", { signal })
+    const params = new URLSearchParams()
+    
+    if (filters) {
+        Object.values(filters).forEach((fn) => fn(params))
+    }
+    
+    const query = params.toString() ? `?${params.toString()}` : ""
+    const data = await get<NoteDTO[]>(`/notes${query}`, { signal })
     return data.map(mapNoteFromDTO)
 }
 
@@ -35,7 +46,7 @@ export const fetchNote = async ({
 export const fetchNotes = async ({
     signal,
     filters,
-    page = 1 ,
+    page = 1,
 }: {
     signal: AbortSignal
     filters: NoteFilters
@@ -44,12 +55,14 @@ export const fetchNotes = async ({
     const params = new URLSearchParams()
 
     params.set("_page", page.toString())
-    params.set("_per_page", "2") 
-
+    params.set("_per_page", "5")
+    
     Object.values(filters).forEach((fn) => fn(params))
+    
     const query = params.toString() ? `?${params.toString()}` : ""
+    const fullUrl = `/notes${query}`
+    const body = await get<NotesResponsePaginated>(fullUrl, { signal })
 
-    const body = await get<NotesResponsePaginated>(`/notes${query}`, { signal })
     return {
         ...body,
         data: body.data.map(mapNoteFromDTO),
@@ -57,9 +70,11 @@ export const fetchNotes = async ({
 }
 
 export const createNote = async (note: Omit<Note, "id">): Promise<Note> => {
-    const data = await post<NoteDTO>("/notes", note)
+    const dto = mapNoteToDTO(note) as NoteDTO
+    const data = await post<NoteDTO>("/notes", dto)
     return mapNoteFromDTO(data)
 }
+
 
 export const deleteNote = async (id: string): Promise<void> => {
     const response = await fetch(`${API_URL}/notes/${id}`, {
@@ -77,12 +92,13 @@ export const deleteNote = async (id: string): Promise<void> => {
 
 
 export const updateNote = async (id: string, data: Partial<Note>): Promise<Note> => {
+    const dto = mapNoteToDTO(data) as Partial<NoteDTO>
     const response = await fetch(`${API_URL}/notes/${id}`, {
         method: "PATCH",
         headers: { 
             "Content-Type": "application/json" 
         },
-        body: JSON.stringify(data),
+        body: JSON.stringify(dto),
     })
 
     if (!response.ok) {

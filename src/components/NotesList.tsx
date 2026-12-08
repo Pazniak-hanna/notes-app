@@ -6,21 +6,21 @@ import NoteCard from "./NoteCard"
 interface Props {
     filters: NoteFilters
     selectedTags: string[]
-    sortOrder: 'newest' | 'oldest'
     onDelete: (id: string) => void
     onEdit: (id: string) => void
     showHidden: boolean
     searchQuery: string
+    showElderNotes: boolean
 }
 
 export default function NotesList({
     filters,
     selectedTags,
-    sortOrder,
     onDelete,
     onEdit,
     showHidden,
-    searchQuery
+    searchQuery,
+    showElderNotes
 }: Props) {
     const {
         isLoading,
@@ -30,7 +30,7 @@ export default function NotesList({
         hasNextPage,
         isFetchingNextPage
     } = useInfiniteQuery({
-        queryKey: ["notes", filters, selectedTags, sortOrder, showHidden, searchQuery],
+        queryKey: ["notes", filters, selectedTags, showHidden, searchQuery, showElderNotes],
         queryFn: ({ signal, pageParam = 1 }) =>
             fetchNotes({
                 signal,
@@ -52,18 +52,11 @@ export default function NotesList({
 
     const filteredNotes = allFetchedNotes
         .filter((note) => {
-            if (selectedTags.length === 0) return true
-            return note.tags?.some((tag) => selectedTags.includes(tag)) ?? false
-        })
-        .sort((a, b) => {
-            const dateA = new Date(a.createdAt).getTime()
-            const dateB = new Date(b.createdAt).getTime()
-
-            if (sortOrder === "newest") {
-                return dateB - dateA
-            } else {
-                return dateA - dateB
+            if (selectedTags.length > 0) {
+                const hasTag = note.tags?.some((tag) => selectedTags.includes(tag))
+                if (!hasTag) return false
             }
+            return true
         })
 
     if (filteredNotes.length === 0) {

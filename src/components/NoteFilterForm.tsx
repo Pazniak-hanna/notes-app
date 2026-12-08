@@ -10,6 +10,8 @@ interface Props {
     onTagsChange: (tags: string[]) => void
     showHidden: boolean
     setShowHidden: (value: boolean) => void
+    showElderNotes: boolean
+    setShowElderNotes: (value: boolean) => void
 }
 
 export default function NoteFilterForm({
@@ -18,7 +20,9 @@ export default function NoteFilterForm({
     availableTags,
     onTagsChange,
     showHidden,
-    setShowHidden
+    setShowHidden,
+    showElderNotes,
+    setShowElderNotes
 }: Props) {
 
     const [search, setSearch] = useState("")
@@ -27,12 +31,12 @@ export default function NoteFilterForm({
         const value = e.target.value.trim()
         setSearch(value)
         onFilterChange("search", (params) => {
-            const value = e.target.value.trim()
             if (value) {
                 params.set("title:contains", value)
+            } else {
+                params.delete("title:contains")
             }
         })
-
     }
 
     const handleShowHiddenChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -46,19 +50,18 @@ export default function NoteFilterForm({
         })
     }
 
-    const [showElderNotes, setShowElderNotes] = useState(false)
-    const handleShowElderNotes = (e: React.ChangeEvent<HTMLInputElement>) => {
-        setShowElderNotes(e.target.checked)
-        onFilterChange("sort", (params) => {
-            params.set("_sort", e.target.checked ? "createdAt" : "-createdAt")
-        })
-    }
-
     const handleTagToggle = (tag: string) => {
         const updatedTags = selectedTags.includes(tag)
             ? selectedTags.filter((t) => t !== tag)
             : [...selectedTags, tag]
         onTagsChange(updatedTags)
+    }
+
+    const handleShowElderNotesChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        setShowElderNotes(e.target.checked)
+        onFilterChange("showElderNotes", (params) => {
+            params.set("_sort", e.target.checked ? "createdAt" : "-createdAt")
+        })
     }
 
     return (
@@ -78,9 +81,13 @@ export default function NoteFilterForm({
                 <input type="checkbox" checked={showHidden} onChange={handleShowHiddenChange} className="w-4 h-4 accent-orange-500" />
                 <span className="text-gray-700 dark:text-gray-200 text-sm">Show hidden</span>
             </label>
-
             <label className="px-3 py-2 bg-white dark:bg-gray-900 border border-orange-200 dark:border-gray-700 rounded-md flex items-center gap-2 cursor-pointer transition-colors duration-300">
-                <input type="checkbox" checked={showElderNotes} onChange={handleShowElderNotes} className="w-4 h-4 accent-orange-500" />
+                <input
+                    type="checkbox"
+                    checked={showElderNotes}
+                    onChange={handleShowElderNotesChange}
+                    className="w-4 h-4 accent-orange-500"
+                />
                 <span className="text-gray-700 dark:text-gray-200 text-sm">Show elder Notes</span>
             </label>
 

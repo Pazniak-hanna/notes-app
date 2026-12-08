@@ -1,219 +1,291 @@
 {
   "users": [
     {
+      "id": "x2",
       "email": "admin@mail.com",
-      "password": "admin",
-      "id": "x2"
+      "password": "admin"
     },
     {
-      "email": "vd@mail.com",
-      "password": "vd",
-      "id": "algKQR5fFwc"
+      "id": "u2",
+      "email": "anna@mail.com",
+      "password": "123"
     },
     {
-      "email": "b@com",
-      "password": "b",
-      "id": "g7-cgEONBR8"
-    },
-    {
-      "email": "11111111",
-      "password": "111",
-      "id": "V0yjWQ8DqPI"
-    },
-    {
-      "email": "s",
-      "password": "1",
-      "id": "XD-PA3E7m3w"
-    },
-    {
-      "email": "21@h",
-      "password": "1",
-      "id": "dE2YerZV7YU"
+      "id": "u3",
+      "email": "ivan@mail.com",
+      "password": "123"
     }
   ],
   "notes": [
     {
-      "title": "ddddddd",
+      "id": "n1",
+      "title": "Планирование спринта",
+      "content": "Обсудить задачи на следующий спринт с командой.",
       "authorId": "x2",
-      "content": "dddddddddddddddd",
-      "createdAt": "2026-11-22T22:01:33.039Z",
+      "createdAt": "2026-12-08T10:00:00.000Z",
       "hidden": false,
-      "tags": [
-        "Not specified"
-      ],
-      "id": "vheI13q--4o"
+      "tags": "work,planning"
     },
     {
-      "title": "m",
+      "id": "n2",
+      "title": "Изучение React Query",
+      "content": "Посмотреть документацию TanStack Query v5.",
       "authorId": "x2",
-      "content": "m",
-      "createdAt": "2026-11-22T22:00:30.577Z",
+      "createdAt": "2026-12-07T15:30:00.000Z",
       "hidden": false,
-      "tags": [
-        "Not specified",
-        "m"
-      ],
-      "id": "In8Ilzagl64"
+      "tags": "study,react,javascript"
     },
     {
-      "title": "Java homework",
+      "id": "n3",
+      "title": "Список покупок",
+      "content": "Молоко, хлеб, яйца, яблоки, кофе.",
       "authorId": "x2",
-      "content": "Create a new Zustand store for favorites with persist middleware.",
-      "createdAt": "2026-11-22T20:15:00.451Z",
+      "createdAt": "2026-12-07T09:15:00.000Z",
       "hidden": true,
-      "tags": [
-        "javascript",
-        "work",
-        "study"
-      ],
-      "id": "MyEESMSRMAI"
+      "tags": "personal,todo"
     },
     {
-      "title": "Refactoring ideas",
+      "id": "n4",
+      "title": "Идеи для проекта",
+      "content": "Добавить тёмную тему и виртуализацию.",
       "authorId": "x2",
-      "content": "Push to main branch only after CI/CD passes.",
-      "createdAt": "2026-11-22T15:01:00.708Z",
+      "createdAt": "2026-12-06T18:45:00.000Z",
       "hidden": false,
-      "tags": [
-        "todo",
-        "personal"
-      ],
-      "id": "Wt1SJpp41eA"
+      "tags": "ideas,work"
     },
     {
-      "title": "API endpoints",
+      "id": "n5",
+      "title": "Встреча с ментором",
+      "content": "Обсудить прогресс по проекту.",
       "authorId": "x2",
-      "content": "Users table: id, email, password. Notes table: id, title, content, authorId.",
-      "createdAt": "2026-11-22T14:11:00.122Z",
+      "createdAt": "2026-12-06T14:00:00.000Z",
+      "hidden": false,
+      "tags": "work,meeting"
+    },
+    {
+      "id": "n6",
+      "title": "Книги на декабрь",
+      "content": "1. Clean Code 2. Refactoring 3. Design Patterns",
+      "authorId": "x2",
+      "createdAt": "2026-12-05T20:30:00.000Z",
+      "hidden": false,
+      "tags": "study,personal,books"
+    },
+    {
+      "id": "n7",
+      "title": "Баг в авторизации",
+      "content": "При неверном пароле не показывается ошибка.",
+      "authorId": "x2",
+      "createdAt": "2026-12-05T11:20:00.000Z",
       "hidden": true,
-      "tags": [
-        "todo",
-        "important",
-        "study"
-      ],
-      "id": "edDIin0iVIU"
+      "tags": "work,bug,javascript"
     },
     {
-      "title": "Weekly review",
+      "id": "n8",
+      "title": "Рецепт пасты",
+      "content": "Карбонара: спагетти, бекон, яйца, пармезан.",
       "authorId": "x2",
-      "content": "Call mom on Sunday.",
-      "createdAt": "2026-11-22T10:18:00.573Z",
+      "createdAt": "2026-12-04T19:00:00.000Z",
       "hidden": false,
-      "tags": [
-        "personal",
-        "javascript",
-        "math"
-      ],
-      "id": "Lh198Y1Iclj"
+      "tags": "personal,cooking"
     },
     {
-      "title": "Meeting notes",
+      "id": "n9",
+      "title": "Заметки по TypeScript",
+      "content": "Дженерики, utility types, type guards.",
       "authorId": "x2",
-      "content": "Remember to check the documentation before the meeting.",
-      "createdAt": "2026-11-22T06:45:00.174Z",
+      "createdAt": "2026-12-04T10:15:00.000Z",
       "hidden": false,
-      "tags": [
-        "todo",
-        "Not specified",
-        "personal"
-      ],
-      "id": "U6-Hp_CGH5B"
+      "tags": "study,typescript,javascript"
     },
     {
-      "title": "Bug fixes",
+      "id": "n10",
+      "title": "План тренировок",
+      "content": "Пн: грудь, Вт: спина, Ср: ноги.",
       "authorId": "x2",
-      "content": "Flexbox vs Grid: use Grid for main layout, Flex for components.",
-      "createdAt": "2026-11-22T01:18:00.863Z",
+      "createdAt": "2026-12-03T08:00:00.000Z",
       "hidden": false,
-      "tags": [
-        "work"
-      ],
-      "id": "yqxEFYdrSwN"
+      "tags": "personal,health"
     },
     {
-      "title": "JS array methods",
+      "id": "n11",
+      "title": "API документация",
+      "content": "Описать все эндпоинты в Swagger.",
       "authorId": "x2",
-      "content": "Buy milk, eggs, bread, and coffee.",
-      "createdAt": "2026-11-21T15:50:00.596Z",
+      "createdAt": "2026-12-02T16:40:00.000Z",
       "hidden": false,
-      "tags": [
-        "ideas",
-        "work",
-        "important"
-      ],
-      "id": "CqaqnxjuZp-"
+      "tags": "work,documentation"
     },
     {
-      "title": "React hooks guide",
+      "id": "n12",
+      "title": "Подарки на Новый Год",
+      "content": "Мама — книга, папа — наушники.",
       "authorId": "x2",
-      "content": "Fix the double render issue in Layout component.",
-      "createdAt": "2026-11-21T10:42:00.315Z",
-      "hidden": false,
-      "tags": [
-        "math"
-      ],
-      "id": "bw24rxQhH39"
-    },
-    {
-      "title": "Deployment steps",
-      "authorId": "x2",
-      "content": "Finalize the presentation for the numerical methods colloquium.",
-      "createdAt": "2026-11-21T09:02:00.669Z",
-      "hidden": false,
-      "tags": [
-        "personal",
-        "important",
-        "todo"
-      ],
-      "id": "JNJ-FxwHN6p"
-    },
-    {
-      "title": "Math formulas",
-      "authorId": "x2",
-      "content": "Integral of x^2 is x^3/3. Don't forget the constant C!",
-      "createdAt": "2026-11-21T08:36:00.968Z",
-      "hidden": false,
-      "tags": [
-        "Not specified",
-        "ideas"
-      ],
-      "id": "F4U1B3kiKqH"
-    },
-    {
-      "title": "Book recommendations",
-      "authorId": "x2",
-      "content": "Flight to Berlin on Dec 5th, hotel booking pending.",
-      "createdAt": "2026-11-21T02:11:00.386Z",
+      "createdAt": "2026-12-01T12:00:00.000Z",
       "hidden": true,
-      "tags": [
-        "important"
-      ],
-      "id": "ZScwpH4dAD0"
+      "tags": "personal,todo,ideas"
     },
     {
-      "title": "Design patterns",
+      "id": "n13",
+      "title": "CSS Grid шпаргалка",
+      "content": "grid-template-columns, grid-area, gap.",
       "authorId": "x2",
-      "content": "Update json-server db with 20 new notes for testing.",
-      "createdAt": "2026-11-20T21:04:00.567Z",
-      "hidden": true,
-      "tags": [
-        "java",
-        "study"
-      ],
-      "id": "bx7tOFWDTnp"
+      "createdAt": "2026-11-30T14:25:00.000Z",
+      "hidden": false,
+      "tags": "study,css,javascript"
     },
     {
-      "title": "Travel plans",
+      "id": "n14",
+      "title": "Code review чеклист",
+      "content": "Чистый код, тесты, обработка ошибок.",
       "authorId": "x2",
-      "content": "GET /notes, POST /notes, DELETE /notes/:id",
-      "createdAt": "2026-11-20T10:07:00.858Z",
+      "createdAt": "2026-11-29T09:50:00.000Z",
+      "hidden": false,
+      "tags": "work,planning"
+    },
+    {
+      "id": "n15",
+      "title": "Фильмы на выходные",
+      "content": "Интерстеллар, Начало, Матрица.",
+      "authorId": "x2",
+      "createdAt": "2026-11-28T21:10:00.000Z",
+      "hidden": false,
+      "tags": "personal,ideas"
+    },
+    {
+      "id": "n16",
+      "title": "Заметки по Zustand",
+      "content": "Создание стора, селекторы, persist.",
+      "authorId": "x2",
+      "createdAt": "2026-11-27T17:30:00.000Z",
+      "hidden": false,
+      "tags": "study,react,javascript"
+    },
+    {
+      "id": "n17",
+      "title": "Дедлайн проекта",
+      "content": "Сдать проект до 15 декабря.",
+      "authorId": "x2",
+      "createdAt": "2026-11-26T11:00:00.000Z",
+      "hidden": false,
+      "tags": "work,todo,important"
+    },
+    {
+      "id": "n18",
+      "title": "Список контактов",
+      "content": "HR, ментор, преподаватель.",
+      "authorId": "x2",
+      "createdAt": "2026-11-25T08:45:00.000Z",
       "hidden": true,
-      "tags": [
-        "todo",
-        "Not specified",
-        "personal"
-      ],
-      "id": "nVIJFR4aQXz"
+      "tags": "personal,work"
+    },
+    {
+      "id": "n19",
+      "title": "Git команды",
+      "content": "git rebase, git stash, git cherry-pick.",
+      "authorId": "x2",
+      "createdAt": "2026-11-24T15:20:00.000Z",
+      "hidden": false,
+      "tags": "study,work"
+    },
+    {
+      "id": "n20",
+      "title": "Идеи для блога",
+      "content": "Как я учу React, мой путь в программировании.",
+      "authorId": "x2",
+      "createdAt": "2026-11-23T19:55:00.000Z",
+      "hidden": false,
+      "tags": "ideas,personal"
+    },
+    {
+      "id": "n21",
+      "title": "Заметки по математике",
+      "content": "Интегралы, производные, ряды Тейлора.",
+      "authorId": "x2",
+      "createdAt": "2026-11-22T13:10:00.000Z",
+      "hidden": false,
+      "tags": "study,math"
+    },
+    {
+      "id": "n22",
+      "title": "Оплата ЖКХ",
+      "content": "Оплатить до 25 числа.",
+      "authorId": "x2",
+      "createdAt": "2026-11-21T10:30:00.000Z",
+      "hidden": true,
+      "tags": "personal,todo,important"
+    },
+    {
+      "id": "n23",
+      "title": "Docker основы",
+      "content": "Dockerfile, docker-compose, volumes.",
+      "authorId": "x2",
+      "createdAt": "2026-11-20T16:45:00.000Z",
+      "hidden": false,
+      "tags": "study,work,devops"
+    },
+    {
+      "id": "n24",
+      "title": "Мотивация",
+      "content": "Код — это поэзия.",
+      "authorId": "x2",
+      "createdAt": "2026-11-19T09:00:00.000Z",
+      "hidden": false,
+      "tags": "personal,ideas"
+    },
+    {
+      "id": "n25",
+      "title": "Тестовые данные",
+      "content": "Создать 50 пользователей для тестирования.",
+      "authorId": "x2",
+      "createdAt": "2026-11-18T14:15:00.000Z",
+      "hidden": false,
+      "tags": "work,testing"
+    },
+    {
+      "id": "n26",
+      "title": "Заметка Анны",
+      "content": "Не должна отображаться у admin.",
+      "authorId": "u2",
+      "createdAt": "2026-12-07T12:00:00.000Z",
+      "hidden": false,
+      "tags": "personal,test"
+    },
+    {
+      "id": "n27",
+      "title": "Вторая заметка Анны",
+      "content": "Ещё одна заметка от другого пользователя.",
+      "authorId": "u2",
+      "createdAt": "2026-12-06T10:00:00.000Z",
+      "hidden": true,
+      "tags": "work,test"
+    },
+    {
+      "id": "n28",
+      "title": "Заметка Ивана",
+      "content": "Проверяем изоляцию данных.",
+      "authorId": "u3",
+      "createdAt": "2026-12-05T15:00:00.000Z",
+      "hidden": false,
+      "tags": "study,test"
+    },
+    {
+      "title": "b",
+      "authorId": "x2",
+      "content": "bb",
+      "createdAt": "2026-12-08T22:14:57.700Z",
+      "hidden": false,
+      "tags": "Not specified",
+      "id": "e18E8g0Q2t8"
+    },
+    {
+      "title": "сс",
+      "authorId": "x2",
+      "content": "с",
+      "createdAt": "2026-12-08T22:32:26.670Z",
+      "hidden": false,
+      "tags": "Not specified",
+      "id": "qt9utajY8dc"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
