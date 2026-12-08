@@ -12,6 +12,8 @@ interface Props {
     setShowHidden: (value: boolean) => void
     showElderNotes: boolean
     setShowElderNotes: (value: boolean) => void
+    perPage: number
+    setPerPage: (value: number) => void
 }
 
 export default function NoteFilterForm({
@@ -22,7 +24,9 @@ export default function NoteFilterForm({
     showHidden,
     setShowHidden,
     showElderNotes,
-    setShowElderNotes
+    setShowElderNotes,
+    perPage,  // ✅ деструктуризация
+    setPerPage  // ✅ деструктуризация
 }: Props) {
 
     const [search, setSearch] = useState("")
@@ -64,6 +68,14 @@ export default function NoteFilterForm({
         })
     }
 
+    const handlePerPageChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+        const value = parseInt(e.target.value)
+        setPerPage(value)
+        onFilterChange("perPage", (params) => {
+            params.set("_per_page", value.toString())
+        })
+    }
+
     return (
         <div className="flex flex-wrap gap-2 items-center">
             <div className="w-full md:w-auto px-3 py-2 bg-white dark:bg-gray-900 border border-orange-200 dark:border-gray-700 rounded-md transition-colors duration-300">
@@ -89,6 +101,19 @@ export default function NoteFilterForm({
                     className="w-4 h-4 accent-orange-500"
                 />
                 <span className="text-gray-700 dark:text-gray-200 text-sm">Show elder Notes</span>
+            </label>
+
+            <label className="px-3 py-2 bg-white dark:bg-gray-900 border border-orange-200 dark:border-gray-700 rounded-md flex items-center gap-2">
+                Per Page:
+                <select
+                    className="bg-gray-100 dark:bg-gray-800 p-2 rounded-md"
+                    value={perPage}
+                    onChange={handlePerPageChange}
+                >
+                    <option value="2">2</option>
+                    <option value="10">10</option>
+                    <option value="50">50</option>
+                </select>
             </label>
 
             <div className="w-full px-3 py-2 bg-white dark:bg-gray-900 border border-orange-200 dark:border-gray-700 rounded-md transition-colors duration-300">

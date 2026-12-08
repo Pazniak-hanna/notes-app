@@ -17,6 +17,7 @@ export default function NotesPage() {
     const [showHidden, setShowHidden] = useState(true)
     const [searchQuery, setSearchQuery] = useState("")
     const [showElderNotes, setShowElderNotes] = useState(false)
+    const [perPage, setPerPage] = useState(10)
 
     const deleteMutation = useDeleteNote()
     const debouncedSearch = useDebounced(searchQuery, 500)
@@ -45,8 +46,11 @@ export default function NotesPage() {
             if (debouncedSearch) {
                 params.set("title:contains", debouncedSearch)
             }
+        },
+        perPage: (params: URLSearchParams) => {
+            params.set("_per_page", perPage.toString())
         }
-    }), [showHidden, user?.id, selectedTags, debouncedSearch, showElderNotes])
+    }), [showHidden, user?.id, selectedTags, debouncedSearch, showElderNotes, perPage])
 
     const { data: allNotes = [] } = useQuery<Note[]>({
         queryKey: ["allNotes", user?.id],
@@ -116,6 +120,8 @@ export default function NotesPage() {
                 setShowHidden={setShowHidden}
                 showElderNotes={showElderNotes}
                 setShowElderNotes={setShowElderNotes}
+                perPage={perPage}
+                setPerPage={setPerPage}
             />
             <NotesList
                 filters={filters}

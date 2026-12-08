@@ -55,7 +55,6 @@ export const fetchNotes = async ({
     const params = new URLSearchParams()
 
     params.set("_page", page.toString())
-    params.set("_per_page", "5")
     
     Object.values(filters).forEach((fn) => fn(params))
     
