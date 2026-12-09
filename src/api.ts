@@ -1,8 +1,7 @@
-import type { Note, NoteDTO, NoteFilters, User } from "./types"
+import type { Note, NoteDTO, User } from "./types"
 import { mapNoteFromDTO, mapNoteToDTO } from "./utils"
 
 const API_URL=import.meta.env.VITE_API_URL
-console.log(API_URL)
 
 interface NotesResponsePaginated{
     data:NoteDTO[]
@@ -14,19 +13,24 @@ interface NotesResponsePaginated{
     pages:number
 }
 
-export const fetchAllNotes = async ({ 
+export const fetchAllNotes = async ({
     signal,
-    filters 
+    filters,
+    userId,
 }: {
     signal: AbortSignal
-    filters?: NoteFilters
+    filters: URLSearchParams
+    userId: string
 }): Promise<Note[]> => {
     const params = new URLSearchParams()
-    
-    if (filters) {
-        Object.values(filters).forEach((fn) => fn(params))
-    }
-    
+    params.set("authorId", userId)
+
+    filters.forEach((value, key) => {
+        if (key !== "authorId") {
+            params.set(key, value)
+        }
+    })
+
     const query = params.toString() ? `?${params.toString()}` : ""
     const data = await get<NoteDTO[]>(`/notes${query}`, { signal })
     return data.map(mapNoteFromDTO)
@@ -46,22 +50,55 @@ export const fetchNote = async ({
 export const fetchNotes = async ({
     signal,
     filters,
-    page = 1,
+    page,
+    userId,
 }: {
+    filters: URLSearchParams
     signal: AbortSignal
-    filters: NoteFilters
-    page?: number
+    userId: string
+    page: number
 }) => {
     const params = new URLSearchParams()
 
     params.set("_page", page.toString())
-    
-    Object.values(filters).forEach((fn) => fn(params))
-    
-    const query = params.toString() ? `?${params.toString()}` : ""
-    const fullUrl = `/notes${query}`
-    const body = await get<NotesResponsePaginated>(fullUrl, { signal })
+    params.set("_per_page", filters.get("per_page") || "10")
+    params.set("authorId", userId)
+    params.set("_sort", filters.get("sort") || "-createdAt")
 
+    if (filters.get("show_hidden") === "false") {
+        params.set("hidden", "false")
+    }
+
+    const conditions: object[] = []
+
+    const search = filters.get("search")
+    if (search) {
+        conditions.push({
+            or: [
+                { title: { contains: search } },
+                { content: { contains: search } },
+            ],
+        })
+    }
+
+    const tags = filters.get("tags")
+    if (tags) {
+        const tagList = tags.split(",").map(t => t.trim()).filter(Boolean)
+        if (tagList.length > 0) {
+            conditions.push({
+                or: tagList.map(tag => ({ tags: { contains: tag } })),
+            })
+        }
+    }
+
+    if (conditions.length === 1) {
+        params.set("_where", JSON.stringify(conditions[0]))
+    } else if (conditions.length > 1) {
+        params.set("_where", JSON.stringify({ and: conditions }))
+    }
+
+    const query = params.toString() ? `?${params.toString()}` : ""
+    const body = await get<NotesResponsePaginated>(`/notes${query}`, { signal })
     return {
         ...body,
         data: body.data.map(mapNoteFromDTO),
@@ -74,14 +111,13 @@ export const createNote = async (note: Omit<Note, "id">): Promise<Note> => {
     return mapNoteFromDTO(data)
 }
 
-
 export const deleteNote = async (id: string): Promise<void> => {
     const response = await fetch(`${API_URL}/notes/${id}`, {
         method: "DELETE",
     })
-    
+
     if (response.status === 404) {
-        return 
+        return
     }
 
     if (!response.ok) {
@@ -89,13 +125,12 @@ export const deleteNote = async (id: string): Promise<void> => {
     }
 }
 
-
 export const updateNote = async (id: string, data: Partial<Note>): Promise<Note> => {
     const dto = mapNoteToDTO(data) as Partial<NoteDTO>
     const response = await fetch(`${API_URL}/notes/${id}`, {
         method: "PATCH",
-        headers: { 
-            "Content-Type": "application/json" 
+        headers: {
+            "Content-Type": "application/json"
         },
         body: JSON.stringify(dto),
     })
@@ -109,19 +144,19 @@ export const updateNote = async (id: string, data: Partial<Note>): Promise<Note>
 }
 
 export const loginUser = async (email: string, password: string): Promise<User> => {
-   const response = await fetch(`${API_URL}/users?email=${encodeURIComponent(email)}`)
-    
+    const response = await fetch(`${API_URL}/users?email=${encodeURIComponent(email)}`)
+
     if (!response.ok) {
         throw new Error("Failed to connect to the server.")
     }
-    
+
     const users = await response.json() as User[]
     const user = users[0]
 
     if (!user || String(user.password) !== String(password).trim()) {
         throw new Error("Неверный email или пароль!")
     }
-    
+
     return user
 }
 

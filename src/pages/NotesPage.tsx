@@ -1,7 +1,7 @@
-import { useCallback, useMemo, useState } from "react"
-import type { Note, NoteFilters } from "../types"
+import { useCallback, useMemo } from "react"
+import type { Note } from "../types"
 import NoteFilterForm from "../components/NoteFilterForm"
-import { Link, useNavigate } from "react-router"
+import { Link, useNavigate, useSearchParams } from "react-router"
 import { useQuery } from "@tanstack/react-query"
 import { fetchAllNotes } from "../api"
 import NotesList from "../components/NotesList"
@@ -12,53 +12,17 @@ import useDebounced from "../hooks/use-debounced"
 export default function NotesPage() {
     const user = useAuthStore((s) => s.user)
     const navigate = useNavigate()
-
-    const [selectedTags, setSelectedTags] = useState<string[]>([])
-    const [showHidden, setShowHidden] = useState(true)
-    const [searchQuery, setSearchQuery] = useState("")
-    const [showElderNotes, setShowElderNotes] = useState(false)
-    const [perPage, setPerPage] = useState(10)
-
+    const [filters, setFilters] = useSearchParams()
     const deleteMutation = useDeleteNote()
-    const debouncedSearch = useDebounced(searchQuery, 500)
 
-    const filters = useMemo(() => ({
-        showHidden: (params: URLSearchParams) => {
-            if (!showHidden) {
-                params.set("hidden", "false")
-            }
-        },
-        authorId: (params: URLSearchParams) => params.set("authorId", user?.id || ""),
-        showElderNotes: (params: URLSearchParams) => {
-            params.set("_sort", showElderNotes ? "createdAt" : "-createdAt")
-        },
-        tags: (params: URLSearchParams) => {
-            if (selectedTags.length > 0) {
-                const whereClause = {
-                    or: selectedTags.map(tag => ({
-                        tags: { contains: tag }
-                    }))
-                }
-                params.set("_where", JSON.stringify(whereClause))
-            }
-        },
-        search: (params: URLSearchParams) => {
-            if (debouncedSearch) {
-                params.set("title:contains", debouncedSearch)
-            }
-        },
-        perPage: (params: URLSearchParams) => {
-            params.set("_per_page", perPage.toString())
-        }
-    }), [showHidden, user?.id, selectedTags, debouncedSearch, showElderNotes, perPage])
+    const debouncedFilters = useDebounced(filters, 500)
 
     const { data: allNotes = [] } = useQuery<Note[]>({
         queryKey: ["allNotes", user?.id],
         queryFn: ({ signal }) => fetchAllNotes({
             signal,
-            filters: {
-                authorId: (params) => params.set("authorId", user?.id || ""),
-            } as NoteFilters,
+            filters: new URLSearchParams(),
+            userId: user?.id || "",
         }),
         enabled: !!user,
     })
@@ -71,19 +35,8 @@ export default function NotesPage() {
         return Array.from(uniqueTags).sort()
     }, [allNotes])
 
-    const handleFilterChange = (filter: string, apply: (param: URLSearchParams) => void) => {
-        if (filter === "search") {
-            const tempParams = new URLSearchParams()
-            apply(tempParams)
-            const searchValue = tempParams.get("title:contains") || ""
-            setSearchQuery(searchValue)
-        }
-    }
-
     const handleDelete = useCallback((id: string) => {
-        if (window.confirm("Are you sure?")) {
-            deleteMutation.mutate(id)
-        }
+        if (window.confirm("Are you sure?")) deleteMutation.mutate(id)
     }, [deleteMutation])
 
     const handleEdit = useCallback((id: string) => {
@@ -100,7 +53,10 @@ export default function NotesPage() {
 
     return (
         <div className="flex flex-col gap-4 mb-6">
-            <Link to="/notes/new" className="self-start py-2 px-4 w-auto bg-orange-400 text-white rounded-md ">
+            <Link
+                to="/notes/new"
+                className="self-start py-2 px-4 bg-orange-400 text-white rounded-md hover:bg-orange-500 transition-colors"
+            >
                 + Create Note
             </Link>
 
@@ -112,25 +68,15 @@ export default function NotesPage() {
             )}
 
             <NoteFilterForm
-                availableTags={availableTags}
-                selectedTags={selectedTags}
-                onFilterChange={handleFilterChange}
-                onTagsChange={setSelectedTags}
-                showHidden={showHidden}
-                setShowHidden={setShowHidden}
-                showElderNotes={showElderNotes}
-                setShowElderNotes={setShowElderNotes}
-                perPage={perPage}
-                setPerPage={setPerPage}
-            />
-            <NotesList
                 filters={filters}
-                selectedTags={selectedTags}
+                setFilters={setFilters}
+                availableTags={availableTags}
+            />
+
+            <NotesList
+                filters={debouncedFilters}
                 onDelete={handleDelete}
                 onEdit={handleEdit}
-                showHidden={showHidden}
-                searchQuery={debouncedSearch}
-                showElderNotes={showElderNotes}
             />
         </div>
     )
