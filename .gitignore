@@ -34,3 +34,4 @@ src/.env
 
 *storybook.log
 storybook-static
+"coverage/" 
