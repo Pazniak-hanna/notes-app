@@ -1,6 +1,6 @@
 # Notes App
 
-[![coverage report](https://gitlab.com/pazniakhanna2008-group/notes-app/badges/feature%2Fpractice-7/coverage.svg)](https://gitlab.com/pazniakhanna2008-group/notes-app/-/pipelines)
+[![coverage report](https://img.shields.io/badge/coverage-85.1%25-brightgreen)](https://gitlab.com/pazniakhanna2008-group/notes-app/-/pipelines)
 
 ## Описание
 
