@@ -11,6 +11,8 @@ interface Props {
   onEdit: (id: string) => void
 }
 
+const localeRu = new Intl.Locale("ru-RU")
+
 const NoteCard = memo(function NoteCard({
   note,
   onDelete
@@ -25,6 +27,7 @@ const NoteCard = memo(function NoteCard({
   //console.log("note render", note.id)
   return (
     <div
+      data-testid="note-card"
       onClick={() => navigate(`/notes/${note.id}`)}
       className={`p-3 border rounded-md cursor-pointer transition-colors 
         ${note.hidden ? "opacity-50" : ""} 
@@ -33,6 +36,7 @@ const NoteCard = memo(function NoteCard({
       <div className="flex gap-2 justify-between items-center">
         <h2 className="text-lg font-bold text-gray-900 dark:text-white">{note.title}</h2>
         <button
+          data-testid={`favorite-btn-${note.id}`}
           type="button"
 
           onClick={(e) => {
@@ -53,7 +57,7 @@ const NoteCard = memo(function NoteCard({
 
       <div className="flex flex-col gap-2 mt-4">
         <div className="text-sm text-gray-500 dark:text-gray-400">
-          {new Date(note.createdAt).toLocaleDateString()}
+          {new Date(note.createdAt).toLocaleString(localeRu)}
         </div>
         <div className="flex flex-wrap gap-1">
           {note.tags.map((tag) => (

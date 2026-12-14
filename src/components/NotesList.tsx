@@ -1,52 +1,45 @@
-import { useInfiniteQuery } from "@tanstack/react-query"
-import { fetchNotes } from "../api"
 import NoteCard from "./NoteCard"
-import { useAuthStore } from "../stores/auth.state"
+import type { Note } from "../types"
 
 interface Props {
-    filters: URLSearchParams
+    notes: Note[]
     onDelete: (id: string) => void
     onEdit: (id: string) => void
+    isLoading: boolean
+    error: Error | null
+    fetchNextPage: () => void
+    hasNextPage: boolean
+    isFetchingNextPage: boolean
 }
 
-export default function NotesList({ filters, onDelete, onEdit }: Props) {
-    const user = useAuthStore((s) => s.user)
+export default function NotesList({
+    notes,
+    onDelete,
+    onEdit,
+    isLoading,
+    error,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+}: Props) {
+    if (isLoading)
+        return <div className="p-8 text-center text-gray-500">Loading...</div>
+    if (error)
+        return <div className="p-8 text-center text-red-500">{error.message}</div>
 
-    const {
-        isLoading,
-        error,
-        data: notes,
-        fetchNextPage,
-        hasNextPage,
-        isFetchingNextPage,
-    } = useInfiniteQuery({
-        queryKey: ["notes", filters.toString(), user?.id],
-        queryFn: ({ signal, pageParam = 1 }) =>
-            fetchNotes({
-                signal,
-                filters,
-                userId: user?.id || "",
-                page: pageParam as number,
-            }),
-        initialPageParam: 1,
-        getNextPageParam: (lastPage) => lastPage.next,
-        enabled: !!user,
-    })
-
-    if (isLoading) return <div className="p-8 text-center text-gray-500">Loading...</div>
-    if (error) return <div className="p-8 text-center text-red-500">Error</div>
-
-    const allNotes = notes?.pages.flatMap(page => page.data) ?? []
-
-    if (allNotes.length === 0) {
+    if (notes.length === 0) {
         return <p className="text-center text-gray-500 py-4">No notes found</p>
     }
 
     return (
         <div className="flex flex-col gap-4">
-            {allNotes.map((note) => (
+            {notes.map((note) => (
                 <div key={note.id} className="hover:bg-amber-50 rounded-md">
-                    <NoteCard note={note} onDelete={onDelete} onEdit={onEdit} />
+                    <NoteCard
+                        note={note}
+                        onDelete={onDelete}
+                        onEdit={onEdit}
+                    />
                 </div>
             ))}
             {hasNextPage && (

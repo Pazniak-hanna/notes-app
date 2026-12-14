@@ -51,18 +51,33 @@ export const fetchNotes = async ({
     signal,
     filters,
     page,
-    userId,
+    user,
 }: {
     filters: URLSearchParams
     signal: AbortSignal
-    userId: string
+    user: User 
     page: number
 }) => {
+    const params = buildFetchNotesParams(filters, page, user)
+
+    const query = params.toString() ? `?${params.toString()}` : ""
+    const body = await get<NotesResponsePaginated>(`/notes${query}`, { signal })
+    return {
+        ...body,
+        data: body.data.map(mapNoteFromDTO),
+    }
+}
+
+export function buildFetchNotesParams(
+    filters: URLSearchParams,
+    page: number,
+    user: User
+): URLSearchParams {
     const params = new URLSearchParams()
 
     params.set("_page", page.toString())
-    params.set("_per_page", filters.get("per_page") || "10")
-    params.set("authorId", userId)
+    params.set("_per_page", filters.get("per_page") || "2")
+    params.set("authorId", user.id) 
     params.set("_sort", filters.get("sort") || "-createdAt")
 
     if (filters.get("show_hidden") === "false") {
@@ -97,12 +112,7 @@ export const fetchNotes = async ({
         params.set("_where", JSON.stringify({ and: conditions }))
     }
 
-    const query = params.toString() ? `?${params.toString()}` : ""
-    const body = await get<NotesResponsePaginated>(`/notes${query}`, { signal })
-    return {
-        ...body,
-        data: body.data.map(mapNoteFromDTO),
-    }
+    return params
 }
 
 export const createNote = async (note: Omit<Note, "id">): Promise<Note> => {

@@ -51,7 +51,9 @@ export default function LoginPage() {
     return (
         <div className="min-h-screen flex items-center justify-center bg-white dark:bg-black p-4 transition-colors duration-300">
             <div className="w-full max-w-sm space-y-5 p-6 flex flex-col items-center bg-amber-100 dark:bg-gray-900 rounded-lg shadow-2xs transition-colors duration-300">
-                <label className="block py-2 text-3xl font-medium text-gray-700 dark:text-gray-200 mb-2">Login page</label>
+                <h1 className="block py-2 text-3xl font-medium text-gray-700 dark:text-gray-200 mb-2">
+                    Login
+                </h1>
                 <form onSubmit={handleSubmit(handleLogin)} className="w-full space-y-4">
                     <input
                         type="text"
