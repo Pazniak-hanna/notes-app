@@ -1,0 +1,30 @@
+image: node:20
+
+stages:
+  - test
+
+variables:
+  npm_config_cache: "$CI_PROJECT_DIR/.npm"
+
+cache:
+  key:
+    files:
+      - package-lock.json
+  paths:
+    - .npm/
+
+unit-and-integration:
+  stage: test
+  script:
+    - npm ci
+    - npm run test:coverage
+  coverage: '/All files\s+\|\s+([\d\.]+)\s+\|/'
+  artifacts:
+    when: always
+    paths:
+      - coverage/
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage/cobertura-coverage.xml
+    expire_in: 1 week
