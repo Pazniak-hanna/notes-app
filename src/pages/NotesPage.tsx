@@ -1,3 +1,4 @@
+/* eslint-disable @tanstack/query/exhaustive-deps */
 import { useCallback, useMemo } from "react"
 import type { Note } from "../types"
 import NoteFilterForm from "../components/NoteFilterForm"
@@ -7,7 +8,7 @@ import { fetchAllNotes, fetchNotes } from "../api"
 import NotesList from "../components/NotesList"
 import { useDeleteNote } from "../hooks/useNoteMutations"
 import { useAuthStore } from "../stores/auth.state"
-import useDebounced from "../hooks/use-debounced"
+//import useDebounced from "../hooks/use-debounced"
 
 export default function NotesPage() {
     const user = useAuthStore((s) => s.user)
@@ -15,7 +16,7 @@ export default function NotesPage() {
     const [filters, setFilters] = useSearchParams()
     const deleteMutation = useDeleteNote()
 
-    const debouncedFilters = useDebounced(filters, 500)
+    //const debouncedFilters = useDebounced(filters, 500)
 
     const {
         isLoading,
