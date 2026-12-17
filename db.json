@@ -14,6 +14,46 @@
       "id": "u3",
       "email": "ivan@mail.com",
       "password": "123"
+    },
+    {
+      "email": "user_1797335718541@mail.com",
+      "password": "newpassword123",
+      "id": "2ha8fHwcB-4"
+    },
+    {
+      "email": "user_1797335780775@mail.com",
+      "password": "newpassword123",
+      "id": "TZCKRHxVlBo"
+    },
+    {
+      "email": "user_1797335836872@mail.com",
+      "password": "newpassword123",
+      "id": "qiyhffDUybg"
+    },
+    {
+      "email": "randomEmail",
+      "password": "newpassword123",
+      "id": "y3cGvb8vSAs"
+    },
+    {
+      "email": "user_1797336691089@mail.com",
+      "password": "newpassword123",
+      "id": "EJuAluPjNq8"
+    },
+    {
+      "email": "user_1797336888623@mail.com",
+      "password": "newpassword123",
+      "id": "4u1oR6wRrrY"
+    },
+    {
+      "email": "user_1797336926097@mail.com",
+      "password": "newpassword123",
+      "id": "LvfihhEohLU"
+    },
+    {
+      "email": "testuser@mail.com",
+      "password": "password123",
+      "id": "ty859KAymKc"
     }
   ],
   "notes": [
@@ -295,6 +335,15 @@
       "hidden": false,
       "tags": "Not specified",
       "id": "GPZ2elO_vUE"
+    },
+    {
+      "title": "E2E Test Note",
+      "authorId": "x2",
+      "content": "This is a test note created by Playwright",
+      "createdAt": "2026-12-15T14:20:07.288Z",
+      "hidden": false,
+      "tags": "e2e",
+      "id": "8MdJrFCMfe0"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
