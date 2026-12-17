@@ -20,7 +20,9 @@ test("user can create a note", async ({ page }) => {
 
     await expect(page.getByText("Create new Note")).toBeVisible()
 
-    await page.getByPlaceholder("Title").fill("E2E Test Note")
+    const noteTitle = `Create Test Note ${Date.now()}`
+
+    await page.getByPlaceholder("Title").fill(noteTitle)
     await page.getByPlaceholder("Content").fill("This is a test note created by Playwright")
 
     await page.getByPlaceholder("Tag name").fill("e2e")
@@ -28,5 +30,7 @@ test("user can create a note", async ({ page }) => {
     await page.getByRole("button", { name: "Add Note" }).click()
     await expect(page.url()).toContain("/notes")
 
-    await expect(page.getByText("E2E Test Note")).toBeVisible()
+    await expect(
+        page.getByRole("heading", { name: noteTitle })
+    ).toBeVisible()
 })

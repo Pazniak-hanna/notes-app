@@ -5,11 +5,12 @@ import type { User, NoteDTO } from "./types"
 import { mapNoteFromDTO } from "./utils"
 
 function getMockNoteDTO(): NoteDTO {
+    const now=new Date()
     return {
         id: "1",
         title: "Test Note",
         content: "Test Content",
-        createdAt: "2026-01-01T00:00:00.000Z",
+        createdAt: now.toISOString(),
         authorId: "1",
         hidden: false,
         tags: "",

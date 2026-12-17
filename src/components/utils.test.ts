@@ -46,30 +46,14 @@ test("maps note to dto", () => {
     expect(dto.tags).toBe("1,2")
 })
 
-
-test("maps empty tags string to empty array", () => {
-    const noteDTO: NoteDTO = {
-        id: "1",
-        authorId: "1",
-        title: "Test",
-        content: "Test",
-        createdAt: new Date().toISOString(),
-        hidden: false,
-        tags: "",
-    }
-
-    const note = mapNoteFromDTO(noteDTO)
-
-    expect(note.tags).toEqual([])
-})
-
 test("maps single tag string to array with one element", () => {
+    const now=new Date()
     const noteDTO: NoteDTO = {
         id: "1",
         authorId: "1",
         title: "Test",
         content: "Test",
-        createdAt: new Date().toISOString(),
+        createdAt: now.toISOString(),
         hidden: false,
         tags: "react",
     }

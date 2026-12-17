@@ -16,21 +16,23 @@ test("user can create a note", async ({ page }) => {
     ).toBeVisible()
     await expect(page.url()).toContain("/notes")
 
+    const noteTitle = `Read Test Note ${Date.now()}`
+
     await page.getByRole("link", { name: "+ Create Note" }).click()
     await expect(page.getByText("Create new Note")).toBeVisible()
 
-    await page.getByPlaceholder("Title").fill("Note to Read")
+    await page.getByPlaceholder("Title").fill( noteTitle )
     await page.getByPlaceholder("Content").fill("This is the content of the note for reading test")
     await page.getByPlaceholder("Tag name").fill("readme")
 
     await page.getByRole("button", { name: "Add Note" }).click()
     await expect(page.url()).toContain("/notes")
 
-    await expect(page.getByText("Note to Read")).toBeVisible()
-    await page.getByRole("heading", { name: "Note to Read" }).click()
+    await expect(page.getByText(noteTitle)).toBeVisible()
+    await page.getByRole("heading", { name: noteTitle }).click()
     await expect(page.url()).toMatch(/\/notes\/[^/]+$/)
     await expect(
-        page.getByRole("heading", { name: "Note to Read" })
+        page.getByRole("heading", { name: noteTitle })
     ).toBeVisible()
 
     await expect(

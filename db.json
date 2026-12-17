@@ -340,10 +340,73 @@
       "title": "E2E Test Note",
       "authorId": "x2",
       "content": "This is a test note created by Playwright",
-      "createdAt": "2026-12-15T14:20:07.288Z",
+      "createdAt": "2026-12-17T22:50:20.908Z",
       "hidden": false,
       "tags": "e2e",
-      "id": "8MdJrFCMfe0"
+      "id": "yuIOjOQppaM"
+    },
+    {
+      "title": "E2E Test Note",
+      "authorId": "x2",
+      "content": "This is a test note created by Playwright",
+      "createdAt": "2026-12-17T22:53:14.634Z",
+      "hidden": false,
+      "tags": "e2e",
+      "id": "hmX9GIW8z3w"
+    },
+    {
+      "title": "Create Test Note 1797548105270",
+      "authorId": "x2",
+      "content": "This is a test note created by Playwright",
+      "createdAt": "2026-12-17T22:55:05.397Z",
+      "hidden": false,
+      "tags": "e2e",
+      "id": "BOAN-cvWdkg"
+    },
+    {
+      "title": "Create Test Note 1797548113955",
+      "authorId": "x2",
+      "content": "This is a test note created by Playwright",
+      "createdAt": "2026-12-17T22:55:14.060Z",
+      "hidden": false,
+      "tags": "e2e",
+      "id": "G4IO9I8BUsA"
+    },
+    {
+      "title": "Note to Read",
+      "authorId": "x2",
+      "content": "This is the content of the note for reading test",
+      "createdAt": "2026-12-17T22:55:51.547Z",
+      "hidden": false,
+      "tags": "readme",
+      "id": "eRrqWNWTN5A"
+    },
+    {
+      "title": "Note to Read",
+      "authorId": "x2",
+      "content": "This is the content of the note for reading test",
+      "createdAt": "2026-12-17T22:58:44.488Z",
+      "hidden": false,
+      "tags": "readme",
+      "id": "i1a2O3Luyg0"
+    },
+    {
+      "title": "Read Test Note 1797548349560",
+      "authorId": "x2",
+      "content": "This is the content of the note for reading test",
+      "createdAt": "2026-12-17T22:59:09.820Z",
+      "hidden": false,
+      "tags": "readme",
+      "id": "a8QhheHHsDs"
+    },
+    {
+      "title": "Read Test Note 1797548367041",
+      "authorId": "x2",
+      "content": "This is the content of the note for reading test",
+      "createdAt": "2026-12-17T22:59:27.292Z",
+      "hidden": false,
+      "tags": "readme",
+      "id": "JLguyhtthdg"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
