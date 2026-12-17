@@ -19,16 +19,16 @@ jobs:
         with:
           node-version: "22.11.0"
 
-      - name: Install dependencies
-        run: |
-          rm -rf node_modules package-lock.json
-          npm install
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
 
-      - name: Rebuild native bindings
-        run: npm rebuild
+      - name: Install dependencies
+        run: pnpm install --no-frozen-lockfile
 
       - name: Run tests with coverage
-        run: npm run test:coverage
+        run: pnpm run test:coverage
 
       - name: Upload coverage report
         if: always()
