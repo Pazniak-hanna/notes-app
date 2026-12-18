@@ -14,7 +14,8 @@
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test --ui",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "test:unit:coverage": "vitest run --coverage --project=0"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
