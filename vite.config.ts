@@ -44,6 +44,7 @@ export default defineConfig({
       {
         extends: true,
         test: {
+            name: "unit",  
           environment: "jsdom",
           setupFiles: "./setup-test.ts",
         },
